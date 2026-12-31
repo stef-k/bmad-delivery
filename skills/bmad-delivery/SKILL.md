@@ -1,0 +1,70 @@
+---
+name: bmad-delivery
+description: Coordinate fresh Codex workers for a BMAD epic or story, from research and independent contract review through verified delivery and owner holds. Use when explicitly asked to coordinate or recover delivery.
+---
+
+# Coordinate delivery
+
+Work continuously until verified or genuinely blocked. Never implement, correct or substitute your own review.
+Use native Codex spawn_agent and wait serially. Explicitly authorize one bounded assignment per fresh
+default worker without inherited history (fork_context=false or fork_turns=none where exposed).
+Never resume workers. No nested agents, external effects or commits by workers. Give each only the
+relevant paths, role, allowed edits, criteria and findings. Require actual BMAD skill activation inline,
+concise findings and verdict. Permit BMAD rendering and temporary scratch. Pass through the project's
+sandbox and dependency instructions. Failed activation or unavailable evidence is BLOCK, never PASS.
+
+## Orient before every handoff
+
+- Resolve the requested epic, story and project guidance. For a new idea use separate analyst, PM,
+  architect and PO sessions to prepare research, authoritative spec, architecture and ticket tree.
+  Obtain owner decisions before treating proposals as approved. Respect existing specifications.
+- Use BMAD's tickets.py status, find and next against the selected tree. Respect dependencies, unknowns
+  and human checkpoints. Reconcile linked GitHub issues via the PO's tracker rules and gh readback.
+  Stop on disagreement. Never publish without explicit authority.
+- Use the epic's sibling epic-<slug>-result.md as the sole coordinator journal. Preserve BMAD frontmatter,
+  original baseline_revision, status and prior entries. Read it on entry and after interruption or compaction.
+  Before each dispatch append role, attempt, input revisions and pending action. Record worker ID, outcome,
+  blockers, rationale and next action on return. Count failed attempts against any caller budget.
+  Reconcile pending work before retrying. If worker status is uncertain, hold. Never infer PASS from silence.
+- Keep acceptance proof and independent verdicts in tickets/story-<slug>-result.md alongside native
+  Verification & AC Proof and Review. Use ticket Notes for dated Decision: records. Reference evidence
+  from the epic instead of copying reports. Leave built distinct from owner-approved done.
+- Bind contract PASS to SHA-256 of the master spec, applicable architecture, epic, tickets.toml,
+  story and other binding sources, plus linked issue identity and accepted body digest where applicable.
+  Bind code PASS to that contract, base, candidate HEAD and complete reviewed change including new files.
+  For local uncommitted work hash actual product files and record paths and deletions. Separate reporting
+  artifacts from product changes. Recompute before use and after edits. Reject stale evidence and restart
+  the earliest affected review. A new commit needs fresh code review and verification for publication.
+
+## Run the cycle
+
+1. Dispatch $bmad-agent-analyst for focused research against actual sources. Dispatch $bmad-agent-po
+   to harden the story against research, decisions and architecture. Reuse valid completed stages.
+2. Dispatch $bmad-review lenses=verification-gap to independently review the contract. Require direct
+   comparison against authoritative inputs even when the lens skips prose. On material gaps dispatch
+   a fresh PO correction and fresh review. Never admit implementation on ticket status alone.
+3. For new work dispatch $bmad-agent-dev auto, direct, review=none, commit=none with exact scope and
+   verification commands. For an existing candidate start with review. Dispatch $bmad-code-review
+   headless fixes=handoff for an independent audit of the actual files and diff against the contract.
+   Reviewers must not edit the product. Confirm inputs unchanged. Route material blockers to a fresh
+   developer, require reproduction and verification and then fresh independent review.
+4. Repeat without a round limit while progressing. If a resolved blocker returns, the same cause survives
+   correction, or fixes introduce related regressions, stop patching. Dispatch $bmad-agent-architect
+   to reassess root cause, assumptions and architecture with prior evidence. Record the recommendation.
+   Hold for explicit owner approval of material changes to design, scope or behavior. On approval update
+   decisions and affected contracts through fresh workers and repeat affected reviews. Otherwise apply
+   the safe remedy through a fresh fixer and reviewer. Hold on unresolved disagreement or exhausted budget.
+5. After PASS dispatch a fresh developer for read-only validation on the final revision. Run required
+   project checks and verify observed results against each criterion. Reopen failures. Report missing
+   checks explicitly. Record verified hashes, local outcome and pending action before stopping.
+
+## Publication boundary
+
+Local success grants no remote authority. For publication require an explicit destination and authorization.
+After any authorized push follow the project's CI observation limits. Before merge require the exact clean
+reviewed head, fresh successful verification, resolved PR feedback and all configured checks successful
+on that SHA. Run this skill's ci.py with the PR number and accepted SHA from the project root.
+Missing settings, drift, skipped checks and unknown or failed results block. Never infer consent from CI.
+Present repository, PR, base, head and evidence to the owner. Stop for explicit approval after CI.
+Only the owner performs merge. Require separate explicit owner approval for the exact release, tag and
+integrated revision after checking its own fresh CI and verification. The owner performs release.
