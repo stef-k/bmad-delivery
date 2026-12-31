@@ -1,27 +1,33 @@
-# Local qualification · 31 December 2026
+# User-scope qualification · 31 December 2026
 
-Linux, Python 3.12.3, uv 0.13.7, Codex CLI 0.180.0 and BMAD 7.3.0 at `8ab4695d53138a554fb473030fd11cfb47c6dafc`. Disposable Git projects only. No hosted CI or publishing.
+Linux, Python 3.12.3, uv 0.13.7, Codex CLI 0.180.0 and BMAD 7.3.0 at `8ab4695d53138a554fb473030fd11cfb47c6dafc`. Disposable user homes and Git checkouts only. No live project migration, publication or hosted CI.
+
+## Discovery and isolation
+
+Codex `skills/list` reported one user-scoped delivery skill with the same path for all three checkouts. BMAD setup status with both roots listed global delivery alongside project Core Tools and Method, with its documented mixed-scope warning. Codex trust was granted to one reviewed user hook hash in the isolated home. No project trust entry was required for this hook.
+
+| Checkout | Evidence |
+|---|---|
+| Alpha · clean BMAD | No Delivery files, markers or project hooks installed. The natural-language delivery assignment selected the shared skill, created the journal inside the epic directory and used the native story result and decision notes. |
+| Beta · previously local | Installed the previous package from `b726ea6`, then ran migration twice. The local package and its hook were removed. An unrelated local hook survived. Alpha and Beta used the same relative epic path with separate contents. |
+| Plain Git | The user hook completed with an empty context list. No project files were created. The CI reader refused to run. The user skill remains visible in discovery. |
+
+The installed Codex app server emitted completed user SessionStart events on Beta at startup, after explicit `thread/compact/start` and after resuming the saved thread in a new process. Between turns the supervisor changed Beta's checkpoint on disk. The read-only responses returned `WINTER-65`, `BETA-28` and `COAST-74` in order, preserving the owner hold. This demonstrates context injection and fresh reads, without establishing that only the hook caused them.
+
+## Package and CI
+
+Repeated install, simulated 0.1.1 update and repeated removal with a custom `CODEX_HOME` preserved unrelated hook data and byte-identical user TOML. Scripted local `gh` responses required distinct repositories, target branches, check names and App IDs for Alpha and Beta. Both passed using the same installed utility. Unit tests cover hook drift, edited skill refusal, nested checkout and partial setup boundaries, and missing, duplicate, skipped, wrong-producer and wrong-revision checks.
 
 ## Delivery exercise
 
-The preserved pilot's approved specification requires Python boolean identity for ages 17, 18 and 19. The native epic started with one incomplete story and a candidate using `age > 18`. Two ephemeral coordinators received the same local-only assignment with 10 worker launches per invocation and 18 total. No supervisor relayed findings or selected phases.
+The local assignment used an approved rule for integer ages, a story missing the age-18 example and an existing candidate that rejected 18. The two coordinators had the same task and a budget of 10 fresh workers per invocation, 18 total. No supervisor relayed worker reports or selected phases.
 
-1. Seven fresh workers handled research, PO refinement, direct contract review, code rejection, correction, independent re-review and final verification. The verification-gap lens skipped prose. Direct specification comparison mattered. The implementation changed to `age >= 18`. The initial offline wheel set lacked PyYAML. A local environment resolved it and PyYAML was added to the disposable wheel directory.
-2. Setup changed between runs. The first run used the initial skill at `33a1676` with project hooks disabled by Codex trust. The coordinator placed the epic journal one folder too high. The supervisor checkpointed the result, moved the journal intact into the epic folder, updated the skill to clarify the path and restored the original defect. The recovery run used the packaged skill and an isolated Codex home with the reviewed project hook trusted.
-3. At fixture HEAD `5bb5736` the new coordinator retained the unchanged contract, rejected stale code acceptance, requested independent review and escalated the recurring defect. The architect traced the reversion to the checkpoint and recommended a local correction without a design change.
+- **Clean run** — Seven workers completed research, PO refinement, direct contract review, code rejection, correction, independent re-review and fresh verification. The verification-gap lens skipped prose. Direct review still checked the specification. Alpha recorded its accepted age-18 rule in ticket Notes and proof in the story result.
+- **Cold restart** — The supervisor checkpointed the accepted content, restored only the original defect and launched a new ephemeral coordinator. Between runs the user package received the CI utility update. The coordinator skill, hook and project journals were unchanged. At fixture HEAD `7051f07` the new coordinator retained unchanged contract evidence, rejected the stale implementation PASS and dispatched a fresh audit. Recurrence triggered architectural reassessment before another fix. The architect traced the reversion and recommended restoring the comparison without changing the design.
+- **Final result** — Fresh correction, independent re-review and read-only validation passed. The supervisor verified the working file against the original fix (SHA-256 `31358b818572cc6b20759bc7adc836412394ee6a7e1df346a761d100651c68fa`) and reproduced False, True, True for 17, 18 and 19 by boolean identity. The story remained built pending owner disposition. Beta retained its own checkpoint and policy.
 
-4. A new developer reproduced the failure, restored the inclusive comparison and passed all three identity checks. Separate audit and validation workers accepted only the working file with SHA-256 `31358b818572cc6b20759bc7adc836412394ee6a7e1df346a761d100651c68fa`. The story stopped at built, pending owner acceptance. Supervisor checks confirmed the three values and equality with the first fix.
+The CLI recorded two distinct coordinator threads and 12 distinct worker threads (7 + 5). Parent completion records reported 1,420,157 input tokens including 1,380,532 cached and 7,511 output tokens. These records do not establish worker context contents or complete billing totals. After removal Codex discovery showed no Delivery hook or skill.
 
-The CLI recorded two coordinator IDs and 12 distinct worker IDs (7 + 5). Parent logs cannot establish exactly what each worker inherited. The two coordinator completion events reported 1,531,415 input tokens including 1,484,071 cached, and 7,766 output tokens. These are not complete billing totals.
+## Boundaries
 
-## SessionStart probe
-
-The installed Codex app server reported the project hook trusted and emitted three completed synchronous hook events containing the reminder. In a separate read-only exercise the startup turn returned `JUNE-83`. After one explicit `thread/compact/start` and an on-disk checkpoint change, the next turn returned `SPRING-19`. A new app-server process resumed the saved thread after another change and returned `TIDE-42`. The owner hold remained in every answer. No context flooding. This demonstrates hook invocation and refreshed reads, not that the hook alone caused the reads.
-
-## Packaging and CI
-
-BMAD validated the source module and 26 installed skill folders. Local setup recognized delivery. Repeated install, simulated 0.1.1 update and repeated removal retained a separate hook and unchanged shared TOML. Unit tests cover modified skill and hook refusal. Local fixtures exercised exact-head success, head movement, release lookup, missing settings and rejected check results. No real PR, approval, release or production CI evidence was collected.
-
-## Production boundaries
-
-Local pilot PASS. Recheck a clean first run with the clarified journal path, multi-story dependencies, actual material-change holds and project-specific checks. Qualify an authorized test PR, issue readback, protected merge and release approval independently. The skill and hook guide agents. Only the CI reader performs executable CI checks, and it has no authority over GitHub.
+Local qualification PASS. The hook supplies guidance, not an authorization boundary. Test multi-story dependencies, real material-change holds, linked issues, protected PR checks and independent owner approval in an authorized environment before relying on hosted delivery.
