@@ -14,3 +14,9 @@ Inputs from stef-k/bmad-delivery via gh issue view NUMBER --json body --jq .body
   /root/research PASS for refinement. Native analyst activation confirmed. Separate first contact from project activation, qualify restart and trust, confirm native answers, reconcile hosted evidence and preserve existing policy.
 - 2. PO pending at 1757d21 with analyst findings. Harden story only.
   /root/po completed native refinement proposal. First-install session lifecycle proposed for owner decision. No approval inferred.
+- 3. Independent verification-gap review pending at 8a47920cfd56bbccc542fe2d42713885565c1c91, issues as above.
+  /root/review PASS for owner consideration. See tickets/story-bootstrap-result.md for binding and evidence.
+
+## Owner checkpoint
+
+Three attempts completed. No pending worker. Await approval of the reviewed story including first-install proposal. On resume compare both live bodies and all bound files, record the decision and recheck any changed contract before dispatch. No product work started.
