@@ -1,0 +1,5 @@
+repository = "stef-k/bmad-delivery"
+base = "main"
+
+[required]
+"Delivery package" = 15368
