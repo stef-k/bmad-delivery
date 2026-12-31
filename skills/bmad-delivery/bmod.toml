@@ -3,7 +3,7 @@ code = "delivery"
 version = "0.1.0"
 update_source = "file:.agents/skills"
 pre_install_message = ""
-post_install_message = "Use $bmad-delivery with an epic path and a story reference."
+post_install_message = "Use $bmad-delivery with an approved epic path or story reference."
 required_skills = [
   { skill = "bmad-review", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-agent-dev", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
@@ -18,5 +18,5 @@ required_skills = [
 
 [skill.help]
 phase = "implement"
-when = "Coordinate independently reviewed work against a BMAD epic."
-writes = "Epic and story result files"
+when = "Plan an approved epic or coordinate independently reviewed delivery."
+writes = "Native plans, stories and result files"
