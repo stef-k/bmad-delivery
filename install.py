@@ -1,8 +1,9 @@
-"""Install a local BMAD module and merge its single Codex hook without taking over project files."""
+"""Manage the user-level BMAD Delivery skill and Codex hook."""
 
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -12,7 +13,8 @@ from pathlib import Path
 NAME = "bmad-delivery"
 SOURCE = Path(__file__).resolve().parent / "skills" / NAME
 STAMP = ".delivery-install.json"
-BMAD = "7.3.0"
+# SHA-256 of the project installer receipt shipped by b726ea6.
+LEGACY = "18ec7d16f578cfd35116501c46627ca0e0e6f3020157b381c1958abd6e68b215"
 CODEX = "codex-cli 0.180.0"
 
 
@@ -46,18 +48,24 @@ def fingerprint(folder):
     return files
 
 
-def check_runtime(root):
+def check_runtime():
     actual = subprocess.check_output(["codex", "--version"], text=True, timeout=15).strip()
     check(actual == CODEX, f"Expected {CODEX}, found {actual}")
-    skills = root / ".agents/skills"
-    for module in ("method", "core-tools"):
-        record = skills / f"bmod-{module}" / "bmod.toml"
-        version = tomllib.loads(record.read_text())["bmod"]["version"]
-        check(version == BMAD, f"{module} requires BMAD {BMAD}, found {version}")
-    for dependency in tomllib.loads((SOURCE / "bmod.toml").read_text())["bmod"]["required_skills"]:
-        check((skills / dependency["skill"] / "SKILL.md").is_file(), f"Missing {dependency['skill']}")
-    for script in ("scripts/render_skill.py", "method/scripts/tickets.py"):
-        check((root / "_bmad" / script).is_file(), "Run BMAD setup first")
+
+
+def installed(target):
+    stamp = target / STAMP
+    check(stamp.is_file(), f"Unmanaged directory: {target}")
+    check(fingerprint(target) == read_json(stamp), "Installed skill modified; preserve edits first")
+    return read_json(target / "session-start.json")
+
+
+def stage(folder, destination):
+    shutil.copytree(SOURCE, folder, ignore=shutil.ignore_patterns("__pycache__"))
+    manifest = folder / "bmod.toml"
+    source = json.dumps(f"file:{destination.parent}", ensure_ascii=False)
+    manifest.write_text(manifest.read_text().replace('"file:.agents/skills"', source))
+    (folder / STAMP).write_text(json.dumps(fingerprint(folder), sort_keys=True))
 
 
 def plan_hook(path, old, new):
@@ -78,32 +86,17 @@ def plan_hook(path, old, new):
     return data
 
 
-def install(root, remove):
-    target = child(root, f".agents/skills/{NAME}")
-    hookfile = child(root, ".codex/hooks.json")
-    stamp = target / STAMP
-    old = None
-    if target.exists():
-        check(stamp.is_file(), f"Unmanaged directory: {target}")
-        files = fingerprint(target)
-        check(files == read_json(stamp), "Installed skill modified; preserve edits before proceeding")
-        old = read_json(target / "session-start.json")
-    elif remove:
-        return
-    if not remove:
-        check_runtime(root)
-    new = None if remove else read_json(SOURCE / "session-start.json")
+def apply(target, hookfile, old, new):
     data = plan_hook(hookfile, old, new)
-    if old and new and files == fingerprint(SOURCE):
-        return
     target.parent.mkdir(parents=True, exist_ok=True)
     hookfile.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         staged = Path(tmp) / "new"
         previous = Path(tmp) / "old"
         if new:
-            shutil.copytree(SOURCE, staged, ignore=shutil.ignore_patterns("__pycache__"))
-            (staged / STAMP).write_text(json.dumps(fingerprint(staged), sort_keys=True))
+            stage(staged, target)
+            if old and fingerprint(staged) == fingerprint(target):
+                return
         if old:
             target.rename(previous)
         try:
@@ -122,13 +115,45 @@ def install(root, remove):
             raise
 
 
+def install(home, codex_home, remove=False):
+    target = child(home, f".agents/skills/{NAME}")
+    hookfile = child(codex_home, "hooks.json")
+    old = installed(target) if target.exists() else None
+    if not remove:
+        check_runtime()
+        apply(target, hookfile, old, read_json(SOURCE / "session-start.json"))
+    elif old:
+        apply(target, hookfile, old, None)
+
+
+def migrate(home, codex_home, root):
+    """Retire only an intact, known local package after verifying the user installation."""
+    target = child(root, f".agents/skills/{NAME}")
+    if not target.exists():
+        return
+    old = installed(target)
+    check(hashlib.sha256((target / STAMP).read_bytes()).hexdigest() == LEGACY,
+          "Unrecognized project-local version; nothing removed")
+    shared = installed(child(home, f".agents/skills/{NAME}"))
+    plan_hook(child(codex_home, "hooks.json"), shared, shared)
+    apply(target, child(root, ".codex/hooks.json"), old, None)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("install", "update", "remove"))
-    parser.add_argument("project", type=Path)
+    parser.add_argument("action", choices=("install", "update", "remove", "migrate"))
+    parser.add_argument("project", nargs="?", type=Path, help="only for migrate")
     args = parser.parse_args()
+    if (args.action == "migrate") != (args.project is not None):
+        parser.error("only migrate takes a required project path")
+    home = Path.home()
+    codex_home = Path(os.environ.get("CODEX_HOME") or home / ".codex").expanduser()
     try:
-        install(args.project.resolve(strict=True), args.action == "remove")
+        check(codex_home.is_absolute(), "Use an absolute CODEX_HOME")
+        if args.project:
+            migrate(home, codex_home, args.project.resolve(strict=True))
+        else:
+            install(home, codex_home, remove=args.action == "remove")
     except (OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Stopped: {error}\n")
     print(f"{NAME}: {args.action} complete")

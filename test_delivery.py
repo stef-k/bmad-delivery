@@ -20,23 +20,23 @@ class PackageTests(unittest.TestCase):
             hooks.parent.mkdir()
             existing = {"hooks": {"SessionStart": [{"matcher": "clear", "hooks": []}], "Stop": []}}
             hooks.write_text(json.dumps(existing))
-            install.install(root, False)
+            install.install(root, hooks.parent)
             once = hooks.read_bytes()
-            install.install(root, False)
+            install.install(root, hooks.parent)
             self.assertEqual(hooks.read_bytes(), once)
             skill = root / ".agents/skills/bmad-delivery/SKILL.md"
             original = skill.read_bytes()
             skill.write_text("local edits")
             with self.assertRaises(ValueError):
-                install.install(root, True)
+                install.install(root, hooks.parent, remove=True)
             self.assertEqual(skill.read_text(), "local edits")
             skill.write_bytes(original)
             hooks.write_text(json.dumps(existing))
             with self.assertRaises(ValueError):
-                install.install(root, False)
+                install.install(root, hooks.parent)
             hooks.write_bytes(once)
-            install.install(root, True)
-            install.install(root, True)
+            install.install(root, hooks.parent, remove=True)
+            install.install(root, hooks.parent, remove=True)
             self.assertEqual(json.loads(hooks.read_text()), existing)
             self.assertFalse(skill.exists())
 

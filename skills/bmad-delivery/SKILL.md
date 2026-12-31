@@ -1,9 +1,14 @@
 ---
 name: bmad-delivery
-description: Coordinate fresh Codex workers for a BMAD epic or story, from research and independent contract review through verified delivery and owner holds. Use when explicitly asked to coordinate or recover delivery.
+description: Coordinate fresh Codex workers for a BMAD epic or story, from research and independent contract review through verified delivery and owner holds. Use only for delivery or recovery in an initialized BMAD Method project.
 ---
 
 # Coordinate delivery
+
+Use only the nearest initialized BMAD Method 7.3.0 project, stopping at Git boundaries. From a subdirectory
+resolve its root first. Outside BMAD do not activate. Require compatible Core Tools and Method before
+dispatch. Read project settings, tickets and evidence only inside this project. On project change discard
+prior scope, journals, approvals and worker references. Never write project data into the shared skill.
 
 Work continuously until verified or genuinely blocked. Never implement, correct or substitute your own review.
 Use native Codex spawn_agent and wait serially. Explicitly authorize one bounded assignment per fresh
@@ -64,7 +69,7 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 Local success grants no remote authority. For publication require an explicit destination and authorization.
 After any authorized push follow the project's CI observation limits. Before merge require the exact clean
 reviewed head, fresh successful verification, resolved PR feedback and all configured checks successful
-on that SHA. From the project root run python3 .agents/skills/bmad-delivery/ci.py SHA --pr NUMBER using the
+on that SHA. From the project root run python3 -B "$HOME/.agents/skills/bmad-delivery/ci.py" SHA --pr NUMBER using the
 accepted full commit ID. Run again with the integrated SHA and --release for release verification.
 Missing settings, drift, skipped checks and unknown or failed results block. Never infer consent from CI.
 Present repository, PR, base, head and evidence to the owner. Stop for explicit approval after CI.

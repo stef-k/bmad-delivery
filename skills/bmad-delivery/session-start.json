@@ -3,7 +3,7 @@
   "hooks": [
     {
       "type": "command",
-      "command": "printf '%s\\n' 'BMAD delivery checkpoint. Only for an explicitly active delivery assignment, reread .agents/skills/bmad-delivery/SKILL.md and the selected epic result before continuing. Reconcile ticket decisions, pending workers, remaining budget, current contract hashes and implementation revision against story proof. Reject stale PASS, preserve owner holds and resume only the first unverified obligation. If scope is unclear, stop and clarify. Never start work solely from this reminder.'"
+      "command": "python3 -I -B \"$HOME/.agents/skills/bmad-delivery/session_start.py\""
     }
   ]
 }
