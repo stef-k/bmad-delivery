@@ -35,10 +35,14 @@ and CI limits, actual Git status, history, worktrees and refs against the follow
   Create a missing issue only with explicit permission and proven absence, then verify its identity
   and body before contract review. Recover missing records as below before relying on local state.
 - Run `uv run "$root/_bmad/method/scripts/tickets.py" --project-root "$root"` with
-  `status DIR`, `find DIR REF` and `next DIR` on the actual tree. Inspect tables, leaf files,
-  results and enclosing containers. Walk every prerequisite recursively, including native after,
-  container gates and applicable GitHub blocked-by links (paginate via gh api). Resolve qualified
-  IDs in context. Inspect outside dependencies for proof only. Never import or dispatch them.
+  `status DIR` and `find DIR REF` on the actual tree. For the repo store run `next DIR`.
+  For a tracker store, first sync through the configured integration under existing authority.
+  Verify success and compare the local mirror with live tracker state before running
+  `next DIR --synced`. Hold affected work if sync or verification is unavailable or fails.
+  Inspect tables, leaf files, results and enclosing containers. Walk every prerequisite
+  recursively, including native after, container gates and applicable GitHub blocked-by links
+  (paginate via gh api). Resolve qualified IDs in context. Inspect outside dependencies for
+  proof only. Never import or dispatch them.
   Stop affected paths before dispatch on unknown references, cycles, ambiguous membership, order
   or identity, conflicting edges, ownership disputes or graph drift. Report the exact path and
   disagreement. Hold the whole selection if the impact cannot be isolated.
@@ -158,8 +162,9 @@ Never silently install or substitute. No author accepts their own work.
    For $bmad-agent-dev use auto, direct, review=none, commit=none. For a verified existing candidate
    preserve the original baseline and resume at the first missing review. For hosted work commit
    only authorized product changes before technical review, including after correction.
-   Keep local reports out. Dispatch $bmad-code-review
-   headless fixes=handoff for an independent audit of the actual files and diff against the contract.
+   Keep local reports out. Dispatch a fresh independent worker with $bmad-code-review
+   headless review=low fixes=handoff to audit the actual files and diff against the contract.
+   Run both passes inline. The default medium level requires nested agents, forbidden here.
    Reviewers must not edit the product. Confirm inputs unchanged.
 4. After technical PASS dispatch these acceptance reviews in order, one fresh independent worker each.
    Use $bmad-agent-dev TEST headless direct, scratch-only probes, no product or ticket edits. Require
