@@ -43,6 +43,16 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
   artifacts from product changes. Recompute before use and after edits. Reject stale evidence and restart
   the earliest affected review. On recovery treat missing gates in older results as pending.
 
+## Authorized GitHub delivery
+
+Only with explicit scope and permission, the coordinator owns Git and GitHub writes. Check the
+configured repository, remote, base SHA and dedicated feature branch first. Use gh to find or create
+the authorized issue before contract review. Read it back and bind its body. Post progress and
+evidence in comments, keeping the accepted body stable. On recovery reconcile remote state and
+journal before retrying writes. Never duplicate, force-push or overwrite unrelated work.
+After implementation or correction, commit only authorized task files before technical review.
+Review the full base-to-commit diff and files. Keep local results separate from the candidate.
+
 ## Run the cycle
 
 1. Dispatch $bmad-agent-analyst for focused research against actual sources. Dispatch $bmad-agent-po
@@ -87,7 +97,14 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 ## Publication boundary
 
 Local success grants no remote authority. For publication require an explicit destination and authorization.
-After any authorized push follow the project's CI observation limits. Before merge require the exact clean
+After local acceptance recheck contract, base, clean product and reviewed HEAD. Push that exact commit
+to the authorized branch and use gh to create or update its draft PR. Link the issue, scope and proof.
+Confirm repository, branch, base and head by readback. Observe required checks on that SHA within
+project limits. Hold on missing, pending or failed checks. Only when green and authorized, mark ready
+for review. Recheck the issue, PR feedback and revision bindings before the final verifier below.
+Record progress, blockers or the verified PR and check links on the issue and in the journal. Keep
+the issue open. On drift reopen affected gates. Only present a merge handoff after verification.
+Before merge require the exact clean
 reviewed head, fresh successful verification, resolved PR feedback and all configured checks successful
 on that SHA. From the project root run python3 -B "$HOME/.agents/skills/bmad-delivery/ci.py" SHA --pr NUMBER using the
 accepted full commit ID. Run again with the integrated SHA and --release for release verification.
