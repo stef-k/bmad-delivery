@@ -36,9 +36,10 @@ def read_json(path):
 
 def fingerprint(folder):
     files = {}
-    for path in folder.rglob("*"):
+    for path in folder.iterdir():
         check(not path.is_symlink(), f"Unexpected link: {path}")
-        if path.is_file() and path != folder / STAMP:
+        check(path.is_file(), f"Unexpected entry: {path}")
+        if path != folder / STAMP:
             files[str(path.relative_to(folder))] = hashlib.sha256(path.read_bytes()).hexdigest()
     return files
 
@@ -62,8 +63,12 @@ def plan_hook(path, old, new):
     check(isinstance(entries, list), "Invalid SessionStart configuration")
     if old:
         check(entries.count(old) == 1, "Managed hook missing, duplicated or edited")
-        entries.remove(old)
-    if new:
+        if new:
+            check(old == new or new not in entries, "Hook conflict")
+            entries[entries.index(old)] = new
+        else:
+            entries.remove(old)
+    elif new:
         check(new not in entries, "Refusing to adopt an existing hook")
         entries.append(new)
     return data
@@ -85,6 +90,8 @@ def install(root, remove):
         check_runtime(root)
     new = None if remove else read_json(SOURCE / "session-start.json")
     data = plan_hook(hookfile, old, new)
+    if old and new and files == fingerprint(SOURCE):
+        return
     target.parent.mkdir(parents=True, exist_ok=True)
     hookfile.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:

@@ -21,7 +21,8 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 - Use BMAD's tickets.py status, find and next against the selected tree. Respect dependencies, unknowns
   and human checkpoints. Reconcile linked GitHub issues via the PO's tracker rules and gh readback.
   Stop on disagreement. Never publish without explicit authority.
-- Use the epic's sibling epic-<slug>-result.md as the sole coordinator journal. Preserve BMAD frontmatter,
+- Use <epic-folder>/epic-<slug>-result.md **inside** the folder beside epic-<slug>.md as the sole
+  coordinator journal. Locate existing results by ticket before creating one. Preserve BMAD frontmatter,
   original baseline_revision, status and prior entries. Read it on entry and after interruption or compaction.
   Before each dispatch append role, attempt, input revisions and pending action. Record worker ID, outcome,
   blockers, rationale and next action on return. Count failed attempts against any caller budget.
@@ -63,7 +64,8 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 Local success grants no remote authority. For publication require an explicit destination and authorization.
 After any authorized push follow the project's CI observation limits. Before merge require the exact clean
 reviewed head, fresh successful verification, resolved PR feedback and all configured checks successful
-on that SHA. Run this skill's ci.py with the PR number and accepted SHA from the project root.
+on that SHA. From the project root run python3 .agents/skills/bmad-delivery/ci.py SHA --pr NUMBER using the
+accepted full commit ID. Run again with the integrated SHA and --release for release verification.
 Missing settings, drift, skipped checks and unknown or failed results block. Never infer consent from CI.
 Present repository, PR, base, head and evidence to the owner. Stop for explicit approval after CI.
 Only the owner performs merge. Require separate explicit owner approval for the exact release, tag and

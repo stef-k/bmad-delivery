@@ -7,6 +7,7 @@ post_install_message = "Use $bmad-delivery with an epic path and a story referen
 required_skills = [
   { skill = "bmad-review", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-agent-dev", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-pm", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
   { skill = "bmad-agent-po", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
   { skill = "bmad-agent-analyst", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
   { skill = "bmad-agent-architect", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
