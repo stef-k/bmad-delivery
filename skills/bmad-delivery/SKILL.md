@@ -56,17 +56,20 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
    Reviewers must not edit the product. Confirm inputs unchanged.
 4. After technical PASS dispatch these acceptance reviews in order, one fresh independent worker each.
    Use $bmad-agent-dev TEST headless direct, scratch-only probes, no product or ticket edits. Require
-   unchanged inputs before and after each review. Record separate verdicts with worker, revision binding
+   unchanged inputs before and after each review. Derive scope independently from accepted sources and
+   decisions. Challenge prior conclusions. Record separate verdicts with worker, revision binding
    and observed evidence in the story result. Advance only on PASS or justified UX exclusion.
    - **Full contract-to-code** for every implementation. Map every accepted requirement to the complete
      implementation and executable proof (command, expected and actual behavior). Check omissions,
-     cross-component interactions, boundaries and failure paths beyond the diff and existing tests.
+     placeholders and bypasses. Exercise unchanged entry points, component interactions, boundaries,
+     failure paths and persisted outcomes where applicable. A deferred contract gap still blocks.
    - **UX/UI-to-product** after full PASS whenever any interface or user journey is affected, even
      indirectly. Otherwise record why no user experience changes. Run the actual product and exercise
      relevant actions, navigation, states, errors and recovery. Capture and visually inspect rendered
-     screenshots at applicable sizes. Report paths, observations, usability and consistency against the
-     accepted design. Source, DOM assertions and screenshots alone cannot pass. Missing runtime access,
-     unobserved criteria or unavailable visual evidence mean BLOCK.
+     screenshots at applicable sizes. Compare the whole journey with accepted UX and mockups. Can users
+     identify the target, understand consequences and see what actually happened? Report screenshot
+     paths, observations, usability and consistency. Source or DOM checks alone cannot pass.
+     Missing runtime access, unobserved criteria or unavailable visual evidence mean BLOCK.
 5. For material findings at any review or validation, dispatch a fresh appropriate fixer to reproduce,
    correct and verify, then fresh independent reviewers. Contract changes reopen contract review.
    Any implementation change or new commit invalidates technical and both acceptance verdicts and
