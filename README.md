@@ -158,7 +158,17 @@ Allow 35 worker attempts total and one CI observation per stage per revision.
 Continue independent work through holds. I perform merges and releases.
 ```
 
-For the whole epic omit the list and supply mappings for all stories. Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays held even when already started. Independently isolated work on 3 can proceed. Expect each story's status, evidence, holds, remaining budget and next action. For local-only work use the [local limits](#run-a-story) and explicitly accept each verified local revision to unlock dependents.
+For the whole epic replace the story selection and order with “Use $bmad-delivery to deliver all of
+`_bmad-output/epic-checkout` as approved at HEAD.” For hosted delivery supply issue and branch
+mappings for every story, identify the parent and grant publication permission.
+For example, “The epic maps to OWNER/REPO#40. Publish the full selection, sources, contracts
+and shared recovery history on #40 before dispatch and keep that history current.”
+
+If the stories have no common hosted parent and the epic needs no planning, designate a
+selected issue such as #41 for the same publication instead. Hosted planning always requires
+[a verified epic issue](#plan-one-approved-epic) from the start.
+
+Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays held even when already started. Independently isolated work on 3 can proceed. Expect each story's status, evidence, holds, remaining budget and next action. For local-only work use the [local limits](#run-a-story) and explicitly accept each verified local revision to unlock dependents.
 
 The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. A story list alone grants no parent closure.
 
@@ -185,9 +195,10 @@ Continue independent work through holds. Only I merge and release.
 
 For a tracker instead select “tracker issue #40 and its required children” and authorize its
 history and closure there. For a list without a parent select “only issues #41 and #52, use #41
-for shared history” and omit milestone closure. Name any allowed descendants explicitly. For
-a BMAD epic use [Run an epic](#run-an-epic). To stop after accepted plans grant only planning
-and evidence permissions. “Clear the tracker” cannot identify or authorize the work.
+for full publication of the selection, sources and shared recovery history” and omit milestone
+closure. Name any allowed descendants explicitly. For a whole BMAD epic include the
+[epic mapping and publication permissions](#deliver-eligible-stories). To stop after accepted
+plans grant only planning and evidence permissions. “Clear the tracker” cannot identify or authorize the work.
 
 Expect a saved membership list, independent cross-epic review, then serial work. A shared
 child is handled once. An outside dependency can hold delivery without being added. Material
