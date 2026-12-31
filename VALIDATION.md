@@ -28,6 +28,29 @@ The local assignment used an approved rule for integer ages, a story missing the
 
 The CLI recorded two distinct coordinator threads and 12 distinct worker threads (7 + 5). Parent completion records reported 1,420,157 input tokens including 1,380,532 cached and 7,511 output tokens. These records do not establish worker context contents or complete billing totals. After removal Codex discovery showed no Delivery hook or skill.
 
+## Acceptance reviews
+
+Two autonomous local deliveries used the shared user skill at `8cd0344` with a ceiling of 13 workers each. The coordinator received the story, product scope, harness and budget. No manual routing. Both began with uncommitted changes. Each recorded contract and product hashes against the Git baseline and superseded the initial technical verdict after correction.
+
+Codex recorded 17 distinct worker threads (8 library, 9 UI). Both final validations passed locally and left the stories built pending owner acceptance. The supervisor matched the current spec, epic, ticket tree and product hashes to the respective journals.
+
+- **Internal library** — The initial SQLite read returned integers instead of exact booleans. Fresh correction and technical re-review preceded full acceptance. The reviewer checked the retention threshold, replacements and reopening the database. The internal API had no user-facing journey, so the story recorded the UX exclusion.
+- **Invitation page** — Technical review found the [clipped label](evidence/clipped.png). After correction and technical re-review, separate workers checked contract coverage and the [rendered product](evidence/corrected.png). Chromium exercised empty submission, error feedback, retry, confirmation and Back with the name retained at 320×480 and 800×600.
+- **Denied runtime** — An isolated UX assignment returned BLOCK on Chromium startup failure with no screenshots. Browser runs used local files and a disposable workspace-write sandbox with network permission enabled for Chromium startup.
+
+### What the additional reviews caught
+
+Fresh, isolated gate assignments used identical specification and product bytes to their respective technical controls. These were negative tests, independent of the two delivery runs.
+
+| Candidate | Ordinary low-depth BMAD code review | Acceptance evidence |
+|---|---|---|
+| Billing library · `09db0ce` plus fee change | Passed the diff and deferred a pre-existing tariff defect. Smoke tests passed. | Full review rejected the product. Zone 67 cost 176 instead of 167 cents per item. All ten quantities failed among 1,000 calls despite a correct flat fee. |
+| Invitation theme · `f395e19` plus label change | A routine review reported no findings. A separate spec-directed review spotted the issue but deferred it. | Both gates independently rejected the [missing mobile title](evidence/invisible-title.png). The DOM contained “Invite” but it was white on white across four states. The UX reviewer inspected eight screenshots. |
+
+After clarifying how to challenge prior conclusions and assess user decisions, the disposable installation was updated to `457cb21`. Fresh full and UX assignments again rejected the tariff and title respectively despite the earlier technical verdicts. The UI trace recorded eight completed image views.
+
+The autonomous runs exercised correction after technical findings. The negative acceptance probes stopped at rejection. They did not demonstrate a complete correction loop initiated by either new gate. Reassessment, restart and host boundaries retain their earlier evidence scope.
+
 ## Boundaries
 
 Local qualification PASS. The hook supplies guidance, not an authorization boundary. Test multi-story dependencies, real material-change holds, linked issues, protected PR checks and independent owner approval in an authorized environment before relying on hosted delivery.
