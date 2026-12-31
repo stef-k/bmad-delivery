@@ -60,6 +60,22 @@ Repeat the request after a restart. You can also name `$bmad-delivery` directly.
 
 Allow writable scratch space and BMAD render snapshots. In offline sandboxes provide local Jinja2, MarkupSafe and PyYAML wheels and specify uv's `--no-index --find-links` flags in project guidance.
 
+### Acceptance before final verification
+
+After technical code review passes, the coordinator dispatches separate fresh reviewers in sequence.
+Both use BMAD Method’s developer TEST mode with scratch-only probes.
+
+| Gate | When required | Evidence in the story result |
+|---|---|---|
+| Full contract-to-code | Every implementation | Each accepted requirement mapped to complete code and observed executable results, including omissions, interactions, edge cases and failures beyond the diff |
+| UX/UI-to-product | Any direct or indirect impact on an interface or user journey | Actual product actions, navigation, states, errors and recovery, with inspected screenshot paths and usability and consistency findings. Otherwise record why the gate does not apply |
+
+Provide a runnable project harness and authorized runtime access, including a way to capture and view rendered screens for UI work. Keep evidence project-local and free of sensitive data. Missing required access or proof blocks delivery. A passing test suite alone cannot establish visual acceptance.
+
+Record each reviewer and verdict against the accepted source hashes, base, HEAD and complete working changes. On recovery, older results without a required gate leave it pending. A fresh worker fixes findings. Changed code or a new commit restarts technical review, both applicable gates and final verification. Contract changes reopen contract review first. Recurring failures go to architecture reassessment. Budget exhaustion pauses work.
+
+These are coordinator instructions. Neither the startup hook nor the CI reader enforces review order or authenticates evidence.
+
 ## CI and owner decisions
 
 Before publication, configure `.bmad-delivery.toml` in the project root from [the example](project.example.toml). Use the actual repository, target branch, required check-run names and numeric GitHub App IDs. Keep this policy under owner review. The example fails until configured. Missing settings block CI verification only.

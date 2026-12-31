@@ -37,7 +37,8 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
   from the epic instead of copying reports. Leave built distinct from owner-approved done.
 - Bind contract PASS to SHA-256 of the master spec, applicable architecture, epic, tickets.toml,
   story and other binding sources, plus linked issue identity and accepted body digest where applicable.
-  Bind every implementation verdict (including UX applicability) to that contract, base, candidate HEAD and complete reviewed change including new files.
+  Bind every implementation verdict (including UX applicability) to that contract, base,
+  candidate HEAD and complete reviewed change including new files.
   For local uncommitted work hash actual product files and record paths and deletions. Separate reporting
   artifacts from product changes. Recompute before use and after edits. Reject stale evidence and restart
   the earliest affected review. On recovery treat missing gates in older results as pending.
@@ -52,6 +53,7 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 3. For new work dispatch $bmad-agent-dev auto, direct, review=none, commit=none with exact scope and
    verification commands. For an existing candidate start with review. Dispatch $bmad-code-review
    headless fixes=handoff for an independent audit of the actual files and diff against the contract.
+   Reviewers must not edit the product. Confirm inputs unchanged.
 4. After technical PASS dispatch these acceptance reviews in order, one fresh independent worker each.
    Use $bmad-agent-dev TEST headless direct, scratch-only probes, no product or ticket edits. Require
    unchanged inputs before and after each review. Record separate verdicts with worker, revision binding
@@ -75,9 +77,9 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
    Hold for explicit owner approval of material changes to design, scope or behavior. On approval update
    decisions and affected contracts through fresh workers and repeat affected reviews. Otherwise apply
    the safe remedy through a fresh fixer and reviewer. Hold on unresolved disagreement or exhausted budget.
-6. After all applicable reviews pass, dispatch a fresh developer for read-only validation on the final revision. Run required
-   project checks and verify observed results against each criterion. Reopen failures. Report missing
-   checks explicitly. Record verified hashes, local outcome and pending action before stopping.
+6. After all applicable reviews pass, dispatch a fresh developer for read-only validation on the final
+   revision. Run required project checks and verify observed results against each criterion. Reopen failures.
+   Report missing checks explicitly. Record verified hashes, local outcome and pending action before stopping.
 
 ## Publication boundary
 
