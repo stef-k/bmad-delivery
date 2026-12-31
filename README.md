@@ -86,6 +86,21 @@ Record each reviewer and verdict against the accepted source hashes, base, HEAD 
 
 These are coordinator instructions. Neither the startup hook nor the CI reader enforces review order or authenticates evidence.
 
+## Delegate GitHub delivery
+
+Use a dedicated feature branch and configure the project CI policy below. The coordinator needs Git write access to the checkout and its Git metadata, authenticated push access and an authenticated `gh` session. Limit credentials to the intended repository and required operations. Only delegate writes in a trusted workspace.
+
+For example, replace the local-only instruction above with your actual scope and permissions.
+
+```text
+Authorize the coordinator to commit this story’s files and push feature/checkout
+to OWNER/REPO. Update issue #42 with progress and evidence. Create or update
+one draft PR into main. Mark it ready for review after the required checks pass.
+Leave merge, issue closure and release to the owner.
+```
+
+Name an existing issue or explicitly authorize creating one. The coordinator reads back the issue, commits before technical review and pushes the reviewed SHA after local acceptance. It checks the draft against the expected repository and branches, waits within the project's CI budget, then verifies the ready PR using the CI reader. A blocked check, unexpected remote change or missing permission stops the handoff. On recovery, use the same project and authorization scope so the coordinator can reconcile existing work before retrying.
+
 ## CI and owner decisions
 
 Before publication, configure `.bmad-delivery.toml` in the project root from [the example](project.example.toml). Use the actual repository, target branch, required check-run names and numeric GitHub App IDs. Keep this policy under owner review. The example fails until configured. Missing settings block CI verification only.

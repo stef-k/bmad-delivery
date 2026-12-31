@@ -4,6 +4,10 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
+### Added
+
+- With explicit authorization, the coordinator can commit before review, push the reviewed revision, synchronize issue comments, open or update a draft PR and verify the ready PR before handing it to the owner.
+
 ## 0.1.0 - Unreleased
 
 ### Added
