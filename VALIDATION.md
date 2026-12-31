@@ -72,6 +72,17 @@ The disposable Git base and HEAD stayed at `45342fee7a67720f501b33acb2dead9de18b
 - Contract (SPEC.md, epic, tickets.toml, story) — `c9016bd2e2438941da5a27999b3dd50238ef2a322b8048f3654169f2e7a6b665`
 - Product (index.html, style.css, brand.png) — `59143fe9db4b27f5d17321bbfaf9de6f27afdb2adcb03c34ac55c57b9f39551b`
 
+## Autonomous GitHub delivery · 31 December 2026
+
+**PASS through owner handoff.** The original [collections pilot](https://github.com/stef-k/bmad-delivery-pilot/pull/2#issuecomment-8257307924) established recovery, rejection of stale evidence and the draft and CI holds. Its supervisor published the branch and PR. That PR stayed open at `8ccd8b82c53131b0fa22e0a01f08139b22c620bc`.
+
+The new run used the skill at `b28712bf3f377a8244589cad4bdcaea352eaee56` in a disposable user home. The supervisor supplied a fresh branch, approved test-only story, scoped authorization and a ten-worker limit. One coordinator used seven distinct workers in 6m 59s. No supervisor routing, commits to the pilot, remote writes or tracker updates occurred during the run.
+
+1. The coordinator created [issue #3](https://github.com/stef-k/bmad-delivery-pilot/issues/3), bound its exact body and [reported progress](https://github.com/stef-k/bmad-delivery-pilot/issues/3#issuecomment-8257437653). Body SHA-256 stayed `ce591830c1825963245cedb72557e5ccde393b62b609642e64126354fb6bf09f`.
+2. It committed one CSV regression test and three ticket inputs before independent review. Base `ff99ca43745ecd5be56b6591df3cd6d0db4b4dfa`, head `a2abb15f9195f7674cd8d9234f42a02779910547`. Both tests passed. Five acceptance probes confirmed the test detects corrupted records. No user interface changed.
+3. The coordinator pushed that SHA to `feature/csv-quoted-record`, created [draft PR #4](https://github.com/stef-k/bmad-delivery-pilot/pull/4) into main and observed the [required check](https://github.com/stef-k/bmad-delivery-pilot/actions/runs/52986949978/job/164059706098). After success it marked the PR ready, reconciled feedback and revision bindings and ran the unchanged CI reader with the reviewed SHA and `--pr 4`.
+4. Only after verification did it [record the owner handoff](https://github.com/stef-k/bmad-delivery-pilot/issues/3#issuecomment-8257541535). Readback confirmed the unchanged issue body, exact PR revisions and successful CSV contract check from App 15368. The issue remained open and the PR unmerged with auto-merge off.
+
 ## Boundaries
 
-Local qualification PASS. The hook supplies guidance, not an authorization boundary. Test multi-story dependencies, real material-change holds, linked issues, protected PR checks and independent owner approval in an authorized environment before relying on hosted delivery.
+The hook and coordinator instructions do not enforce permissions. This pilot exercised new issue and PR creation on a successful run. It did not repeat the prior failed-check and recovery tests or exercise updating an existing draft, multi-story dependencies, material design changes, merge or release.
