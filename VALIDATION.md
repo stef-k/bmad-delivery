@@ -10,7 +10,17 @@ In the extracted release directory, run the bundled tests.
 python3 -B -m unittest -v test_delivery
 ```
 
-Expect three passing tests. They check that the installer preserves unrelated hooks and refuses unexpected edits, the project detector respects Git boundaries, and the CI reader rejects mismatched or incomplete results. The tests use temporary directories and local data. They do not authenticate to GitHub or run an agent.
+Expect the package tests to pass. They check that the installer preserves unrelated hooks and refuses unexpected edits, the project detector respects Git boundaries, and the CI reader rejects mismatched or incomplete results. The tests use temporary directories and local data. They do not authenticate to GitHub or run an agent.
+
+## Bootstrap qualification
+
+Run the same suite from the trusted guide checkout for the new policy cases. They use simulated GitHub responses and real temporary TOML files. Check that the proposal includes saved, protected, ruleset and workflow jobs across pages, leaves the file untouched until approval, preserves other settings and passes the reopened mapping to the existing ready-PR reader. Unavailable metadata must be visible. A changed target, missing page, unsafe file or invalid producer must block.
+
+A scripted disposable trial used Node 26.13.0 and Skills CLI 1.13.1 with both tagged commands (25 skills at `8ab4695`) and checksum-verified Delivery v0.1.0. Two Git roots kept separate project names and unchanged instructions, specs, story and saved configuration on repeat setup. Scripted answers cleared native questions. Repeated setup reported current and unchanged. Ticket status and direct detection worked in both roots. A plain checkout was silent. Two updates retained identical installed bytes and hook, and two removals preserved an unrelated Stop hook.
+
+Read-only discovery on this repository at `b7865d8b91c40bacf3a4851a338cc06561624f43` matched the saved main policy for Delivery package from App 15368. This observation does not verify candidate CI.
+
+**Interactive qualification pending.** Start in a clean disposable account outside the project with the [ordinary request](README.md#start). Retain a redacted transcript of consent, source and checksum checks, restart, human hook trust, fresh discovery, confirmed defaults, activation, bounded story dispatch and recovery. Interrupt before trust and after dispatch. Confirm no duplicate installation or attempt, no activation after refusal and no scope expansion. Also try a bad checksum, edited hook and incompatible project shadow. Scripted answers and detector output cannot prove this journey.
 
 ## Check project detection
 

@@ -1,6 +1,9 @@
 """Local boundary tests. No Codex, network, or existing project writes."""
 
+import argparse
 import json
+import os
+from contextlib import chdir
 import runpy
 import subprocess
 import sys
@@ -10,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import install
+import policy
 
 CI = runpy.run_path(str(install.SOURCE / "ci.py"))
 
@@ -78,3 +82,80 @@ class PackageTests(unittest.TestCase):
                      [dict(check, head_sha="b" * 40)], [dict(check, app={"id": 1})]):
             with self.subTest(runs=runs), self.assertRaises(ValueError):
                 verify({"unit": 2}, sha, runs)
+
+
+class PolicyTests(unittest.TestCase):
+    def test_approval_preserves_settings_and_binds_paginated_producers(self):
+        sha = "a" * 40
+        jobs = [dict(id=app, name=name, head_sha=sha, app={"id": app}, status="completed",
+                     conclusion="success", html_url="fixture") for name, app in
+                (("workflow", 1), ("protected", 2), ("rules", 3), ("saved", 4))]
+        protection = {"contexts": ["protected"], "checks": [{"context": "protected", "app_id": 2}]}
+        rules = [[{"type": "required_status_checks", "parameters": {
+            "required_status_checks": [{"context": "rules", "integration_id": 3}]}}]]
+        pages = [dict(total_count=4, check_runs=jobs[:2]), dict(total_count=4, check_runs=jobs[2:])]
+        expected = {"workflow": 1, "protected": 2, "rules": 3, "saved": 4}
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.object(policy, "target", return_value={}), \
+                patch.object(policy, "metadata", return_value=(protection, rules, [])), \
+                patch.object(policy, "runs", return_value=pages):
+            path = Path(".bmad-delivery.toml")
+            original = 'repository="owner/repo"\nbase="main"\n[required]\nsaved=4\n[custom]\nkeep=true\n'
+            path.write_text(original)
+            args = ["owner/repo", "main", sha, "--job", "workflow"]
+            proposal = policy.prepare(args)
+            self.assertEqual(proposal["required"], expected)
+            self.assertEqual(path.read_text(), original)
+            candidate = Path("draft")
+            candidate.write_text(original.replace("saved=4", "saved=4\nworkflow=1\nprotected=2\nrules=3"))
+            apply = args + ["--approve", proposal["approval"], "--candidate", str(candidate)]
+            path.write_text(original + "# changed\n")
+            with self.assertRaises(ValueError):
+                policy.prepare(apply)
+            self.assertTrue(path.read_text().endswith("# changed\n"))
+            path.write_text(original)
+            policy.prepare(apply)
+            self.assertEqual(CI["config"](), dict(repository="owner/repo", base="main",
+                                                  required=expected, custom={"keep": True}))
+            ready = dict(state="OPEN", isDraft=False, headRefOid=sha, baseRefName="main")
+            observe = CI["observe"]
+            request = argparse.Namespace(pr=1, sha=sha)
+            with patch.dict(observe.__globals__, read=lambda *a: pages if a[0] == "api" else ready):
+                observe(request)
+            for changed in (dict(ready, isDraft=True), dict(ready, headRefOid="b" * 40)):
+                responses = iter([ready, pages, changed])
+                with patch.dict(observe.__globals__, read=lambda *a: next(responses)), self.assertRaises(ValueError):
+                    observe(request)
+            missing = jobs[1:]
+            ambiguous = jobs + [dict(jobs[0], id=5, app={"id": 9})]
+            invalid = [dict(jobs[0], app={"id": True}), *jobs[1:]]
+            for bad in ([], pages[:1], [dict(total_count=3, check_runs=missing)],
+                        [dict(total_count=5, check_runs=ambiguous)],
+                        [dict(total_count=4, check_runs=invalid)]):
+                with self.subTest(bad=bad), patch.object(policy, "runs", return_value=bad), \
+                        self.assertRaises(ValueError):
+                    policy.prepare(args)
+
+    def test_unavailable_metadata_needs_decision_and_changed_target_invalidates_it(self):
+        sha = "a" * 40
+        check = {"id": 1, "name": "unit", "head_sha": sha, "app": {"id": 9}}
+        args = ["owner/repo", "main", sha, "--job", "unit"]
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), \
+                patch.object(policy, "target", return_value={"base_sha": sha}) as target, \
+                patch.object(policy, "api", side_effect=[
+                    subprocess.CalledProcessError(1, "gh", stderr="HTTP 403"), [[]]] * 3), \
+                patch.object(policy, "runs", return_value=[dict(total_count=1, check_runs=[check])]):
+            path = Path(".bmad-delivery.toml")
+            proposed = policy.prepare(args)
+            self.assertEqual(proposed["unavailable"], ["protection unavailable (403)"])
+            self.assertFalse(path.exists())
+            approved = args + ["--approve", proposed["approval"]]
+            target.return_value = {"base_sha": "b" * 40}
+            with self.assertRaises(ValueError):
+                policy.prepare(approved)
+            self.assertFalse(path.exists())
+            target.return_value = {"base_sha": sha}
+            policy.prepare(approved)
+            self.assertEqual(CI["config"]()["required"], {"unit": 9})
+            os.link(path, "linked")
+            with self.assertRaises(ValueError):
+                policy.prepare(approved)
