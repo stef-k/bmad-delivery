@@ -1,14 +1,20 @@
 # BMAD Delivery
 
-Install once per user. Open any initialized BMAD Method project in Codex and ask for delivery. The coordinator dispatches fresh workers for research, contract hardening, implementation, independent review, correction and verification. A recurring blocker goes to an architect. Material decisions, merges and releases stay with the owner.
+BMAD Delivery is a user-level Codex skill for delivering a BMAD Method story or epic. Install it once, open an initialized project and ask for delivery. The coordinator dispatches fresh workers for research, contract hardening, implementation, independent review, correction and verification. A recurring blocker goes to an architect. Material decisions, merges and releases stay with the owner.
 
 Version **0.1.0** targets Linux, Python 3.11+, Git, uv, [BMAD Method 7.3.0](https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc) and [Codex CLI 0.180.0](https://github.com/openai/codex/tree/rust-v0.180.0). Setup checks the Codex version. Project detection checks BMAD at session time. GitHub operations require authenticated `gh`. See [validation](VALIDATION.md).
 
+## Before you start
+
+You need read access to this private repository, an authenticated Codex CLI with subagents and hooks enabled, and a BMAD project with Core Tools and Method initialized. Bring your own project specification, architecture, ticket tree and verification commands. The extension includes no model access, dependencies or BMAD installation. Each worker uses your Codex allowance.
+
 ## Install once
 
-Run from the reviewed extension checkout under your normal user account. Close sessions using the package and avoid concurrent edits to your hook configuration.
+Download a reviewed source archive from [Releases](https://github.com/stef-k/bmad-delivery/releases) and extract it, or use a reviewed Git revision. Before the first release, use the exact candidate commit supplied by the maintainer. From the directory containing `install.py`, use your normal user account. Close sessions using the package and avoid concurrent edits to your hook configuration.
 
 ```bash
+codex --version
+uv --version
 python3 install.py install
 ```
 
@@ -60,6 +66,8 @@ Repeat the request after a restart. You can also name `$bmad-delivery` directly.
 
 Allow writable scratch space and BMAD render snapshots. In offline sandboxes provide local Jinja2, MarkupSafe and PyYAML wheels and specify uv's `--no-index --find-links` flags in project guidance.
 
+For a linked issue, include the repository, issue number and accepted sources. The coordinator compares the GitHub readback with the local ticket. Resolve disagreements before work continues. Authorize remote writes separately. Local proof stays in the project until you choose to share it.
+
 ### Acceptance before final verification
 
 After technical code review passes, the coordinator dispatches separate fresh reviewers in sequence.
@@ -82,7 +90,14 @@ These are coordinator instructions. Neither the startup hook nor the CI reader e
 
 Before publication, configure `.bmad-delivery.toml` in the project root from [the example](project.example.toml). Use the actual repository, target branch, required check-run names and numeric GitHub App IDs. Keep this policy under owner review. The example fails until configured. Missing settings block CI verification only.
 
-Run at the corresponding BMAD project root with the freshly reviewed commit or verified integrated release SHA.
+Set `reviewed_sha` to the full reviewed commit. Inspect a known run in the target repository and match its check names and App IDs to trusted workflows. Never infer the required set from a single green job.
+
+```bash
+gh api --paginate "repos/OWNER/REPOSITORY/commits/$reviewed_sha/check-runs" \
+  --jq '.check_runs[] | [.name, .app.id, .conclusion]'
+```
+
+Set `pr_number` to the open PR number and `release_sha` to the verified integrated commit when preparing a release. Run the applicable command from the BMAD project root.
 
 ```bash
 python3 -B "$HOME/.agents/skills/bmad-delivery/ci.py" "$reviewed_sha" --pr "$pr_number"
@@ -95,11 +110,29 @@ The owner separately approves and performs merge and release after fresh verific
 
 ## Update or remove
 
+For an update, extract the new reviewed version into a fresh folder and run the first command there. To uninstall, run only the second command from a trusted copy. Use the same user and Codex home as installation.
+
 ```bash
 python3 install.py update
+```
+
+To remove the skill and its hook, run
+
+```bash
 python3 install.py remove
 ```
 
 Use a reviewed checkout for updates. Both install and update reconcile the same files. No remote upgrade runs. Preserve local edits and reconcile drift before retrying. Existing hook entries keep their order and content, though JSON formatting may change. Empty containers may remain after removal. Review trust again if the hook changes. The installer leaves project evidence and policies in place.
+
+## Limits and privacy
+
+- One initialized project per thread. Coordinate related repositories separately. The hook restores guidance on session events. It does not schedule background work or recover an interrupted worker automatically.
+- A draft PR, missing check, changed head or unavailable GitHub access blocks merge verification. The CI reader observes once. Local tests cannot replace hosted checks. Configure host protections where supported.
+- The installer manages local files. Delivery sessions can send project material to Codex and use GitHub through your authenticated CLI. Review applicable access and data policies before use. Keep private specifications, logs, screenshots and secrets out of public reports.
+- Review your project’s tools, hook trust and sandbox settings before dispatch. Role instructions alone cannot prevent an authorized account from writing to a repository.
+
+## Development and support
+
+See the [changelog](CHANGELOG.md), [license](LICENSE), [contribution guidance](https://github.com/stef-k/.github/blob/main/docs/CONTRIBUTING.md) and [security reporting instructions](SECURITY.md).
 
 Run `python3 -B -m unittest -v` for local tests. Requalify discovery, lifecycle hooks and handoffs before changing version pins.

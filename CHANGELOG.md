@@ -4,7 +4,7 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
-## 0.1.0 - 2026-12-31
+## 0.1.0 - Unreleased
 
 ### Added
 
