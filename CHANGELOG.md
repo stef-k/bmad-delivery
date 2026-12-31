@@ -4,16 +4,16 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
-### Added
-
-- With explicit authorization, the coordinator can commit before review, push the reviewed revision, synchronize issue comments, open or update a draft PR and verify the ready PR before handing it to the owner.
-
-## 0.1.0 - Unreleased
+## [0.1.0](https://github.com/stef-k/bmad-delivery/releases/tag/v0.1.0) - 2026-12-31
 
 ### Added
 
-- Install, update or remove one user-level delivery skill and Codex session hook. Migrate an intact legacy project copy without replacing unrelated hooks.
-- Coordinate fresh workers through research, contract refinement, independent reviews, implementation and correction using BMAD Method 7.3.0 and Codex CLI 0.180.0.
-- Retain project-local ticket decisions and revision-bound evidence across restarts. Escalate recurring failures to architecture review.
-- Require full contract acceptance and, for user-facing work, a live product review with inspected screenshots.
-- Check configured GitHub checks on the reviewed commit and retain separate owner decisions for merge and release.
+- Install one Codex skill and session hook for all initialized BMAD projects. Update or remove the package without replacing unrelated hooks.
+- Coordinate fresh workers through research, contract refinement, implementation, review and correction. Escalate recurring failures for architecture review.
+- Check every accepted requirement against the implementation. For user-facing changes, require a live product walkthrough and inspection of rendered screenshots.
+- Resume from project-local tickets, decisions and review evidence. Reopen affected reviews when the contract or implementation changes.
+- Authorize the coordinator to commit, push a feature branch, synchronize GitHub issues and prepare a pull request. Verify required checks on the reviewed commit before owner handoff.
+
+### Compatibility
+
+- Linux, Python 3.11 or later, Git, uv, BMAD Core Tools and Method 7.3.0, and Codex CLI 0.180.0. GitHub delivery also requires an authenticated GitHub CLI.
