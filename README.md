@@ -4,9 +4,9 @@ Break an approved BMAD Method epic into independently reviewed stories or turn a
 
 Install once per Linux user. Each project keeps its own tickets, decisions, review evidence and CI settings. Opening a project never starts work on its own.
 
-[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
+[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
-**Unreleased coordination changes.** The pinned v0.1.0 download supports individual stories. For [epic planning and delivery](#run-an-epic), full issue publication and automatic post-merge reconciliation, use the matching skill in this trusted source revision. After ordinary setup, close sessions and run `python3 install.py update` from that verified checkout as the installing user. Restart and compare the installed SKILL.md with this revision. The module version alone cannot distinguish the two. Keep the existing hook, project setup, CI policy and native results. Missing proof in older records reopens the affected step.
+**Unreleased coordination changes.** The pinned v0.1.0 download supports individual stories. For [epic planning and delivery](#run-an-epic), [tracker delivery](#run-a-tracker-or-milestone), full issue publication and automatic post-merge reconciliation, use the matching skill in this trusted source revision. After ordinary setup, close sessions and run `python3 install.py update` from that verified checkout as the installing user. Restart and compare the installed SKILL.md with this revision. The module version alone cannot distinguish the two. Keep the existing hook, project setup, CI policy and native results. Missing proof in older records reopens the affected step.
 
 ## Start
 
@@ -160,9 +160,53 @@ Continue independent work through holds. I perform merges and releases.
 
 For the whole epic omit the list and supply mappings for all stories. Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays held even when already started. Independently isolated work on 3 can proceed. Expect each story's status, evidence, holds, remaining budget and next action. For local-only work use the [local limits](#run-a-story) and explicitly accept each verified local revision to unlock dependents.
 
-The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. This scope excludes planning later epics, tracker or milestone orchestration, parent closure and cross-repository delivery.
+The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. A story list alone grants no parent closure.
+
+## Run a tracker or milestone
+
+Use the updated skill in one prepared project with [GitHub setup](#github-setup) complete.
+Choose a bounded selection, identify its approved sources and give the limits once. For example, if
+the milestone contains two epic issues and you can share all contracts and evidence, ask the following.
+
+```text
+Use $bmad-delivery to plan and deliver OWNER/REPO milestone 4 into main.
+Include its current issues and their required sub-issues. Use docs/master.md
+at HEAD and the approved checkout (#41) and shipping (#52) epics, in that
+order when eligible. Use #41 for shared history. Run python3 -m unittest.
+Authorize native planning, full publication and progress comments on those
+issues and children, creating and linking only missing required children.
+Commit on feature/issue-<number>, push reviewed work and maintain one PR
+per story through ready checks. After my merges reconcile native progress,
+the mutable checklist on #41's progress comment and matching docs/roadmap.md
+rows by reviewed PR. Close verified issues and the satisfied milestone.
+Allow 48 worker attempts and one CI observation per stage per revision.
+Continue independent work through holds. Only I merge and release.
+```
+
+For a tracker instead select “tracker issue #40 and its required children” and authorize its
+history and closure there. For a list without a parent select “only issues #41 and #52, use #41
+for shared history” and omit milestone closure. Name any allowed descendants explicitly. For
+a BMAD epic use [Run an epic](#run-an-epic). To stop after accepted plans grant only planning
+and evidence permissions. “Clear the tracker” cannot identify or authorize the work.
+
+Expect a saved membership list, independent cross-epic review, then serial work. A shared
+child is handled once. An outside dependency can hold delivery without being added. Material
+changes require your decision on the exact proposal. Verified owner merges update authorized
+progress automatically. Accepted issue bodies stay intact. If a separate comment cannot satisfy
+a required checklist, closure waits. Protected roadmap edits await integration. Broader
+unfinished containers stay open. Delivery alone never proves release.
+
+At a stop, check each item's state, ready PR revisions and checks, remaining limits and next
+action. **Hosted tracker qualification is pending.** Existing single-story examples do not
+establish multi-epic scale. See [the pilot procedure](VALIDATION.md#hosted-tracker-pilot).
+Cross-repository, unbounded and parallel delivery are outside this workflow.
 
 ### Resume safely
+
+For a tracker keep the original selector and shared history issue link even if membership changes.
+For example, “Resume milestone 4 from OWNER/REPO#41 under the original limits and permissions.
+Check my merges and finish missing progress only.” The coordinator checks the approved snapshot
+against live membership and holds disputed changes. Missing history can block recovery.
 
 Reopen the same checkout and repeat the request, including the remaining budget and permissions. Keep the original baseline and these files together.
 

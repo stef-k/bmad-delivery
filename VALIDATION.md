@@ -83,3 +83,39 @@ In an isolated copy use disposable local Git refs and simulated gh responses and
 - Start without the original checkout or session after publication and again after owner merge. Restore from issue history and Git only. Compare exact file hashes, decisions, baseline, worker attempts, pending operations, remaining limits and next step. Withhold an input or leave an uncertain operation. Verify no replay or overwrite.
 - Merge A while stopped. Advance the target further. Check actual integrated ancestry, content and integrated CI. Interrupt between comment, completed closure, native done and parent progress. Resume twice with open and already completed variants. Count one of each effect. Wrong PR, base or head, incomplete content or missing integrated proof must keep B held.
 - Once B is eligible, interrupt after review and change its candidate with an authorized correction. Require fresh technical, full acceptance, UX, final verification and CI, retaining A and unchanged contract evidence. Compare branch, PR number and write counts. Hold on foreign branches or ambiguous writes. Use the package check fixtures for pending, failed, skipped, wrong producer, moved and successful heads. Verify draft success alone cannot establish ready acceptance.
+
+### Hosted tracker pilot
+
+**Pending.** No hosted multi-epic scale is established here. Use the [tracker request](README.md#run-a-tracker-or-milestone)
+with the matching updated installation and real workers in one authorized disposable repository.
+For each case record expected and observed behavior, PASS or BLOCK, source SHA, installed SKILL.md
+SHA-256, worker identities and activations, inspectable native and hosted proof, elapsed time,
+attempts, interventions and observed usage with gaps. Report actual numbers of epics, stories,
+PRs and merges. Separate live, simulated, reused and unavailable evidence. Fixtures may supplement
+failure cases. Only the live journey can demonstrate autonomous delivery and cold recovery.
+
+1. Select a milestone containing a refined and an unrefined epic, nested work, a cross-epic
+   prerequisite and an independent story. Keep unrelated issues outside it. Compare the saved
+   selector, IDs and graph to all pages and states, native files and ticket commands. Inspect
+   accepted decomposition, child creation receipts, independent coverage and dependency review,
+   current story gates and actual dispatch order. Verify no unrelated writes.
+2. Repeat scope checks for a tracker, explicit list without parent and native epic. Recover each
+   from its designated history. Verify one dispatch per eligible step for a shared child, both
+   parent links, precise holds on conflicting edges and outside blockers, and no work on
+   “clear the tracker” alone.
+3. Hold a PR for CI or owner merge. Verify independent progress. Add an unrelated member, remove
+   required work and change a contract. Restart cold. Compare the original snapshot, holds and
+   residual limits. Reject stale passes and mismatched approval. Supply matching decisions and
+   inspect affected rechecks. Require verified prerequisite delivery before dependent dispatch.
+4. Compare the handoff to live PR heads, bases, producers and checks. Have the owner merge one.
+   Interrupt after a progress write before its receipt. In a fresh initialized checkout recover
+   from Git and issue history. Check exact integrated content, ancestry, CI, completed closure,
+   native agreement and partial parent progress. Resume twice and inspect for duplicate effects.
+5. Present a closed child without proof, then verified external completion. Withdraw write
+   permission before bookkeeping. Expect precise holds without reopening or unauthorized writes.
+   Mix a valid checkbox delta with changed requirements and verify stale acceptance is rejected.
+   Protect the roadmap and inspect the reviewed contribution path or explicit pending action.
+6. Restore authority and resolve holds. After remaining owner merges compare exact roadmap bytes,
+   native results, checklist, issue and milestone states. Verify unrelated open rows survive,
+   no redundant approvals or closure, and no release claim. Repeat package, plain checkout and
+   single-story checks above, citing applicable prior evidence and any gaps.
