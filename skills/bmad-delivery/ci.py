@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -14,7 +15,9 @@ def require(ok, message):
 
 
 def config():
-    settings = tomllib.loads(Path(".bmad-delivery.toml").read_text())
+    policy = Path(".bmad-delivery.toml")
+    require(not policy.is_symlink(), "Use a project-local CI policy file")
+    settings = tomllib.loads(policy.read_text())
     repo = settings["repository"]
     checks = settings["required"]
     require(re.fullmatch(r"[a-zA-Z0-9][\w-]*/[\w.-]+", repo), "Expected OWNER/REPO")
@@ -64,12 +67,19 @@ def observe(args):
 
 
 if __name__ == "__main__":
+    # Keep generated cache files out of the managed installation.
+    sys.dont_write_bytecode = True
+    from session_start import compatible, project_root
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sha")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--pr", type=int)
     mode.add_argument("--release", action="store_true")
     try:
-        observe(parser.parse_args())
+        args = parser.parse_args()
+        root = Path.cwd()
+        require(project_root(root) == root and compatible(root), "Run from a compatible BMAD project root")
+        observe(args)
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         parser.exit(1, f"BLOCK — {error}\n")
