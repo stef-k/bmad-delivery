@@ -51,6 +51,27 @@ After clarifying how to challenge prior conclusions and assess user decisions, t
 
 The autonomous runs exercised correction after technical findings. The negative acceptance probes stopped at rejection. They did not demonstrate a complete correction loop initiated by either new gate. Reassessment, restart and host boundaries retain their earlier evidence scope.
 
+## Autonomous acceptance correction · 31 December 2026
+
+**PASS.** Worker 16 completed fresh local verification on P3. All 16 worker threads were distinct. The story remained built pending owner approval.
+
+**Tested extension** `5a55d80d437eb695f2b1c808fa4b740f91c3babc` unchanged, installed in a disposable user home. Codex coordinator `01a2cbcf-fda9-70f0-a008-a9978d3227ef` received one invitation story, scope, static technical review convention, offline browser commands and a 16-worker budget. No manual handoffs, corrective hints or phase selection.
+
+Two earlier attempts using the same invitation project took 9 and 13 workers. Technical review caught pricing and then name spacing early. The second attempt exercised UX correction only. The final attempt added event dates. Workers 1–5 completed preparation and corrected a separate technical finding (`Sept` instead of `Sep`). The following sequence occurred in that single final attempt.
+
+| Working revision | Independent results in dispatch order |
+|---|---|
+| P1 · CSS `8d73f6c82c06` | 6 technical PASS. **7 full BLOCK.** All twelve date checks passed, but the rendered name lost an internal space in `Mei  Chen` even though DOM text was correct. 8 reproduced and fixed whitespace handling. |
+| P2 · CSS `0476afcf26f6` | 9 technical PASS. 10 full PASS. **11 UX BLOCK.** Functional checks passed while the [mobile heading disappeared](evidence/invite-before.png). 12 reproduced the defect and repositioned the background. |
+| P3 · CSS `3bd4b72d0d3b` | 13 technical PASS. 14 full PASS. 15 UX PASS on the [corrected mobile layout](evidence/invite-after.png). |
+
+The coordinator reopened technical and downstream reviews after each change, including the previous full PASS at P2. Both UX workers ran Chromium at 320×480 and 800×600, exercising blank submission, retry, date selection, receipt, Back and resubmission. Their traces contain 18 and 20 image inputs respectively. I matched these to their saved screenshots by SHA-256, including both linked images. Capture counts alone were higher. Validation feedback remained until successful retry, a nonblocking observation.
+
+The disposable Git base and HEAD stayed at `45342fee7a67720f501b33acb2dead9de18ba4b5`. The refined contract stayed fixed. I verified the recorded hashes and replayed the spacing check and date suite on all three matching product snapshots. Final SHA-256 digests of the ordered `sha256sum` manifests follow.
+
+- Contract (SPEC.md, epic, tickets.toml, story) — `c9016bd2e2438941da5a27999b3dd50238ef2a322b8048f3654169f2e7a6b665`
+- Product (index.html, style.css, brand.png) — `59143fe9db4b27f5d17321bbfaf9de6f27afdb2adcb03c34ac55c57b9f39551b`
+
 ## Boundaries
 
 Local qualification PASS. The hook supplies guidance, not an authorization boundary. Test multi-story dependencies, real material-change holds, linked issues, protected PR checks and independent owner approval in an authorized environment before relying on hosted delivery.
