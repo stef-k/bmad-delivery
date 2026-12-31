@@ -1,0 +1,8 @@
+# Copy to .bmad-delivery.toml at the project root and replace every example value.
+repository = "OWNER/REPOSITORY"
+base = "main"
+
+# Exact GitHub check-run name -> expected numeric GitHub App ID.
+# Repeat job names are ambiguous. Give each required job a unique name.
+[required]
+"unit-tests" = 0
