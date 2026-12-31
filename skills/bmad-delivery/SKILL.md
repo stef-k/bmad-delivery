@@ -37,10 +37,10 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
   from the epic instead of copying reports. Leave built distinct from owner-approved done.
 - Bind contract PASS to SHA-256 of the master spec, applicable architecture, epic, tickets.toml,
   story and other binding sources, plus linked issue identity and accepted body digest where applicable.
-  Bind code PASS to that contract, base, candidate HEAD and complete reviewed change including new files.
+  Bind every implementation verdict (including UX applicability) to that contract, base, candidate HEAD and complete reviewed change including new files.
   For local uncommitted work hash actual product files and record paths and deletions. Separate reporting
   artifacts from product changes. Recompute before use and after edits. Reject stale evidence and restart
-  the earliest affected review. A new commit needs fresh code review and verification for publication.
+  the earliest affected review. On recovery treat missing gates in older results as pending.
 
 ## Run the cycle
 
@@ -52,15 +52,30 @@ sandbox and dependency instructions. Failed activation or unavailable evidence i
 3. For new work dispatch $bmad-agent-dev auto, direct, review=none, commit=none with exact scope and
    verification commands. For an existing candidate start with review. Dispatch $bmad-code-review
    headless fixes=handoff for an independent audit of the actual files and diff against the contract.
-   Reviewers must not edit the product. Confirm inputs unchanged. Route material blockers to a fresh
-   developer, require reproduction and verification and then fresh independent review.
-4. Repeat without a round limit while progressing. If a resolved blocker returns, the same cause survives
+4. After technical PASS dispatch these acceptance reviews in order, one fresh independent worker each.
+   Use $bmad-agent-dev TEST headless direct, scratch-only probes, no product or ticket edits. Require
+   unchanged inputs before and after each review. Record separate verdicts with worker, revision binding
+   and observed evidence in the story result. Advance only on PASS or justified UX exclusion.
+   - **Full contract-to-code** for every implementation. Map every accepted requirement to the complete
+     implementation and executable proof (command, expected and actual behavior). Check omissions,
+     cross-component interactions, boundaries and failure paths beyond the diff and existing tests.
+   - **UX/UI-to-product** after full PASS whenever any interface or user journey is affected, even
+     indirectly. Otherwise record why no user experience changes. Run the actual product and exercise
+     relevant actions, navigation, states, errors and recovery. Capture and visually inspect rendered
+     screenshots at applicable sizes. Report paths, observations, usability and consistency against the
+     accepted design. Source, DOM assertions and screenshots alone cannot pass. Missing runtime access,
+     unobserved criteria or unavailable visual evidence mean BLOCK.
+5. For material findings at any review or validation, dispatch a fresh appropriate fixer to reproduce,
+   correct and verify, then fresh independent reviewers. Contract changes reopen contract review.
+   Any implementation change or new commit invalidates technical and both acceptance verdicts and
+   final verification. Restart at technical review after contract PASS. Hold for missing prerequisites.
+   Repeat without a round limit while progressing. If a resolved blocker returns, the same cause survives
    correction, or fixes introduce related regressions, stop patching. Dispatch $bmad-agent-architect
    to reassess root cause, assumptions and architecture with prior evidence. Record the recommendation.
    Hold for explicit owner approval of material changes to design, scope or behavior. On approval update
    decisions and affected contracts through fresh workers and repeat affected reviews. Otherwise apply
    the safe remedy through a fresh fixer and reviewer. Hold on unresolved disagreement or exhausted budget.
-5. After PASS dispatch a fresh developer for read-only validation on the final revision. Run required
+6. After all applicable reviews pass, dispatch a fresh developer for read-only validation on the final revision. Run required
    project checks and verify observed results against each criterion. Reopen failures. Report missing
    checks explicitly. Record verified hashes, local outcome and pending action before stopping.
 
