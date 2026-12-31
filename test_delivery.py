@@ -79,6 +79,8 @@ class PackageTests(unittest.TestCase):
         verify = CI["verify_runs"]
         verify({"unit": 2}, sha, [check])
         for runs in ([], [check, check], [dict(check, conclusion="skipped")],
+                     [dict(check, status="in_progress", conclusion=None)],
+                     [dict(check, conclusion="failure")],
                      [dict(check, head_sha="b" * 40)], [dict(check, app={"id": 1})]):
             with self.subTest(runs=runs), self.assertRaises(ValueError):
                 verify({"unit": 2}, sha, runs)

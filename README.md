@@ -4,7 +4,9 @@ Turn a BMAD Method story into a reviewed change in Codex CLI. Start with a local
 
 Install once per Linux user. Each project keeps its own tickets, decisions, review evidence and CI settings. Opening a project never starts work on its own.
 
-[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
+[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
+
+**Unreleased coordination changes.** The pinned v0.1.0 download supports individual stories. For [epic delivery](#run-an-epic), full issue publication and automatic post-merge reconciliation, use the matching skill in this trusted source revision. After ordinary setup, close sessions and run `python3 install.py update` from that verified checkout as the installing user. Restart and compare the installed SKILL.md with this revision. The module version alone cannot distinguish the two. Keep the existing hook, project setup, CI policy and native results. Missing proof in older records reopens the affected step.
 
 ## Start
 
@@ -120,6 +122,26 @@ Provide a runnable product and authorized access for UI work. If the required ru
 
 A fresh worker corrects material findings. Changed code or a new commit reopens the implementation reviews and final verification. Recurring failures go to an architect for reassessment. You approve material changes to scope or design. A separate worker verifies the final revision. A story marked `built` still awaits your acceptance.
 
+## Run an epic
+
+In the updated skill, select an existing approved epic or name just the stories to deliver. For example, in a prepared checkout with separate authorized branches and the [approved GitHub policy](#github-setup), ask once.
+
+```text
+Use $bmad-delivery for stories 1, 2 and 3 in _bmad-output/epic-checkout,
+in that order among eligible stories. Use docs/master.md. Run
+python3 -m unittest. For OWNER/REPO into main, these map respectively to issues
+#41, #42, #43 and branches feature/tax, feature/receipt, feature/guide.
+Authorize the coordinator to publish the complete contracts and evidence
+there, commit and push reviewed work, create or reuse one draft per story,
+mark ready after checks and reconcile completed issues after my merges.
+Allow 35 worker attempts total and one CI observation per stage per revision.
+Continue independent work through holds. I perform merges and releases.
+```
+
+For the whole epic omit the list and supply mappings for all stories. Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays held even when already started. Independently isolated work on 3 can proceed. Expect each story's status, evidence, holds, remaining budget and next action. For local-only work use the [local limits](#run-a-story) and explicitly accept each verified local revision to unlock dependents.
+
+The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. This scope excludes automatic decomposition, tracker or milestone orchestration, parent closure and cross-repository delivery.
+
 ### Resume safely
 
 Reopen the same checkout and repeat the request, including the remaining budget and permissions. Keep the original baseline and these files together.
@@ -129,6 +151,8 @@ Reopen the same checkout and repeat the request, including the remaining budget 
 - The story’s Notes retain decisions.
 
 Startup, resume and compaction restore guidance. The coordinator compares saved evidence with the current contract and revision before continuing. Resolve uncertain worker status before retrying. Use separate sessions for separate repositories.
+
+For hosted recovery in a fresh initialized checkout, repeat the approved selection with repository, issue numbers, current authority and limits. The coordinator restores missing native files from verified issue comments and immutable Git sources, then checks the board, worker attempts, branches and PRs. It keeps existing drafts and resumes only missing effects. A changed candidate needs fresh implementation reviews and checks. Missing provenance, uncertain writes or unpublished changes can require the original checkout. Protect that checkout until reconciliation succeeds.
 
 ## GitHub setup
 
@@ -175,12 +199,16 @@ Give the coordinator write access to the checkout and its Git metadata, Git push
 
 ```text
 For OWNER/REPOSITORY, authorize the coordinator to commit this story’s files
-and push feature/checkout. Report progress and evidence on issue #42.
+and push feature/checkout. Publish full contracts and evidence on issue #42.
 Create or update one draft PR into main. Mark it ready for review after
 the required checks pass. Leave merge, issue closure and release to me.
 ```
 
 Name an existing issue or explicitly authorize creating one. The coordinator checks the issue against the approved sources, commits before technical review and pushes the reviewed SHA after local acceptance. It checks the draft’s repository, branches and revision. It waits within your CI budget and verifies the ready PR before handing it back to you.
+
+With the updated skill, every hosted story requires permission to publish the full contract, including native files, before independent review. Corrections get a new complete revision on the same issue. The body stays stable. Verify that readers may see all material before granting permission. If you cannot share it, stay local.
+
+After you merge, authorized delivery normally includes completed issue closure. The example above explicitly reserves closure. Without that exclusion, the coordinator checks the merged PR, integrated content, ancestry and separate integrated CI, then confirms or closes only the fulfilled issue and updates native story and parent progress. A closed issue alone proves nothing. Resume after an interruption to finish missing updates. You retain separate release authority.
 
 ### Check the result yourself
 

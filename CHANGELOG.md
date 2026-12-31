@@ -6,6 +6,8 @@ Notable changes to BMAD Delivery are recorded here.
 
 - Start from an ordinary Codex session with a trusted setup guide. Check prerequisites, review pinned per-user installs, confirm native project settings and continue one authorized story after restart.
 - Propose and save GitHub check policy after owner approval. Reconcile remote destinations, protection, branch rules, project requirements and observed check producers. Local work needs no GitHub setup.
+- Coordinate an approved epic or ordered selection serially with dependency holds, adaptive specialist assignments and native recovery. Update the installed skill from the trusted matching source. No hook or ticket migration is required.
+- Publish complete hosted contract revisions before review for single and multiple stories. Restore missing proof from verified issue history and Git, reuse the authorized draft and reconcile individual issues after verified owner merges. Merge and release remain owner actions.
 
 ## [0.1.0](https://github.com/stef-k/bmad-delivery/releases/tag/v0.1.0) - 2026-12-31
 
