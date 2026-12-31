@@ -95,13 +95,20 @@ class PolicyTests(unittest.TestCase):
             "required_status_checks": [{"context": "rules", "integration_id": 3}]}}]]
         pages = [dict(total_count=4, check_runs=jobs[:2]), dict(total_count=4, check_runs=jobs[2:])]
         expected = {"workflow": 1, "protected": 2, "rules": 3, "saved": 4}
-        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.object(policy, "target", return_value={}), \
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.object(policy, "target", return_value={}) as target, \
                 patch.object(policy, "metadata", return_value=(protection, rules, [])), \
                 patch.object(policy, "runs", return_value=pages):
             path = Path(".bmad-delivery.toml")
             original = 'repository="owner/repo"\nbase="main"\n[required]\nsaved=4\n[custom]\nkeep=true\n'
-            path.write_text(original)
             args = ["owner/repo", "main", sha, "--job", "workflow"]
+            for invalid in (original.replace("main", "bad branch"), original.replace("owner/repo", "owner/..")):
+                with self.subTest(invalid=invalid):
+                    path.write_bytes(invalid.encode())
+                    with self.assertRaises(ValueError):
+                        policy.prepare(args)
+                    target.assert_not_called()
+                    self.assertEqual(path.read_bytes(), invalid.encode())
+            path.write_text(original)
             proposal = policy.prepare(args)
             self.assertEqual(proposal["required"], expected)
             self.assertEqual(path.read_text(), original)

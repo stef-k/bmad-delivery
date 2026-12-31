@@ -39,7 +39,6 @@ def target(args):
     root = Path.cwd()
     require(detector["project_root"](root) == root and detector["compatible"](root),
             "Run from a compatible BMAD project root")
-    git("check-ref-format", "refs/heads/" + args.base)
     branch = git("symbolic-ref", "HEAD")
     tracking = git("for-each-ref", "--format=%(upstream:remotename) %(push:remotename)", branch)
     require(set(tracking.split()) <= {args.remote}, "Reconcile branch tracking and push remote")
@@ -175,13 +174,21 @@ def canonical(data):
     return repr(data)
 
 
+def validate_target(repository, base):
+    require(isinstance(repository, str) and re.fullmatch(r"[a-zA-Z0-9][\w-]*/[\w.-]+", repository)
+            and repository.split("/")[1] not in (".", ".."), "Expected OWNER/REPO")
+    require(isinstance(base, str) and base and not base.startswith("-"), "Invalid base branch")
+    try:
+        git("check-ref-format", "refs/heads/" + base)
+    except subprocess.CalledProcessError as error:
+        raise ValueError("Invalid base branch") from error
+
+
 def existing(original):
     old = tomllib.loads(original.decode()) if original is not None else {}
     saved = old.get("required", {})
     if old.keys() & {"repository", "base", "required"}:
-        require(isinstance(old.get("repository"), str) and
-                re.fullmatch(r"[a-zA-Z0-9][\w-]*/[\w.-]+", old["repository"]), "Invalid saved repository")
-        require(isinstance(old.get("base"), str) and old["base"].strip(), "Invalid saved base")
+        validate_target(old.get("repository"), old.get("base"))
         require(isinstance(saved, dict) and saved, "Invalid required table")
         for value in saved.values():
             producer(value)
@@ -198,8 +205,7 @@ def prepare(argv=None):
     parser.add_argument("--approve", help="Digest of the owner-approved proposal")
     parser.add_argument("--candidate", type=Path, help="Merged TOML when preserving other settings")
     args = parser.parse_args(argv)
-    require(re.fullmatch(r"[a-zA-Z0-9][\w-]*/[\w.-]+", args.repository) and
-            args.repository.split("/")[1] not in (".", ".."), "Expected OWNER/REPO")
+    validate_target(args.repository, args.base)
     require(re.fullmatch("[0-9a-f]{40}", args.sha), "Expected full commit SHA")
     original = snapshot()
     old = existing(original)

@@ -40,3 +40,10 @@ af8f0423befbe64e3f93fe9cfa7cc499d9a2bd1280112ea805d5571be0c5d420  skills/bmad-de
 a34510ebcc902022fa6d9854b35c5722b82c1021eefa9f5828987e184e9fe972  .bmad-delivery.toml
 262a38cba088bf4fa1d8465941142c2599d0165a702e8bac923d3c7e2a167466  _bmad/config.toml
 ```
+
+## Approved delivery reviews
+
+Owner approved the reviewed contract at 4840b85. See Notes and 34458f7 for the recorded decision. Base b7865d8 and both issue hashes above remain fixed.
+
+- /root/tech technical BLOCK at e2aeae649cbf162ce1175d370a4d9215f8d6469c, binary diff SHA-256 57dabd38d612ca162b62ee3e0b1014f4eceae97ba8cb8a5db4d270924e256101. Invalid saved Git branch could proceed to replacement. Correction required.
+- /root/fix_target reproduced replacement on e2aeae6. Extended existing test failed for both saved targets before correction. Five tests passed after validation was shared.

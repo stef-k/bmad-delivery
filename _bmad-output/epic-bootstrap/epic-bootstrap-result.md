@@ -28,3 +28,7 @@ db7063faa5a6a075d95400437d5526aaad1b510c15f86ce3fb2c80d5dc716fac  _bmad-output/e
 8d8b83176685a5f409baa9892cd96c22531920c291795bc500b75526c31ddc8d  _bmad-output/epic-bootstrap/epic-bootstrap.md
 - 4. Developer pending at 34458f771f4d7da41ac494424491e1b1ea7e322b. Implement approved story and targeted local checks.
   /root/implement completed developer auto direct with five tests and live proposal. Interactive acceptance and independent reviews pending.
+- 5. Technical review pending at e2aeae649cbf162ce1175d370a4d9215f8d6469c from b7865d8 against approved 34458f7.
+  /root/tech BLOCK. Saved malformed base could be replaced under REQ-03. Confirmed nonempty check allows a Git-invalid ref. See story evidence.
+- 6. Developer correction pending at e2aeae6 against 34458f7. Reproduce and reject invalid saved target before proposal.
+  /root/fix_target confirmed the failure, then both invalid repository and base cases passed with no discovery. Five tests pass. Pending interactive qualification evidence and fresh review.
