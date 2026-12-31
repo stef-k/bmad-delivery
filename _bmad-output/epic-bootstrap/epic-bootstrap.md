@@ -2,7 +2,7 @@
 type: epic
 title: Conversational project adoption
 after: []
-refined: false
+refined: true
 risk: high
 ---
 # Conversational project adoption

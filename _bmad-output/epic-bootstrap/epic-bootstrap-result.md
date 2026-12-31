@@ -20,3 +20,9 @@ Inputs from stef-k/bmad-delivery via gh issue view NUMBER --json body --jq .body
 ## Owner checkpoint
 
 Three attempts completed. No pending worker. Await approval of the reviewed story including first-install proposal. On resume compare both live bodies and all bound files, record the decision and recheck any changed contract before dispatch. No product work started.
+
+## Approved delivery
+
+2026-12-31 Owner approved 4840b85 including the first-install proposal and authorized implementation through PR preparation and CI. Stop before merge. Rechecked all 15 source hashes, both issue bodies and protected main. No pending worker or existing PR. Reuse contract PASS. Only refinement flags and the owner decision changed.
+db7063faa5a6a075d95400437d5526aaad1b510c15f86ce3fb2c80d5dc716fac  _bmad-output/epic-bootstrap/tickets/story-bootstrap.md
+8d8b83176685a5f409baa9892cd96c22531920c291795bc500b75526c31ddc8d  _bmad-output/epic-bootstrap/epic-bootstrap.md

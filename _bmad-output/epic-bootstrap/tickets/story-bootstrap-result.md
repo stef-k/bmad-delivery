@@ -3,7 +3,7 @@ title: Bootstrap BMAD Delivery from an ordinary session
 type: feature
 ticket: '6'
 created: '2026-12-31'
-status: draft
+status: in-progress
 baseline_revision: b7865d8b91c40bacf3a4851a338cc06561624f43
 risk: high
 ---

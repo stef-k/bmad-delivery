@@ -5,7 +5,7 @@ title: Bootstrap BMAD Delivery from an ordinary session
 parent: epic-bootstrap
 covers: [REQ-01, REQ-02, REQ-03, REQ-04]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: high
 ---
@@ -94,3 +94,5 @@ Verify: Repeat the README request in a fresh session for the same project. Confi
 - High risk because global changes affect every checkout. Additionally interrupt setup between installation and trust and confirm recovery never confuses installation with consent.
 
 2026-12-31 Decision: Stop for owner approval after independent contract review and before implementation.
+
+2026-12-31 Decision: Owner approved this contract at 4840b85 including qualification of first installation in an active session, mandatory restart and human hook trust before use. Retain closure for updates and removal. Implement, review, verify tests and CI and prepare the PR. Owner retains merge and release.
