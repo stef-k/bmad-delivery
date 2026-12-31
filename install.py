@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import tempfile
 import tomllib
 from pathlib import Path
@@ -12,6 +13,7 @@ NAME = "bmad-delivery"
 SOURCE = Path(__file__).resolve().parent / "skills" / NAME
 STAMP = ".delivery-install.json"
 BMAD = "7.3.0"
+CODEX = "codex-cli 0.180.0"
 
 
 def check(condition, message):
@@ -45,6 +47,8 @@ def fingerprint(folder):
 
 
 def check_runtime(root):
+    actual = subprocess.check_output(["codex", "--version"], text=True, timeout=15).strip()
+    check(actual == CODEX, f"Expected {CODEX}, found {actual}")
     skills = root / ".agents/skills"
     for module in ("method", "core-tools"):
         record = skills / f"bmod-{module}" / "bmod.toml"
@@ -125,6 +129,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         install(args.project.resolve(strict=True), args.action == "remove")
-    except (OSError, ValueError, TypeError, AttributeError, KeyError) as error:
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Stopped: {error}\n")
     print(f"{NAME}: {args.action} complete")
