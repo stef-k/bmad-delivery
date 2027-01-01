@@ -177,6 +177,15 @@ budgets or infer success from silence.
 
 ### Bind proof before reuse
 
+- For every selection, inventory approved obligations in native results before slicing gaps.
+  Include constraints and existing work. Record stable ID, source revision and anchor, owner,
+  applicability, dependencies and measurable outcome. Trace each through accepted contracts,
+  actual behavior, checks, applicable reviews and verified integration or pending state.
+  Distinguish open and blocked work, justified exclusions and dated owner deferrals with scope
+  and authority. Deferral cannot satisfy unchanged scope.
+- In existing independent contract and acceptance reviews reconstruct scope from approved inputs.
+  Check links both ways within the gate, including shared obligations. Reject omissions, false
+  mappings, duplicate coverage claims, orphan stories or tests and unsupported additions.
 - Record SHA-256 for each accepted source, spec, architecture, epic, tickets.toml, story, decisions
   and linked repository/issue identity and accepted body. Include the hosted publication below.
   Preserve full source hashes for mutable status or mirror fields. Compare the exact delta against
@@ -184,11 +193,15 @@ budgets or infer success from silence.
 - Bind every implementation verdict including UX applicability to that contract, original review
   base, full candidate HEAD and complete change. Hash the binary diff and record actual product paths,
   hashes, modes, additions including untracked files, and deletions. Exclude reporting artifacts.
-- Before accepting or reusing a stage recompute its original bindings, check current applicability
-  including policy, role choice and authority, and verify actual proof. Missing or changed evidence
-  reopens the earliest affected gate and dependent verdicts only. Preserve unrelated valid evidence.
+- With each stage record relevant resolved dependency, runtime and tool versions, verification
+  environment (including OS, runner and data store), CI policy, authority and role choice.
+  Before acceptance or reuse recompute bindings, compare with originals and verify actual proof.
+  Missing or changed inputs or proof reopen the earliest affected gate and its dependents across stories
+  until applicability is proven or proof renewed. Preserve verified independent passes.
   A changed review base, product change or new candidate commit invalidates technical, full acceptance,
   UX applicability and verdict, final verification and CI for that story.
+- At handoff, compaction, restart, PR update and owner hold record each unit's stages as fresh,
+  reused, reopened or inapplicable with evidence and reasons. Dispatch only missing required work.
 
 ### Publish and restore hosted evidence
 
@@ -376,7 +389,9 @@ branches, conflicting PRs or closed unmerged PRs. Never replace them.
    `gh api --paginate --slurp "repos/$repo/commits/$sha/check-runs?filter=latest&per_page=100"`.
    Verify stable identity and complete pages. This permits only an authorized transition to ready.
    If already ready, proceed directly to ready verification.
-3. Require resolved conversation, review and inline feedback and fresh installed reader success from
+3. Before owner handoff or renewed reliance on an open ready PR, freshly verify PR identity,
+   head and base SHAs, authority, branch protections and required review state.
+   Require resolved conversation, review and inline feedback and fresh installed reader success from
    the project root via `python3 -B "$HOME/.agents/skills/bmad-delivery/ci.py" "$sha" --pr "$number"`.
    Verify unchanged bindings before and after and confirm complete check coverage. Keep within
    observation limits. Missing, ambiguous, skipped, queued, pending,
