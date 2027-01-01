@@ -3,7 +3,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, wip/pilot-30-20270101]
 
 permissions:
   contents: read
