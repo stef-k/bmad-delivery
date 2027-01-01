@@ -14,9 +14,17 @@ from pathlib import Path
 from unittest.mock import patch
 
 import install
+import pilot_label
 import policy
 
 CI = runpy.run_path(str(install.SOURCE / "ci.py"))
+
+
+class LabelTests(unittest.TestCase):
+    def test_format_label(self):
+        self.assertEqual(pilot_label.format_label("  New  York\t"), "NEW  YORK")
+        self.assertEqual(pilot_label.format_label(""), "")
+        self.assertEqual(pilot_label.format_label("   "), "")
 
 
 class PackageTests(unittest.TestCase):
