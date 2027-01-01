@@ -67,8 +67,8 @@ authorized work with verified independence and isolation. Hold wider scope if un
 ## Reconcile before acting
 
 On entry, resume, compaction and before each dispatch or write, check the canonical root, approved
-membership and order, sources, dated decisions, permissions, ownership, checkpoints, remaining worker
-and CI limits, actual Git status, history, worktrees and refs against the following evidence.
+membership and order, sources, dated decisions, permissions, ownership, checkpoints, remaining capacity
+(**Check capacity**), actual Git status, history, worktrees and refs against the following evidence.
 Recover the original route, endpoint and grants before resuming. Local files or a local PASS
 cannot discharge hosted obligations. Retain verified research and refinement, reconcile actual
 effects and resume at the first missing authorized step. Hold if provenance is uncertain.
@@ -202,15 +202,44 @@ at reconciliation for every discovered chain, including prior additions and chan
    relying on it. Reopen affected gates and dependents on further change. An unexplained removal
    or altered obligation remains a hold even within the cap.
 
+### Check capacity
+
+At intake and recovery identify actual host capabilities and limits. Check which usage
+meters cover the coordinator, children and external jobs, their units and lag, maximum
+blocking wait, completion notification and wake after shutdown, reservation or enforcement
+support and how to cancel and verify termination locally and remotely. Record gaps.
+Journal reservations coordinate intent only. Verify actual exclusive access separately.
+
+Before allocating anything, including observation, correction and replacement, reconcile
+the entire selection across linked records, runs and pending requests. Use the existing
+journal and report per run and cumulatively at handoff or stop, for each applicable limit:
+
+- Record source, coverage, limit and window, observed spend, outstanding commitments,
+  unknowns and available balance. Include worker attempts, elapsed time and deadlines,
+  CI triggers, slots and observations, compute, usage or cost and human interventions
+  and checkpoints. Use UTC boundaries, distinguish gaps and overlapping waits from
+  active work, and count wall time once. Never infer prices or add overlapping meters.
+- Deduct spend and only the unspent portion of reservations. Match by operation and
+  distinct attempt across mirrors. Reserve before launch including foreseeable indirect
+  charges such as push-triggered jobs. Convert each actual launch attempt, even a failed
+  one, to spend once. Retain uncertain launches against capacity. A running attempt
+  still occupies its slot. Release unused amounts only after reconciliation.
+- Apply current limits to existing history. A tighter total below spend means overrun,
+  zero available and a hold. Require satisfied checkpoints and proof that the action
+  fits all binding bounds through completion or enforceable stop. If uncertain, hold
+  before spending. Unknown usage without an applicable cap alone need not stop progress.
+
 ### Choose one step
 
-First reconcile pending operations and discovered merges. After every step, including a hold,
-recompute eligibility across all selected epics from dependencies, ownership, holds and isolation.
-Follow approved order among eligible units, defaulting to native table order within each epic
-and stable issue number across otherwise unordered peers. Advance eligible independent work
-serially through isolated holds only with authority and no shared blocker, conflicting edits
-or unresolved impact.
-For a held dependency record the exact path and missing proof.
+First reconcile pending operations and discovered merges. After every step, including a
+hold, recompute eligibility across all selected epics. Check dependencies, ownership,
+write scope, capacity and isolation first. Defer conflicts on branches, worktrees,
+environments, devices, CI slots and shared dependencies until isolation is verified.
+Record the exact constraint or dependency path and missing proof. Rank eligible work by
+approved priority and order, then native table order within each epic and stable issue
+number across otherwise unordered peers. Record the choice and reason. Advance only
+one step at a time, one worker at most. Continue independent work through holds only
+with authority and no shared blocker, conflicting edits or unresolved impact.
 
 - For each selected unrefined, partial or resumed epic plan run **Plan one epic** from the first
   unverified step, regardless of flags. For refined epics check actual coverage and current
@@ -258,6 +287,43 @@ uncertain history, outcome or capacity, missing authority, exhausted limits or u
 Credit verified effects once. Finish only missing authorized destinations or receipts. Retry
 only after proven non-application, no outstanding request or worker, exclusive ownership and
 fresh preconditions. Never reset budgets or infer success from silence.
+
+On worker failure, cancellation or withdrawal stop new affected actions. Cancel only
+within authority. Distinguish request, acknowledgement and verified termination for
+each worker, process and remote job. Reconcile all outstanding actors and actual effects
+as above before releasing reservations or considering an authorized replacement under a
+new attempt. A local stop cannot establish remote termination. Preserve revocations,
+uncertainty and prior effects. For a confirmed blocker retain cause, attempts spent,
+affected scope and exact restart condition across sessions. Never repeat unchanged
+blocked work. On new evidence apply **Bind proof before reuse**.
+
+### Wait for external results
+
+Apply to long local jobs and every CI stage including integration. Respect stricter
+limits throughout. For pending results record **waiting** separately from active work
+and confirmed blockers. Keep job and watcher IDs or links, owner, original revision,
+stage, expected results, start, deadline, observation allowance used and left, last
+state and next safe action. Recover this same record after interruptions.
+
+1. For remote CI observe startup once if permitted. Reserve each observation within
+   policy, including final verification. Respect limits on internal polls too. If
+   pending and the host can return completion without repeated inference, use one
+   permitted bounded passive wait per stage and revision. For CI prefer one
+   `gh run watch RUN_ID --interval 60 --exit-status` under a host timeout, at most
+   15 minutes or the earlier applicable deadline. Confirm the run belongs to this
+   stage first. A detached process alone provides no wake.
+2. Without such a wait, do useful authorized independent work if available, then at
+   most one permitted final observation within deadline. Otherwise report pending
+   immediately. Never loop through model turns, sleeps, watcher checks or log reads.
+   Stop owned watchers at the limit or before ending the turn. Record elapsed wait,
+   host polling and model turns separately.
+3. On completion verify the entire expected result against the original revision
+   and current bindings before advancing. Apply **Publication boundary** and merge
+   checks where relevant. Watcher exit alone proves nothing. Preserve original
+   results and cause or evidence gap for failure, cancellation, timeout, changed
+   revision or unverifiable results. Distinguish a watcher timeout from job state.
+   Hold advancement, report the first missing step and authority needed. Never
+   automatically retry, rerun or assume remote cancellation.
 
 ### Bind proof before reuse
 
@@ -457,7 +523,7 @@ are current. Preserve unrelated verified work.
    correct and verify, then fresh independent reviewers. Contract changes reopen contract review.
    Any implementation change or new commit invalidates technical and both acceptance verdicts and
    final verification. Restart at technical review after contract PASS. Hold for missing prerequisites.
-   Repeat without a round limit while progressing. Apply **Resolve decisions** and hold on
+   Continue only while progressing within all limits. Apply **Resolve decisions** and hold on
    exhausted budget.
 6. After all applicable reviews pass, dispatch a fresh developer for read-only validation on the final
    revision. Run required project checks and verify observed results against each criterion. Reopen failures.
@@ -617,7 +683,7 @@ Preserve partial progress and report each missing action if unsafe, unauthorized
 
 ## At every stop
 
-Group by aggregate and identify each pending or unsliced, active, held, built, owner-ready,
+Group by aggregate and identify each pending or unsliced, active, waiting, held, built, owner-ready,
 merged pending proof, delivered and explicitly removed item. Link accepted scope, decisions and proof.
 For every ready PR link the PR, exact base and head refs and SHAs, check names, producer IDs,
 results and run links. Give holds, missing proof or decision, remaining limits, recovery anchor

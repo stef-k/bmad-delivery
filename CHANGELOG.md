@@ -4,6 +4,8 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
+- [Set resource limits](README.md#set-resource-limits) across serial tasks and restarts. Track uncertain attempts, defer resource conflicts and bound external waits.
+
 - [Discover related work](README.md#discover-related-work) in one repository. Opt in to bounded additions of required children and prerequisites. Recover partial publications and check fulfillment separately for each linked issue.
 
 ## 0.3.0
