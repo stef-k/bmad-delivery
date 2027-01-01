@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 import install
 import pilot_label
+import pilot_labels
 import policy
 
 CI = runpy.run_path(str(install.SOURCE / "ci.py"))
@@ -25,6 +26,15 @@ class LabelTests(unittest.TestCase):
         self.assertEqual(pilot_label.format_label("  New  York\t"), "NEW  YORK")
         self.assertEqual(pilot_label.format_label(""), "")
         self.assertEqual(pilot_label.format_label("   "), "")
+
+    def test_format_labels(self):
+        for values, expected in [([" b ", "", "a", "b"], ["B", "", "A", "B"]), ([], [])]:
+            with self.subTest(values=values):
+                original = values.copy()
+                result = pilot_labels.format_labels(values)
+                self.assertEqual(result, expected)
+                self.assertIsNot(result, values)
+                self.assertEqual(values, original)
 
 
 class PackageTests(unittest.TestCase):
