@@ -6,11 +6,11 @@ Install once per Linux user. Each project keeps its own tickets, decisions, revi
 
 [Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
-**Unreleased coordination changes.** The pinned v0.1.0 download supports individual stories. For [epic planning and delivery](#run-an-epic), [tracker delivery](#run-a-tracker-or-milestone), full issue publication and automatic post-merge reconciliation, use the matching skill in this trusted source revision. After ordinary setup, close sessions and run `python3 install.py update` from that verified checkout as the installing user. Restart and compare the installed SKILL.md with this revision. The module version alone cannot distinguish the two. Keep the existing hook, project setup, CI policy and native results. Missing proof in older records reopens the affected step.
+This guide targets **v0.2.0**. Already using v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
 
 ## Start
 
-Use a trusted copy of this revision of [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) as the guide. Keep it separate from the target. The unreleased guide and [policy tool](policy.py) stay together there. The global installation uses the **published v0.1.0** package, which predates this guide. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
+Use the trusted v0.2.0 guide from [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) or the [verified package](#install). Keep it and the [policy tool](policy.py) together outside the target project. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
 
 ```text
 Follow the Bootstrap instructions in /trusted/bmad-delivery/README.md.
@@ -24,7 +24,7 @@ For setup alone omit coordination. For GitHub work see [planning](#plan-a-github
 
 ## Requirements
 
-| Component | What you need for v0.1.0 |
+| Component | What you need for v0.2.0 |
 |---|---|
 | System | Linux, Python 3.11 or later, Git, uv and, for Skills CLI, Node.js 22+ and npm |
 | [Codex CLI](https://github.com/openai/codex/tree/rust-v0.180.0) | **0.180.0**, authenticated, with hooks and subagents enabled |
@@ -54,7 +54,7 @@ npx --yes skills@1.13.1 add 'bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0'
 npx --yes skills@1.13.1 add 'bmad-code-org/BMAD-METHOD/skills/method#v7.3.0' --skill '*' -g -a codex -y
 ```
 
-Use [Install](#install) below for Delivery with a new empty staging directory. Public release assets or a verified offline pair suffice without GitHub login. Require one matching checksum for the exact archive and SHA-256 `f7025195a6b951061039a6f2732d282111a73bcfcd7344448e14112705c27967` before extraction. On mismatch discard staging and reacquire from the official release. Review the extracted installer, command and detector before execution. For **first install only**, with consent and exclusive access to installation files, run the installer in the ordinary session. Never use install to replace an existing copy. Verify the resulting files and hook, then stop for restart.
+Use [Install](#install) below for Delivery with a new empty staging directory. Require both the trusted archive digest and the single matching checksum row before extraction, including offline. On mismatch discard staging and reacquire from the official release. Review the extracted installer, command and detector before execution. For **first install only**, with consent and exclusive access to installation files, run the installer in the ordinary session. Never use install to replace an existing copy. Verify the resulting files and hook, then stop for restart.
 
 At every interruption leave one secret-free resume request naming this guide and revision, target, story and sources, checks, completed steps, remaining permissions, holds, unused budget and next check. On restart recheck actual state. Ask the person to review and trust the actual command in `/hooks` after restarting Codex. Require confirmation and fresh session discovery of the expected skills and sources before relying on them. Installation alone proves no trust. If declined, missing or different, hold and show the discrepancy.
 
@@ -68,20 +68,26 @@ Skip hosted discovery entirely for local work. For authorized GitHub work follow
 
 ## Install
 
-Download the archive and checksum from [v0.1.0](https://github.com/stef-k/bmad-delivery/releases/tag/v0.1.0) into an empty directory. If you have GitHub CLI, you can download both with this command.
+In a new empty private directory, download the two assets from the official [v0.2.0 release](https://github.com/stef-k/bmad-delivery/releases/tag/v0.2.0) once available. Use the public release page or GitHub CLI.
 
 ```bash
-gh release download v0.1.0 --repo stef-k/bmad-delivery \
-  --pattern bmad-delivery-0.1.0.tar.gz --pattern SHA256SUMS
+gh release download v0.2.0 --repo stef-k/bmad-delivery \
+  --pattern bmad-delivery-0.2.0.tar.gz --pattern SHA256SUMS
 ```
 
-Check that the archive reports `OK` before extracting it.
+Get the SHA-256 for **bmad-delivery-0.2.0.tar.gz** from the official release asset metadata or a separately trusted offline pin for that exact asset. The downloaded checksum file alone cannot establish trust. Stop if the digest or either asset is unavailable. In Bash, paste only the 64 lowercase hex digits when prompted.
 
 ```bash
-sha256sum --check SHA256SUMS
-tar -xzf bmad-delivery-0.1.0.tar.gz
-cd bmad-delivery-0.1.0
+archive=bmad-delivery-0.2.0.tar.gz
+read -r -p 'Trusted archive SHA-256: ' digest &&
+  [[ $digest =~ ^[0-9a-f]{64}$ ]] &&
+  printf '%s  %s\n' "$digest" "$archive" | cmp - SHA256SUMS &&
+  sha256sum --check SHA256SUMS &&
+  tar -xzf "$archive" &&
+  cd bmad-delivery-0.2.0
 ```
+
+Continue only after the checksum reports `OK` and you enter the extracted directory. On failure stop and reacquire the assets in fresh staging. For an existing installation, follow [Update](#update-or-remove) instead of running the first-install command below.
 
 Close active Codex sessions. Review [the installer](install.py), [hook command](skills/bmad-delivery/session-start.json) and [project detector](skills/bmad-delivery/session_start.py). Run as your normal user.
 
@@ -338,13 +344,15 @@ This checks CI on the supplied commit only. You must still verify the tag, revie
 
 ## Update or remove
 
-Close Codex sessions and use the same user and `CODEX_HOME` as installation. For an update, download and verify the new release, extract it into a fresh directory and run the following there.
+Close Codex sessions and use the same user and `CODEX_HOME` as installation. To upgrade from v0.1.0, follow the [download, verification and extraction steps](#install) for v0.2.0. Review the installer and hook, then run this command in the extracted directory.
 
 ```bash
 python3 install.py update
 ```
 
-Review hook trust again if the command changes. To uninstall, run this from a trusted copy of the package.
+Restart Codex and confirm it finds the global skill with version `0.2.0` in its `bmod.toml`. Review hook trust again if the command changes. Keep your existing project setup, CI policy and native results. Missing proof in older records reopens the affected step.
+
+To uninstall, run this from a trusted copy of the package.
 
 ```bash
 python3 install.py remove

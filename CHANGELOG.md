@@ -2,14 +2,16 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
-## Unreleased
+## 0.2.0
+
+From v0.1.0, [update the user installation](README.md#update-or-remove). No hook or ticket migration is required.
 
 - A hosted Delivery request authorizes routine safe contract and evidence comments on verified issues within scope, including after restart. Resolve uncertainty once before writing. Planning stops after independent review and handoff, before implementation. Local verdicts stay local. The [hosted planning pilot](VALIDATION.md#plan-a-github-issue) verified both requests and recovery for a story, an epic and a cross-epic selection. Some permission changes were simulated.
-- Select a tracker, issue list or milestone in one repository. Recover the approved membership from linked native and hosted evidence, independently review dependencies across epics and reconcile authorized aggregate progress after verified owner merges. Update from the matching trusted source. The [hosted pilot](VALIDATION.md#hosted-tracker-pilot) completed one milestone with two epics and three stories through three owner-approved merges. Roadmap integration was simulated.
+- Select a tracker, issue list or milestone in one repository. Recover the approved membership from linked native and hosted evidence, independently review dependencies across epics and reconcile authorized aggregate progress after verified owner merges. The [hosted pilot](VALIDATION.md#hosted-tracker-pilot) completed one milestone with two epics and three stories through three owner-approved merges. Roadmap integration was simulated.
 - Ask once to plan one approved epic. Reuse accepted inputs and existing issues, route focused specialist work and independently review the set and each story through correction. Recover planning evidence and owner holds from native results and authorized issue history. Continue into eligible delivery only when authorized.
 - Start from an ordinary Codex session with a trusted setup guide. Check prerequisites, review pinned per-user installs, confirm native project settings and continue one authorized story after restart.
 - Propose and save GitHub check policy after owner approval. Reconcile remote destinations, protection, branch rules, project requirements and observed check producers. Local work needs no GitHub setup.
-- Coordinate an approved epic or ordered selection serially with dependency holds, adaptive specialist assignments and native recovery. Update the installed skill from the trusted matching source. No hook or ticket migration is required.
+- Coordinate an approved epic or ordered selection serially with dependency holds, adaptive specialist assignments and native recovery.
 - Publish complete hosted contract revisions before review for single and multiple stories. Restore missing proof from verified issue history and Git, reuse the authorized draft and reconcile individual issues after verified owner merges. Merge and release remain owner actions.
 
 ## [0.1.0](https://github.com/stef-k/bmad-delivery/releases/tag/v0.1.0) - 2026-12-31
