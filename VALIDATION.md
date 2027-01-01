@@ -60,9 +60,41 @@ Use the [matching skill revision](README.md#run-an-epic) in one disposable initi
 
 ### Plan a GitHub issue
 
-**Pending for this revision.** The earlier tracker pilot used a different skill. Before release,
-record prompts, interventions, attempts, expected and actual effects, native records and ordered
-issue links with body hashes alongside the evidence above. Use safe fixtures for sensitive cases.
+**Hosted planning pilot · 2027-01-01.** The [independent check](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8276911906)
+confirmed AC1–4 on candidate `6f39544ee8eec9cf4ec98771ea203d52eb23b27e`.
+Codex 0.180.0 used an isolated installation with matching `SKILL.md` SHA-256
+`ef858b2eaec01fb5e0628522975c9ab2b04f2e057d7d0dda7e5403049da8562b`.
+The [evidence record](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8276882361)
+identifies the native records and ordered receipts for 52 public comments. The hook passed
+a manual probe. Automatic invocation in every session remains unverified.
+
+- **AC1.** A fresh coordinator published and read back the [full contract](https://github.com/stef-k/bmad-delivery-pilot/issues/13#issuecomment-8276689551)
+  before [independent PASS](https://github.com/stef-k/bmad-delivery-pilot/issues/13#issuecomment-8276709749)
+  and owner handoff. No routing hints, publication question or implementation were needed.
+- **AC2.** [Uncertain request](https://github.com/stef-k/bmad-delivery-pilot/issues/14#issuecomment-8276718025)
+  prompted one question before any write. One approval carried through handoff. Local-only,
+  read-only and no-publication limits held. CI policy alone and out-of-scope work prompted
+  questions. Synthetic ownership and visibility histories and fictional private content
+  triggered holds. Withdrawal after readback stopped further writes in a separate checkout
+  copy. The original run continued with unchanged GitHub access. An offline Product Owner
+  activation failed in the local case and succeeded on retry.
+- **AC3.** Fresh sessions in the same checkout resumed after refinement and a lost reply.
+  With the completed worker receipt preserved, [#16](https://github.com/stef-k/bmad-delivery-pilot/issues/16#issuecomment-8276773697)
+  needed one publication and one review without renewed approval. Missing original authority
+  held [#15](https://github.com/stef-k/bmad-delivery-pilot/issues/15). The local PASS could
+  not replace hosted proof. After clarification of the deliberately stale multipart fixture,
+  [#24](https://github.com/stef-k/bmad-delivery-pilot/issues/24#issuecomment-8276766509)
+  retained the old parts and received a full linked correction and fresh review.
+- **AC4.** After separate [set](https://github.com/stef-k/bmad-delivery-pilot/issues/18#issuecomment-8276737177)
+  and [story](https://github.com/stef-k/bmad-delivery-pilot/issues/17#issuecomment-8276756676)
+  reviews, a fresh initialized checkout restored exact contracts and rebuilt results without
+  new comments. The interrupted [aggregate review](https://github.com/stef-k/bmad-delivery-pilot/issues/20#issuecomment-8276808715)
+  resumed in the original checkout using a preserved completed review receipt. Pear (#23/#22)
+  passed independently. Mango (#20/#19) stayed blocked by outside issue #21 despite conflicting
+  issue text. Planning stopped before implementation.
+
+**To repeat the pilot**, record prompts, interventions, attempts, expected and actual effects,
+native records and ordered issue links with body hashes. Use safe fixtures for sensitive cases.
 
 1. In a configured disposable GitHub project with the matching installed candidate and a safe
    issue, give a fresh coordinator only the [short request](README.md#plan-a-github-issue).

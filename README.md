@@ -125,8 +125,8 @@ disclosure also require a decision.
 
 Expect links to the full revision and independent verdict or a specific hold. The coordinator
 checks live comments before review and again before handing the plan back for approval.
-Implementation requires separate permission. The [short hosted pilot](VALIDATION.md#plan-a-github-issue)
-is pending.
+Implementation requires separate permission. In the [hosted planning pilot](VALIDATION.md#plan-a-github-issue),
+both requests reached handoff before implementation. Only the second needed a publication decision.
 
 For local planning from existing files, ask “Plan story 1 in _bmad-output/epic-checkout
 locally only. Stop before implementation.” Read-only prevents even local edits.
