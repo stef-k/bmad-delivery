@@ -46,6 +46,34 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(json.loads(hooks.read_text()), existing)
             self.assertFalse(skill.exists())
 
+    def test_migrate_rejects_file_then_accepts_empty_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            home, codex, project = root / "home", root / "codex", root / "project"
+            for folder in (home, codex, project):
+                folder.mkdir()
+            file = root / "README.md"
+            file.write_bytes(b"keep me")
+
+            def migrate(path):
+                return subprocess.run(
+                    [sys.executable, "-B", install.__file__, "migrate", path],
+                    env=dict(os.environ, HOME=str(home), CODEX_HOME=str(codex)),
+                    capture_output=True, text=True)
+
+            rejected = migrate(file)
+            self.assertEqual(rejected.returncode, 1)
+            self.assertEqual(rejected.stderr, "Stopped: Project path must be a directory\n")
+            self.assertEqual(rejected.stdout, "")
+            self.assertEqual(file.read_bytes(), b"keep me")
+
+            retry = migrate(project)
+            self.assertEqual(retry.returncode, 0)
+            self.assertEqual(retry.stdout, "bmad-delivery: migrate complete\n")
+            self.assertEqual(retry.stderr, "")
+            for folder in (home, codex, project):
+                self.assertEqual(list(folder.iterdir()), [])
+
     def test_session_start_respects_nested_checkouts_and_partial_setups(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
