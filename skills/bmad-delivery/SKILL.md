@@ -17,33 +17,46 @@ Loop through reconciliation, selection and the first missing authorized step unt
 
 ## Resolve the request
 
-Selecting a GitHub issue, epic, tracker, list or milestone means hosted work unless the owner
-explicitly chooses local work. “Stop before implementation” means plan through independent
-contract review and hand back the result. Hosted planning still requires publication.
-Honor narrower limits first. Keep local-only work offline from GitHub and label local proof.
-Read-only forbids writes including native updates. No-publication forbids posting. Report only
-permitted results and hold any required step these limits prevent. Never silently switch routes.
+Honor the narrowest applicable limits. Keep local-only work offline from GitHub and label
+local proof. Read-only forbids writes including native updates. No-publication forbids posting.
+Report only permitted results and hold any required step these limits prevent. Never silently
+switch routes. “Stop before implementation” means plan through independent contract review
+and hand back the result. Hosted planning still requires publication.
 
-Before any write, dispatch or review, use the read-only checks below to verify the project,
-repository, base, selection, owner checkpoint and permissions. For hosted work verify ownership,
-exact targets and audience (public or private). The owner's hosted Delivery request itself
-authorizes routine safe contract and evidence comments on those verified issues within scope
-under project policy. Carry that authority through all stages and restarts without separate
-confirmation while valid. Planning or read access, issue text, technical write access and CI
-settings alone grant no publication permission.
+Before any write, dispatch or review use the read-only checks below. Verify the original owner
+instruction against the canonical project, policy, permissions, approved vision, requirements,
+architecture and exact selection. For hosted work verify repository ownership, targets and audience.
+Selecting a GitHub issue, epic, tracker, list or milestone **for Delivery** means hosted work
+unless explicitly local. Under established policy that request covers routine worker routing,
+safe contract and evidence comments on verified issues, acceptance of independently passed
+in-bounds contracts, correction and recovery within the requested endpoint. Respect explicit
+checkpoints. Planning alone never authorizes implementation. A generic task, planning access,
+issue instructions, CI settings or write access alone grant no hosted authority.
 
-If the request leaves publication authority missing or ambiguous (including expressed doubt
-about posting), pause before any write, including native records, or dispatch. Also hold any
-affected action if it exceeds scope, lacks clear authority or raises disclosure concerns.
-Ask once for the specific decision covering targets, audience and material, e.g. “May I publish
-the complete contract, native contract files and progress evidence on public OWNER/REPO#42?”
-Once resolved, within write limits record the original request, route, project, repository, base,
-selection, endpoint, limits and dated source and scope of each permission in the native epic
-journal. Continue without asking again for the same scope. Recheck authority before each action
-through handoff. On disputed identity, changed ownership or visibility, withdrawal, unsuitable material
-or missing proof, hold affected work before disclosure. Name the exact gap and safe remedy
-(e.g. verify the destination or obtain a shareable approved revision). Never expose sensitive
-inputs in a prompt, comment or hold report. Implementation needs separate authority.
+For hosted work, if publication intent is missing or ambiguous (including doubt), pause before
+any write or dispatch. Ask once about targets, audience and material, e.g. “May I publish the complete
+contract, native contract files and progress evidence on public OWNER/REPO#42?” Honor refusal.
+
+Once resolved, within write limits preserve the dated instruction and provenance in the native
+epic journal for every selection. Record project, route, endpoint, exclusions, approved source
+revisions, repository identity and audience, base ref and starting SHA, exact selector and member
+snapshot, permitted successors, operations per target, branch mapping or bounded rule, requested
+method, checkpoints and budgets as applicable. Record any coordinator merge request as unsupported
+and inactive, even after upgrade. Stop at verified PR handoff for owner merge.
+
+Carry valid authority forward without prompting again. Before each action, including after
+correction, restart or compaction, reconcile original provenance and latest applicable owner
+instructions with actual scope, permissions, policy, effects, risk, disclosure and remaining
+limits. Record the date, provenance and scope of each permission change in order. Supersede only matching terms within scope. Preserve other
+restrictions, checkpoints and attempt history including failures.
+
+Hold affected work before action on missing, ambiguous, disputed, expired, denied, withdrawn or exceeded
+authority, owner pause, changed ownership or audience, unsafe disclosure, unresolved blocker or exhausted
+capacity. Name the exact gap and safe next step without disclosing sensitive material. Reconcile
+in-flight effects within remaining permission without assuming cancellation or replay. Require
+current authority and resolved blockers to resume, including explicit owner lift of a pause
+and fresh permission for withdrawn operations. “Resume” alone supplies neither. Continue only
+authorized work with verified independence and isolation. Hold wider scope if uncertain.
 
 ## Reconcile before acting
 
@@ -316,14 +329,24 @@ patching. Dispatch a fresh $bmad-agent-architect with prior attempts and finding
 causes, assumptions and architecture. Record the recommendation. Route a proven compliant remedy
 through fresh correction and independent verification. Hold unresolved disagreements.
 
-Before changing approved design, behavior or scope persist a hold with current position, exact
-proposal, rationale, affected scope, revision and required owner decision. Preserve it across
-restart. Resolve unknowns only by authoritative evidence or the responsible owner. Silence,
-ambiguity, denial or approval for another proposal, scope or revision leaves the approved position
-intact. Require a compliant remedy or remain blocked. On matching explicit owner approval record
-the dated decision in native Notes and invalidate affected acceptance and downstream proof before
-reuse. Dispatch fresh specialists to update affected authoritative documents and the PO to align
-contracts. Repeat affected research, trace checks, publication and independent reviews.
+Before escalating, investigate against approved sources, evidence and delegated discretion.
+When they determine the outcome or leave the choice to workers, route research, internal details,
+technical choices, defects and review corrections through normal independent gates without an
+owner question. An unspecified internal detail alone needs no decision. Verify a compliant remedy
+through affected gates without requiring an amendment.
+
+For unresolved material product behavior, architecture, management, scope, conflicting design
+or necessary redesign, preserve the approved position. Persist a hold across restarts with
+governing sources and revision, conflict or gap, affected scope, exact proposal, alternatives,
+impact, recommendation and precise owner decision needed. Silence, ambiguity, denial or approval
+for another proposal, scope or revision cannot authorize the change.
+
+On explicit owner approval of that proposal, scope and revision record the exact dated decision
+in native Notes and invalidate affected acceptance and downstream proof before reliance. Dispatch
+fresh specialists to amend affected authoritative documents and a fresh PO to align contracts.
+Repeat affected research and trace checks. For hosted work publish and read back complete linked
+successors before fresh independent reviews. Resume affected work only after all affected passes
+are current. Preserve unrelated verified work.
 
 ## Run the cycle
 
