@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import install
 import pilot_label
@@ -35,6 +35,26 @@ class LabelTests(unittest.TestCase):
                 self.assertEqual(result, expected)
                 self.assertIsNot(result, values)
                 self.assertEqual(values, original)
+
+    def test_count_nonempty_labels(self):
+        for values, expected in [
+            ([], 0),
+            (["", " ", "\t"], 0),
+            ([" a ", " ", "A"], 2),
+            (["a", "a"], 2),
+            ([" ", "x"], 1),
+        ]:
+            with self.subTest(values=values):
+                original = values.copy()
+                result = pilot_labels.count_nonempty_labels(values)
+                self.assertIs(type(result), int)
+                self.assertEqual(result, expected)
+                self.assertEqual(values, original)
+
+    def test_count_uses_each_formatter_result(self):
+        with patch.object(pilot_label, "format_label", side_effect=["", "B", ""]) as formatter:
+            self.assertEqual(pilot_labels.count_nonempty_labels([" a ", "b", " a "]), 1)
+            self.assertEqual(formatter.call_args_list, [call(" a "), call("b"), call(" a ")])
 
 
 class PackageTests(unittest.TestCase):
