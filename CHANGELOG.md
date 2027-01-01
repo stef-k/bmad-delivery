@@ -2,12 +2,12 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
-## Unreleased
+## 0.4.0
 
-- [Run an approved roadmap](README.md#run-a-roadmap) across milestones in one repository. Distinguish preferences from strict gates and recover each commitment and its progress from one shared history.
+From v0.3.0, v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. The upgrade grants no new permissions.
 
+- [Run an approved roadmap](README.md#run-a-roadmap) across milestones in one repository. Distinguish preferences from strict gates and recover each commitment and its progress from one shared history. The [isolated GitHub pilot](VALIDATION.md#multi-milestone-roadmap) completed two milestones with four issues.
 - [Set resource limits](README.md#set-resource-limits) across serial tasks and restarts. Track uncertain attempts, defer resource conflicts and bound external waits.
-
 - [Discover related work](README.md#discover-related-work) in one repository. Opt in to bounded additions of required children and prerequisites. Recover partial publications and check fulfillment separately for each linked issue.
 
 ## 0.3.0
