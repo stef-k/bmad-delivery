@@ -8,6 +8,8 @@ Notable changes to BMAD Delivery are recorded here.
 
 - [Delegate a direct merge commit](README.md#delegate-a-merge-unreleased) under explicit scope and exclusive control. Check the reviewed head at submission, reconcile uncertain results and verify integrated content and CI before completion. The read-only CI reader grants no authority. Release stays with the owner.
 
+- [Resume a delegated tracker](README.md#delegate-a-tracker-unreleased) from its original history. Reconcile partial operations and shared stories across parents, continue eligible independent work and report remaining limits and costs.
+
 - Trace approved requirements and shared constraints through existing and new work in both directions. Record verification environments and stage decisions so a restart can reuse valid evidence and reopen affected checks. Refresh protections and review state before relying on a ready PR. See [supervised delivery qualification](VALIDATION.md#supervised-delivery-qualification) for the historical and simulated results.
 
 ## 0.2.0

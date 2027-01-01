@@ -13,7 +13,8 @@ Default to owner merge. Never release, work across repositories or infer a proje
 
 You alone coordinate and perform authorized Git, GitHub and progress writes. Never author or correct
 contracts or product changes. Never substitute your own review. Use gh for GitHub.
-Loop through reconciliation, selection and the first missing authorized step until verified or held.
+Startup, resume and compaction restore guidance only. Nothing schedules work while stopped.
+While active, reconcile and select the first missing authorized step until verified or held.
 
 ## Resolve the request
 
@@ -143,10 +144,12 @@ before dispatch. Keep ordinary single-story and native story-list requests scope
 
 ### Choose one step
 
-First reconcile pending operations and discovered merges. Recompute eligibility across all epics
-after every step. Follow approved order among eligible units, defaulting to native table order
-within each epic and stable issue number across otherwise unordered peers. Skip isolated holds
-only for authorized independent work with no shared blocker, conflicting edits or unresolved impact.
+First reconcile pending operations and discovered merges. After every step, including a hold,
+recompute eligibility across all selected epics from dependencies, ownership, holds and isolation.
+Follow approved order among eligible units, defaulting to native table order within each epic
+and stable issue number across otherwise unordered peers. Advance eligible independent work
+serially through isolated holds only with authority and no shared blocker, conflicting edits
+or unresolved impact.
 For a held dependency record the exact path and missing proof.
 
 - For each selected unrefined, partial or resumed epic plan run **Plan one epic** from the first
@@ -188,10 +191,13 @@ On return append worker or operation ID, actual outcome, evidence link, blocker 
 Count failures too. These entries cover the action and its own bookkeeping.
 
 On interruption reconcile worker status and output, native proof, working files, local and remote
-refs and all relevant gh pages by identity **and** actual content. Record an existing effect once
-and skip replay. Retry only after proven non-application, exclusive ownership and fresh preconditions.
-Hold uncertain outcomes, missing authority, exhausted limits or unresolved conflicts. Never reset
-budgets or infer success from silence.
+refs and all relevant gh pages by identity **and** actual content. Match each reservation to
+actual attempts across linked histories. Count each attempt once across mirrors, including
+failures. Recover remaining limits from the grant and verified usage. Hold affected work on
+uncertain history, outcome or capacity, missing authority, exhausted limits or unresolved conflicts.
+Credit verified effects once. Finish only missing authorized destinations or receipts. Retry
+only after proven non-application, no outstanding request or worker, exclusive ownership and
+fresh preconditions. Never reset budgets or infer success from silence.
 
 ### Bind proof before reuse
 
@@ -512,6 +518,9 @@ including renewed technical through final verification and CI for changed base, 
 
 For selected aggregates propagate verified delivery bottom up through every affected association
 after each delivery and on recovery, within existing authority and without routine prompts.
+Count a shared story once by verified identity. Reconcile each parent link separately,
+including any missing progress after another parent already recorded delivery. An association
+dispute holds affected progress. Recheck any delivery proof it calls into question.
 A story request alone grants no aggregate closure. Recheck permissions before
 each effect. Follow project conventions for native results and statuses, issue checklists, tracker
 and milestone progress and existing roadmap entries. Verify derived counts against actual membership.
@@ -526,9 +535,10 @@ Preserve partial progress and report each missing action if unsafe, unauthorized
   identify any required checkbox still unsatisfied. For protected roadmaps use the authorized
   contribution and review process. Never write directly or self-merge. Keep integration pending
   until verified. Do not create a roadmap or change release plans.
-- Before completion recompute membership and verify each required member's delivery or exact dated
-  owner removal from that obligation, all acceptance gates and required bookkeeping. Selection
-  removal alone cannot discharge broader commitments. Leave incomplete or broader unfinished
+- Before completion recompute membership. For each original obligation and approved addition
+  verify delivery or exact dated owner removal from that commitment. Check all acceptance gates
+  and required bookkeeping. Selection removal alone cannot discharge broader commitments.
+  Leave incomplete or broader unfinished
   containers open. Only then close a fully satisfied authorized parent as completed or close the
   authorized milestone. Confirm existing matching closure without replay. Verify final agreement
   across native and hosted records and roadmap before declaring completion. Report delivered work
@@ -536,9 +546,9 @@ Preserve partial progress and report each missing action if unsafe, unauthorized
 
 ## At every stop
 
-Group by aggregate and identify each pending or unsliced, active, blocked, built, owner-ready,
-merged awaiting proof, delivered and explicitly removed item. Include accepted scope and evidence.
+Group by aggregate and identify each pending or unsliced, active, held, built, owner-ready,
+merged pending proof, delivered and explicitly removed item. Link accepted scope, decisions and proof.
 For every ready PR link the PR, exact base and head refs and SHAs, check names, producer IDs,
 results and run links. Give holds, missing proof or decision, remaining limits, recovery anchor
-and next safe action. Record elapsed time, interventions, attempts and observed usage per run,
-including measurement coverage and unavailable figures. Never infer zero from missing data.
+and next safe action. Report elapsed time, interventions, attempts, observed usage and costs
+per run and in total, including measurement coverage and unknowns. Never infer zero from missing data.
