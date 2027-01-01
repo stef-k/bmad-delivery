@@ -262,6 +262,9 @@ cannot clear a failed merge check. You retain release control.
 
 ## Set resource limits
 
+This example requires the unreleased BMAD Delivery skill revision. The v0.3.0
+release lacks these resource accounting and CI monitoring instructions.
+
 Add limits to your delivery request. For example,
 
 ```text
