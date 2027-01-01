@@ -9,3 +9,8 @@ def format_labels(values: list[str]) -> list[str]:
 def count_nonempty_labels(values: list[str]) -> int:
     """Count entries whose formatted labels are nonempty, including repeats."""
     return sum(1 for value in values if pilot_label.format_label(value))
+
+
+def has_nonempty_labels(values: list[str]) -> bool:
+    """Return whether any formatted label is nonempty."""
+    return count_nonempty_labels(values) > 0
