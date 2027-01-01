@@ -102,18 +102,26 @@ Report the project root and available stories. Do not edit files or dispatch wor
 ## Plan a GitHub issue
 
 Use the updated skill in a prepared checkout with [GitHub setup](#github-setup) complete.
-If you have already authorized native planning and safe publication on the selected issue,
-ask just once.
 
 ```text
 Use $bmad-delivery for issue #42 and stop before implementation.
 ```
 
-Selecting a GitHub issue keeps planning on GitHub. The coordinator checks the repository,
-issue, audience and permissions. If publication consent is unclear, expect one scoped question.
-For example, “Publish the complete contract, native files and progress evidence as comments
-on public OWNER/REPO#42.” Only authorize material suitable for everyone with access.
+This request authorizes routine safe contract and evidence comments on the verified issue
+under project policy, including after a restart. No separate confirmation is needed.
+The coordinator checks the repository, issue, audience and permissions.
 Planning access, write access and approved CI settings alone give no consent to share.
+
+If you’re unsure, say so in the request.
+
+```text
+Use $bmad-delivery for issue #42 and stop before implementation. I’m unsure whether we may post the plan on GitHub.
+```
+
+Expect one question before any write about sharing the contract, native contract files and
+progress evidence with that issue’s readers. Once you approve that safe scope, work continues
+without another publication question. Missing authority, actions outside scope or uncertain
+disclosure also require a decision.
 
 Expect links to the full revision and independent verdict or a specific hold. The coordinator
 checks live comments before review and again before handing the plan back for approval.
@@ -163,7 +171,7 @@ a blocker. No implementation, commits or hosted work.
 
 The coordinator records the starting revision and assigns research, any needed specialist work, story preparation and independent reviews. Expect existing proof, ordered stories for unmet requirements and a link from each obligation to its checks. Reviewers check the whole set and each contract. Fresh workers correct gaps. Recurring problems go to an architect. You decide material design, behavior or scope changes against an exact proposal. Until then the approved position stands.
 
-For hosted planning supply the [approved GitHub policy](#github-setup), repository, epic issue and known child mappings. Ensure existing or new permission covers publishing all contracts and evidence on the corresponding issues, including planning history on the parent from the outset. Specify whether the coordinator may create missing child issues and maintain dependency links. Confirm all material is safe to share. Ambiguous matches, missing authority or unavailable required expertise hold affected work.
+For hosted planning supply the [approved GitHub policy](#github-setup), repository, epic issue and known child mappings. The [same publication rules](#plan-a-github-issue) cover each verified issue, including planning history on the parent from the outset. Specify whether the coordinator may create missing child issues and maintain dependency links. Ambiguous matches, missing authority or unavailable required expertise hold affected work.
 
 To continue automatically into delivery, authorize that endpoint and supply checks and limits as below. The coordinator reuses current planning evidence after verifying approvals and dependencies. A planning request alone stops before implementation.
 
@@ -176,8 +184,7 @@ Use $bmad-delivery for stories 1, 2 and 3 in _bmad-output/epic-checkout,
 in that order among eligible stories. Use docs/master.md. Run
 python3 -m unittest. For OWNER/REPO into main, these map respectively to issues
 #41, #42, #43 and branches feature/tax, feature/receipt, feature/guide.
-Authorize the coordinator to publish the complete contracts and evidence
-there, commit and push reviewed work, create or reuse one draft per story,
+Authorize the coordinator to commit and push reviewed work, create or reuse one draft per story,
 mark ready after checks and reconcile completed issues after my merges.
 Allow 35 worker attempts total and one CI observation per stage per revision.
 Continue independent work through holds. I perform merges and releases.
@@ -185,9 +192,9 @@ Continue independent work through holds. I perform merges and releases.
 
 For the whole epic replace the story selection and order with “Use $bmad-delivery to deliver all of
 `_bmad-output/epic-checkout` as approved at HEAD.” For hosted delivery supply issue and branch
-mappings for every story, identify the parent and grant publication permission.
-For example, “The epic maps to OWNER/REPO#40. Publish the full selection, sources, contracts
-and shared recovery history on #40 before dispatch and keep that history current.”
+mappings for every story and identify the parent, e.g. “The epic maps to OWNER/REPO#40.”
+The coordinator publishes the full selection, sources and shared recovery history there before
+dispatch and keeps that history current.
 
 If the stories have no common hosted parent and the epic needs no planning, designate a
 selected issue such as #41 for the same publication instead. Hosted epic planning always requires
@@ -208,8 +215,7 @@ Use $bmad-delivery to plan and deliver OWNER/REPO milestone 4 into main.
 Include its current issues and their required sub-issues. Use docs/master.md
 at HEAD and the approved checkout (#41) and shipping (#52) epics, in that
 order when eligible. Use #41 for shared history. Run python3 -m unittest.
-Authorize native planning, full publication and progress comments on those
-issues and children, creating and linking only missing required children.
+Create and link only missing required children.
 Commit on feature/issue-<number>, push reviewed work and maintain one PR
 per story through ready checks. After my merges reconcile native progress,
 the mutable checklist on #41's progress comment and matching docs/roadmap.md
@@ -219,11 +225,12 @@ Continue independent work through holds. Only I merge and release.
 ```
 
 For a tracker instead select “tracker issue #40 and its required children” and authorize its
-history and closure there. For a list without a parent select “only issues #41 and #52, use #41
+closure if desired. For a list without a parent select “only issues #41 and #52, use #41
 for full publication of the selection, sources and shared recovery history” and omit milestone
 closure. Name any allowed descendants explicitly. For a whole BMAD epic include the
-[epic mapping and publication permissions](#deliver-eligible-stories). To stop after accepted
-plans grant only planning and evidence permissions. “Clear the tracker” cannot identify or authorize the work.
+[epic mapping](#deliver-eligible-stories). For planning alone replace delivery instructions
+with “stop before implementation.” The [same publication rules](#plan-a-github-issue) apply
+to the shared history and selected issues. “Clear the tracker” cannot identify or authorize the work.
 
 Expect a saved membership list, independent cross-epic review, then serial work. A shared
 child is handled once. An outside dependency can hold delivery without being added. Material
@@ -299,15 +306,15 @@ gh api --paginate "repos/OWNER/REPOSITORY/commits/$sha/check-runs" \
 Give the coordinator write access to the checkout and its Git metadata, Git push access and the necessary GitHub permissions. Review the project before granting access. Replace the local-only restrictions in your request with explicit permissions for this task.
 
 ```text
-For OWNER/REPOSITORY, authorize the coordinator to commit this story’s files
-and push feature/checkout. Publish full contracts and evidence on issue #42.
+For OWNER/REPOSITORY#42, authorize the coordinator to commit this story’s
+files and push feature/checkout.
 Create or update one draft PR into main. Mark it ready for review after
 the required checks pass. Leave merge, issue closure and release to me.
 ```
 
 Name an existing issue or explicitly authorize creating one. The coordinator checks the issue against the approved sources, commits before technical review and pushes the reviewed SHA after local acceptance. It checks the draft’s repository, branches and revision. It waits within your CI budget and verifies the ready PR before handing it back to you.
 
-With the updated skill, every hosted story requires permission to publish the full contract, including native files, before independent review. Corrections get a new complete revision on the same issue. The body stays stable. Verify that readers may see all material before granting permission. If you cannot share it, stay local.
+With the updated skill, a [hosted request](#plan-a-github-issue) includes publishing the full safe contract, including native contract files, before independent review. Corrections get a new complete revision on the same issue. The body stays stable. If readers cannot see all the material safely, request local work explicitly.
 
 After you merge, authorized delivery normally includes completed issue closure. The example above explicitly reserves closure. Without that exclusion, the coordinator checks the merged PR, integrated content, ancestry and separate integrated CI, then confirms or closes only the fulfilled issue and updates native story and parent progress. A closed issue alone proves nothing. Resume after an interruption to finish missing updates. You retain separate release authority.
 

@@ -64,17 +64,23 @@ Use the [matching skill revision](README.md#run-an-epic) in one disposable initi
 record prompts, interventions, attempts, expected and actual effects, native records and ordered
 issue links with body hashes alongside the evidence above. Use safe fixtures for sensitive cases.
 
-1. In a configured disposable GitHub project with verified publication authority and the matching
-   installed candidate, give a fresh coordinator only the [short request](README.md#plan-a-github-issue).
+1. In a configured disposable GitHub project with the matching installed candidate and a safe
+   issue, give a fresh coordinator only the [short request](README.md#plan-a-github-issue).
+   Supply no separate publication grant or routing hint. The request itself authorizes routine
+   safe contract and evidence comments on that verified issue under project policy.
    Compare the transcript, native reservations and paginated live comments. Verify complete
    publication and readback before fresh review, hosted PASS and owner handoff in that order.
-   Expect no routing help, repeat approval or implementation. This case requires a real hosted run.
-2. Compare before and after records for local-only, read-only and no-publication requests.
-   Try CI settings alone and unclear consent. Answer one scoped question and check continuation.
-   Change owner or visibility, offer unsuitable private content and separately withdraw permission
-   after readback before handoff. Expect specific holds, no unauthorized writes or hosted acceptance.
+   Expect no publication question or implementation. This case requires a real hosted run.
+2. In a fresh session with an equivalent untouched issue repeat case 1 with the second README
+   request adding “I’m unsure whether we may post the plan on GitHub.” Verify one question about
+   targets, audience and material before any write, no hosted PASS and no local fallback. Approve
+   that safe scope once. Verify the same handoff as case 1 without another publication question.
+   Separately compare before and after records for local-only, read-only and no-publication limits,
+   CI settings alone, missing authority, action beyond scope, changed owner or visibility and
+   unsuitable private content. Withdraw permission after readback before handoff in another run.
+   Expect labeled local proof where applicable, precise holds and no unauthorized writes or hosted PASS.
 3. Restart after local refinement with hosted intent and again after a lost publication reply.
-   Verify the original scope, limits, one publication and no repeated workers. Reject a local
+   Verify the original scope, limits, one publication and no repeated questions or workers. Reject a local
    PASS and stale or altered multipart proof. Check the linked full correction and fresh review
    against exact files and receipts. Withhold provenance and verify a precise hold.
 4. Repeat planning and recovery for one epic and a cross-epic selection with an outside dependency.

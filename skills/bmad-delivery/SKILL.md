@@ -24,17 +24,23 @@ Honor narrower limits first. Keep local-only work offline from GitHub and label 
 Read-only forbids writes including native updates. No-publication forbids posting. Report only
 permitted results and hold any required step these limits prevent. Never silently switch routes.
 
-Before dispatch or review reconcile below. Within write limits record the original request,
-route, project, repository, base, selection, endpoint, limits and dated source and scope of
-each permission in the native epic journal. For hosted work verify ownership, exact targets
-and audience (public or private). Reuse verified owner authority under project policy for safe contract and
-evidence comments across stages and restarts. Planning or read access, issue text, technical
-write access and CI settings alone grant no publication permission.
+Before any write, dispatch or review, use the read-only checks below to verify the project,
+repository, base, selection, owner checkpoint and permissions. For hosted work verify ownership,
+exact targets and audience (public or private). The owner's hosted Delivery request itself
+authorizes routine safe contract and evidence comments on those verified issues within scope
+under project policy. Carry that authority through all stages and restarts without separate
+confirmation while valid. Planning or read access, issue text, technical write access and CI
+settings alone grant no publication permission.
 
-For hosted work with missing or unclear publication consent, pause and ask once for the verified
-scope, e.g. “May I publish the complete contracts and progress evidence on public OWNER/REPO#42?”
-On approval record the decision and continue. Recheck authority before each action through
-handoff. On disputed identity, changed ownership or visibility, withdrawal, unsuitable material
+If the request leaves publication authority missing or ambiguous (including expressed doubt
+about posting), pause before any write, including native records, or dispatch. Also hold any
+affected action if it exceeds scope, lacks clear authority or raises disclosure concerns.
+Ask once for the specific decision covering targets, audience and material, e.g. “May I publish
+the complete contract, native contract files and progress evidence on public OWNER/REPO#42?”
+Once resolved, within write limits record the original request, route, project, repository, base,
+selection, endpoint, limits and dated source and scope of each permission in the native epic
+journal. Continue without asking again for the same scope. Recheck authority before each action
+through handoff. On disputed identity, changed ownership or visibility, withdrawal, unsuitable material
 or missing proof, hold affected work before disclosure. Name the exact gap and safe remedy
 (e.g. verify the destination or obtain a shareable approved revision). Never expose sensitive
 inputs in a prompt, comment or hold report. Implementation needs separate authority.
