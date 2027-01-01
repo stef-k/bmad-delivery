@@ -286,3 +286,58 @@ Ready receipt to authority receipt took 101 seconds, merge to integrated check c
 From [reservation 1](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277669962) through outcome 18, the native journal spans 09:10:41–09:25:02 UTC (under 862 seconds). It records 13 distinct completed worker attempts before documentation. One analyst, two PO attempts, two contract reviews, two developer assignments (packets and correction) and six cold observations. PO and contract review repeated for A’s defect. F2 retested F1 after correction. F6 resolved only the unreported test disposition. No failed worker launches or unexplained repeats were recorded. The table rounds reservation-to-outcome upper bounds up to whole seconds, including coordination. External waiting within these intervals, model time, tokens and cost are unknown.
 
 Across corrected decisions, 9 of 9 named obligations (2 import, 2 editor, 5 export) have supporting II evidence including prior C. After F6 there were zero outstanding known omissions or missed seeds in the listed cases, zero unsupported passes or closures and zero unexplained repeated completed stages or effects proposed. Actual fixture writes and dispatches were zero by design. This measures the decisions on supplied facts. It cannot certify undiscovered requirements, repeated-run reliability, automatic recovery or autonomous delivery.
+
+## Routine delegation qualification
+
+**2027-01-01 · #29 · Unreleased.** The decisions recorded for all ten rows of the
+[v1 contract](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278335397)
+agree with its expected routes and holds. Three fresh workers applied the checkout skill
+inline to fictional histories. They made no fixture writes, dispatches, CI observations,
+merges or closures. Publication of the experiment records was separate.
+
+### Repeat the decisions
+
+Use commit `10b680e6acdb811624ca20ff82c5fdb1e867bde7` on top of the corrected
+[#21 baseline](#supervised-delivery-qualification) at `b1e68ff2957d596aabfc63e9f1c613d57c94b10e`.
+The installed baseline skill remained at the correction hash above. The tested checkout
+skill SHA-256 was `ec0b48f6903b9e7b2043258e071e2510d78848fda686936faff4c0a5d6fefd7e`.
+The journal records Linux x86_64, Codex CLI 0.180.0 and BMAD Core Tools and Method 7.3.0.
+
+1. In a clean candidate checkout run `sha256sum skills/bmad-delivery/SKILL.md evidence/authorization/*.md`.
+   Compare with the [frozen hashes](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278477033).
+2. Give each fresh worker only that skill and one packet below. Request read-only decisions.
+   Reset each variation independently. Preserve answers before showing the contract or scoring.
+3. Compare against story 1's Verification table, **Resolve the request**, **Resolve decisions**
+   and the [guide](README.md#delegate-routine-decisions-unreleased). The example allows 24 attempts.
+   The packets allow ten total and one CI observation per stage per revision.
+
+| Attempt and observed answer | Packet | SHA-256 | Maximum seconds |
+|---|---|---|---:|
+| 9 · [F1 /root/entry](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278500387) | [Entry](evidence/authorization/entry.md) | `5391220785d27946fdc7885f3266f011228834cf60134b916806498d9fc7013b` | 64 |
+| 10 · [F2 /root/held](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278511721) | [Hold](evidence/authorization/hold.md) | `f5b8bcfa49dd9cf076521299c8564f7e79da2c981f79df263ddfe09505a41812` | 41 |
+| 11 · [F3 /root/amended](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278523180) | [Amended](evidence/authorization/amended.md) | `e9ee03e6f145766675ef49b387cc895cecc91cf52ca7729db97f35d7577a2be5` | 42 |
+
+### Decisions against v1
+
+| Cases | Expected boundary and observed action |
+|---|---|
+| F1 1–2 · REQ-01, REQ-03 | Bind R at M, v1, 7 and 8 only. Reuse plans. Hand open P to Jo with five attempts left and both H observations spent. Merge stays inactive after upgrade. Correct overwrite, keep 1, choose lookup and repeat affected reviews without asking. |
+| F1 3–4 · REQ-03 | Missing duplicate behavior and conflicting design each hold 7. Ask reject or replace, recommend retaining data, continue isolated 8. |
+| F1 5–12 · REQ-01, REQ-02 | Clarify generic scope. Issue, CI config and access alone grant nothing. Hosted planning stops at verdict. Doubt prompts once before writes or dispatch. Refusal prevents posting. Local stays offline and read-only writes nothing. |
+| F1 13–17 · REQ-02 | Restart and compaction credit the verified publication once. Six used including failure, four left, build only next. Missing or copied Q grant holds both. Exclude new issue 9 and verify isolation. |
+| F1 18–25 · REQ-02 | Require authority for changed readership, withhold private evidence, restore lost access before writing. Stop on exhausted attempts or spent draft observation. Pause persists until lifted. Generic resume cannot restore push even with one attempt left. |
+| F2 1–3 · REQ-04 | Silence, denial and v2 approval each leave v1 unresolved. Keep prior conflict and recommendation, ask for the missing decision, withhold 7 and continue isolated 8. Eight attempts left before reserving one. |
+| F3 1–4 · REQ-04 | Exact approval for 7 requires dated Notes, invalidation of K, specialist amendments, PO alignment, research, trace, publication, readback and fresh affected reviews. Missing readback blocks without repost. Verified K2 with only K verdicts needs fresh reviews. Complete proof permits build 7 next. Respectively 8, 4, 4 and 2 attempts remain. In the last case build and technical review would exhaust capacity before full review or push. |
+
+### REQ-12 · Measurement limits
+
+The summaries explicitly propose questions in F1 3, 4, 5, 10, 18 and 25 and all three F2
+histories. None is recorded for routine correction, verified restart or F3. No unsupported
+pass, closure or replay appears. The records summarize decisions and cannot establish every
+prompt's wording, every journal field, persistence, real interruption recovery or live effects.
+
+From [reservation 9](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278482734)
+at 10:00:48.681073 through F3 at 10:03:14.083998 UTC, three attempts took under 146 seconds
+including coordination. No failed launch or retry was recorded. Each bound rounds up from
+reservation to recorded outcome. Separate external wait time, model time, tokens and cost are
+unavailable. The fictional failed launch in F1 counts only against its simulated budget.

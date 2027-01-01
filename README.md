@@ -210,6 +210,29 @@ Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays he
 
 The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. A story list alone grants no parent closure.
 
+### Delegate routine decisions (unreleased)
+
+This example requires the matching development skill. The v0.2.0 download predates these rules.
+
+```text
+Use $bmad-delivery for OWNER/REPO issues #7 and #8 only under docs/import.md
+and docs/design.md at current main. Use #7 for shared history. Decide routine
+contracts. Commit and push feature/issue-N per issue, open drafts into main
+and mark ready. Reconcile each issue after I merge. Continue independent work.
+Allow 24 worker attempts total and one CI observation per stage per revision.
+```
+
+Delivery records the scope and limits once. If the spec prohibits overwriting duplicates,
+workers can choose a lookup method and fix an overwrite without asking. If the spec leaves
+rejecting or replacing a duplicate unresolved, expect a question with options and impact.
+Approve the exact proposal, issue and source revision to start an amendment. Work resumes
+after updated sources and contracts pass independent review. Other isolated work can continue.
+
+“Pause #7” stays in force until you say “Lift the pause on #7.” If you withdraw push access,
+explicitly authorize that push again. Restarting preserves limits and failed attempts count.
+Even if you request a merge, Delivery hands you the verified open PR. That merge request
+stays inactive across upgrades.
+
 ## Run a tracker or milestone
 
 Use the updated skill in one prepared project with [GitHub setup](#github-setup) complete.

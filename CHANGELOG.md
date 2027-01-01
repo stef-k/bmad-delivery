@@ -4,6 +4,8 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
+- [Delegate routine decisions](README.md#delegate-routine-decisions-unreleased) in one bounded request. Recover pauses, withdrawals and remaining limits. Material changes require a matching owner decision and independently reviewed amendments. Merge and release remain owner actions.
+
 - Trace approved requirements and shared constraints through existing and new work in both directions. Record verification environments and stage decisions so a restart can reuse valid evidence and reopen affected checks. Refresh protections and review state before relying on a ready PR. See [supervised delivery qualification](VALIDATION.md#supervised-delivery-qualification) for the historical and simulated results.
 
 ## 0.2.0
