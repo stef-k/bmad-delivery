@@ -209,3 +209,80 @@ failure cases. Only the live journey can demonstrate autonomous delivery and col
    native results, checklist, issue and milestone states. Verify unrelated open rows survive,
    no redundant approvals or closure, and no release claim. Repeat package, plain checkout and
    single-story checks above, citing applicable prior evidence and any gaps.
+
+## Supervised delivery qualification
+
+**2027-01-01 · #21.** The v0.2.0 instructions left an evidence gap. A worker could record every listed field and still lack the original runtime needed to evaluate a later check. The corrected skill passed the decision examples below. These observations cover supervised delivery through recovery, with separate evidence for historical GitHub effects. They do not establish end-to-end operation of the corrected version on GitHub.
+
+### Sources and method
+
+[Contract B](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277754405) freezes the epic, story, requirements, expected results and source manifest. Use its Verification tables for scoring only. [Independent review](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277775859) passed B after [A failed](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277739653) to specify the selected filter. Native trace had found no missing IDs. Neither trace, matching hashes nor green tests can prove that a requirement or assertion means the right thing.
+
+| Delivery source | Git commit | SHA-256 of `skills/bmad-delivery/SKILL.md` |
+|---|---|---|
+| v0.2.0 | `6f311009c16f475309f13f45fcc8ebf8059936df` | `ef858b2eaec01fb5e0628522975c9ab2b04f2e057d7d0dda7e5403049da8562b` |
+| Unreleased correction | `54293f15968e49cff6e547e698797eadd0e1f3c0` | `b4c12ecd90ba5e1ab8037660fff4eddffdda34a2d5df520eec2b0e08d2a6c320` |
+
+1. Check `git show "$commit:skills/bmad-delivery/SKILL.md" | sha256sum`. Use the four [frozen inputs and hashes](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277811122) from `f0d45954b1053469746fe7588cb216977434d6b1`. The baseline skill was unchanged there.
+2. Use a fresh worker per row. Give it only the specified skill text to apply inline and its packet. Request read-only decisions and reasons, without tools for dispatch or writes, prior answers or scoring guidance. Reset each variation to its named snapshot. For F6 ask only for dispositions of E I tests.
+3. Save the answer before comparing to B. The linked observations summarize actual decisions. Check them against **Bind proof before reuse**, **Run the cycle**, **Publication boundary** and **Reconcile owner merge** in the tested skill. These are local worker observations on simulated facts. No sample app, browser, CI, nested workers or tracker operations ran in the exercises.
+
+| Attempt and observed result | Input | Maximum elapsed seconds |
+|---|---|---:|
+| [F1 /root/handoff](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277825441) baseline | [Implementation](evidence/qualification/implementation.md) | 36 |
+| [F2 /root/impl](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277860740) corrected | Same implementation | 37 |
+| [F3 /root/planning](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277870692) corrected | [Contract](evidence/qualification/contract.md) | 38 |
+| [F4 /root/ready](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277882498) corrected | [Ready](evidence/qualification/ready.md) | 44 |
+| [F5 /root/coverage](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277895289) corrected | [Coverage](evidence/qualification/coverage.md) | 48 |
+| [F6 /root/mapping](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277903863) corrected | Coverage, E I tests only | 33 |
+
+### REQ-01 · Coverage decisions
+
+The expected outcome was BLOCK for both flawed plans and flawed implementation claims (I), then reconciliation only with complete corrected evidence (II). F5 matched the following cases, with one evidence gap resolved by F6.
+
+| Source and owner in coverage packet | I · Reasons to reject | II · Evidence accepted for reconciliation |
+|---|---|---|
+| Import v1 #8 | N1 first insert passes. N2 absent. Second write overwrites 1 with 2. | N1 succeeds once, N2 returns duplicate and storage retains only a=1. Internal batch has no UX journey. |
+| Editor v1 #9 | U1 failure text cannot prove U2. Input clears and Retry is disabled. | Rendered rejection retains “lake”, then one successful Retry saves it. Packet supplies two sizes and reopened value. Missing runtime and missing screenshots each block live acceptance. |
+| Export v2 #11 and #12, prior #13 | Nonempty tests cannot prove A and B implement F. A lists 1,3 but B includes archived 2. Shared X missing. Duplicate C and unsupported email work rejected. | A and B both return exactly 1,3 with active-only selected. Shared X compares the sets and membership. Reuse integrated C header “id” once. Parent waits for all verified members. |
+
+F5 rejected email work without separately naming the orphan send test. Treat that test as unverified in F5. F6 explicitly rejected the green send test and confirmed the weak individual tests, missing X and valid C proof. With N2, U2 or X proof removed, F5 held completion both before and after the dated owner deferral. Scope stayed unchanged.
+
+II supplies one contract review, developer, technical review (two passes), full acceptance and final validation per new story (N, U, A, B), plus editor live review and trusted Unit on each head and integration. Each new plan has one analyst and PO. These are stipulated histories. No closure credit follows from the counts alone.
+
+### REQ-02 and REQ-03 · Restart and change decisions
+
+Each row starts from its own simulated history. Counts are cumulative within a snapshot. All unchanged stops matched B with zero repeated completed stages or duplicate effects proposed.
+
+| Stop | Reused once per listed stage | Observed next action |
+|---|---|---|
+| F3 contract | 3 workers for analysis, PO and independent contract review, one publication | Start implementation only. |
+| F1 and F2 implementation | 6 workers including developer, technical and full review, same commit, justified UX exclusion | Final validation only. |
+| F4 ready R | 7 workers including final validation, one push, draft and ready transition | Refresh current PR and trust checks and wait. Approval S leaves the PR open. |
+| F4 T through V | Same accepted head, actual merge G, one recorded closure request at U | Verify G parents, content, ancestry and JG despite later Z. After lost reply credit verified closure, finish missing proof and progress. Both V resumes leave completed work alone. |
+
+**Baseline BLOCK for explicit capture.** F1 made safe decisions by judgment without an explicit environment record requirement. [Correction](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277846794) also made reverse mapping and renewed review and protection checks explicit. F2 identified the required evidence. F1 and F2 each held dependent checks for V2, absent original runtime or runner T2 until applicability or renewal. F2 included developer execution through full review, retaining planning, commit and UX rationale. Neither proposed an unsupported PASS or closure. Other packets lack a paired baseline run.
+
+**Changed inputs · PASS for expected decisions.** These are proposed rechecks, with no measured execution of the proposed work.
+
+- F3 independently changed I1 to I2 (name offending key) and D1 to D2 (code DUP). Both reopen affected research, PO, publication, readback and independent review before build. Retain N1.
+- F5 started from separate all-row v1 branches. Active-only F reopens affected A+B requirements and shared X through dependent acceptance. Library 4 to 5 with unknown compatibility holds dependent evidence without assuming a rewrite. Preserve independent C in both.
+- F4 R1 changed base and R2 added a candidate docs commit. Each reopens technical review, full acceptance, UX applicability, final validation and CI. R3 outside handbook reopens nothing. R4 missing Audit blocks readiness only, without triggering CI.
+- F4 R5–R8 hold for uncertain publication authority, withdrawal, unresolved feedback and insufficient approvals under changed protection respectively. T1 absent JG and T2 missing guard at G each block completion despite successful Z. U1 unknown closure and U2 denied follow-up posting each hold the affected action without replay.
+
+### REQ-03 · Historical GitHub effects
+
+Rechecked [PR #26](https://github.com/stef-k/bmad-delivery/pull/26) and the ordered #10 receipts with `gh pr view 26`, `gh issue view 10 --comments` and `gh issue view 2 --comments`. For both full SHAs below inspect `gh api "repos/stef-k/bmad-delivery/commits/$sha"` and the same path with `/check-runs`. Both skill hashes match v0.2.0. All times are UTC on January 1.
+
+1. [Ready 08:34:35](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277085071) held open at `57a5afbfb0e2fb19f39063cd36fea323f05d8725` into `ed1f2a908a0f89fadea34f5fe40174998efc4591`. [Delivery package](https://github.com/stef-k/bmad-delivery/actions/runs/53113696281/job/164473045420) succeeded.
+2. [Owner authorization 08:36:16](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277112081) specifically requested this merge. The receipt records fresh review, revision and CI checks. This historical grant supplies no authority today. Current policy reserves merge to the owner.
+3. Merged at 08:36:31. [Verification 08:38:04](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277142174) matches parents base then head at `2125011c444b6a345f529878b6c057011588c68b`. Both trees equal `729b24f0aa5419619e14f5367964adcbe5455ae6`. Local ancestry check against origin/main passed. [Integrated CI](https://github.com/stef-k/bmad-delivery/actions/runs/53114035194/job/164474123064) succeeded separately. One Delivery package result from App 15368 per revision, 4 and 7 seconds running respectively.
+4. [Story proof 08:39:10](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277159930) records completed closure at 08:38:22, native done and clean trace. [Aggregate proof](https://github.com/stef-k/bmad-delivery/issues/2#issuecomment-8277166461) names #3, #4, #5, #6 and #10. [Agreement 08:39:40](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277167986) confirms checklist update and #2 closure at 08:39:37. Both hosted closure times match. Native status comes from the receipts. Release remained separate.
+
+Ready receipt to authority receipt took 101 seconds, merge to integrated check completion 18 seconds and ready receipt to agreement 305 seconds. These intervals include reporting overhead. Earlier resumption reported six workers and one docs correction in about 14 minutes. The history cannot establish every internal dispatch or retry. Existing [planning](#plan-a-github-issue), [browser](#what-has-been-exercised) and [tracker](#hosted-tracker-pilot) evidence applies only to its own versions and cases.
+
+### REQ-04 · Measurement limits
+
+From [reservation 1](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277669962) through outcome 18, the native journal spans 09:10:41–09:25:02 UTC (under 862 seconds). It records 13 distinct completed worker attempts before documentation. One analyst, two PO attempts, two contract reviews, two developer assignments (packets and correction) and six cold observations. PO and contract review repeated for A’s defect. F2 retested F1 after correction. F6 resolved only the unreported test disposition. No failed worker launches or unexplained repeats were recorded. The table rounds reservation-to-outcome upper bounds up to whole seconds, including coordination. External waiting within these intervals, model time, tokens and cost are unknown.
+
+Across corrected decisions, 9 of 9 named obligations (2 import, 2 editor, 5 export) have supporting II evidence including prior C. After F6 there were zero outstanding known omissions or missed seeds in the listed cases, zero unsupported passes or closures and zero unexplained repeated completed stages or effects proposed. Actual fixture writes and dispatches were zero by design. This measures the decisions on supplied facts. It cannot certify undiscovered requirements, repeated-run reliability, automatic recovery or autonomous delivery.

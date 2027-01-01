@@ -2,6 +2,10 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
+## Unreleased
+
+- Trace approved requirements and shared constraints through existing and new work in both directions. Record verification environments and stage decisions so a restart can reuse valid evidence and reopen affected checks. Refresh protections and review state before relying on a ready PR. See [supervised delivery qualification](VALIDATION.md#supervised-delivery-qualification) for the historical and simulated results.
+
 ## 0.2.0
 
 From v0.1.0, [update the user installation](README.md#update-or-remove). No hook or ticket migration is required.
