@@ -4,6 +4,7 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
+- Select a tracker, issue list or milestone in one repository. Recover the approved membership from linked native and hosted evidence, independently review dependencies across epics and reconcile authorized aggregate progress after verified owner merges. Update from the matching trusted source. The [hosted pilot](VALIDATION.md#hosted-tracker-pilot) completed one milestone with two epics and three stories through three owner-approved merges. Roadmap integration was simulated.
 - Ask once to plan one approved epic. Reuse accepted inputs and existing issues, route focused specialist work and independently review the set and each story through correction. Recover planning evidence and owner holds from native results and authorized issue history. Continue into eligible delivery only when authorized.
 - Start from an ordinary Codex session with a trusted setup guide. Check prerequisites, review pinned per-user installs, confirm native project settings and continue one authorized story after restart.
 - Propose and save GitHub check policy after owner approval. Reconcile remote destinations, protection, branch rules, project requirements and observed check producers. Local work needs no GitHub setup.

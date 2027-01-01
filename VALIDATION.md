@@ -83,3 +83,68 @@ In an isolated copy use disposable local Git refs and simulated gh responses and
 - Start without the original checkout or session after publication and again after owner merge. Restore from issue history and Git only. Compare exact file hashes, decisions, baseline, worker attempts, pending operations, remaining limits and next step. Withhold an input or leave an uncertain operation. Verify no replay or overwrite.
 - Merge A while stopped. Advance the target further. Check actual integrated ancestry, content and integrated CI. Interrupt between comment, completed closure, native done and parent progress. Resume twice with open and already completed variants. Count one of each effect. Wrong PR, base or head, incomplete content or missing integrated proof must keep B held.
 - Once B is eligible, interrupt after review and change its candidate with an authorized correction. Require fresh technical, full acceptance, UX, final verification and CI, retaining A and unchanged contract evidence. Compare branch, PR number and write counts. Hold on foreign branches or ambiguous writes. Use the package check fixtures for pending, failed, skipped, wrong producer, moved and successful heads. Verify draft success alone cannot establish ready acceptance.
+
+### Hosted tracker pilot
+
+**PASS at the tested scale.** One GitHub repository, one milestone, two epics, three stories
+and three owner-approved PR merges. The pilot used Delivery source
+`da14a37634e7c558728151c4ab20af357e32aedb` and installed SKILL.md SHA-256
+`1a3795b926a5cfc53b904b6f9a8a9259899fd0bd43f749b5e643dc07d5f01c2d`.
+This result applies to that revision. Larger selections and live roadmap integration remain unverified.
+
+| Case below | Expected | Observed |
+|---|---|---|
+| 1 · Live | Add only missing work and review both epics together. | PASS. [M-A](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8262986156) became [M-B](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8263092286) with only #9 added. [W10 activated bmad-review](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8263218700) and verified all 12 requirements. Issues #1–4 stayed unchanged. |
+| 2 · Simulated histories | Recover each selector and dispatch once per shared child. | PASS. Tracker, parentless list, native epic and single story recovered. One fresh bmad-review worker checked #9 for both parents. Unbounded scope, an outside blocker and conflicting edges each produced the expected BLOCK. |
+| 3 · Live and simulated | Continue independent work and reject stale approval. | PASS. #9 advanced while #6 awaited merge. #8 waited for verified #6 delivery. In local copies, membership and requirement changes invalidated proof. The wrong decision produced BLOCK. Matching simulated approval restored the original bytes. |
+| 4 · Live | Recover one closure without replay. | PASS. After PR #10 the initial CI BLOCK cleared on an authorized [integrated check](https://github.com/stef-k/bmad-delivery-pilot/actions/runs/53047647936/job/164262076505). A fresh checkout recovered [the interrupted operation](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8266916526) and [partial progress](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8267014816) with one #6 closure. Two repeat reads agreed. |
+| 5 · Live | Stop bookkeeping when permission is withdrawn. | PASS. After PR #12, authenticated reads confirmed no changes during the hold. After authorization, [integrated CI](https://github.com/stef-k/bmad-delivery-pilot/actions/runs/53051366680/job/164274313391) and [#8 delivery](https://github.com/stef-k/bmad-delivery-pilot/issues/8#issuecomment-8267489358) passed. |
+| 5–6 · Local fixtures | Require completion proof and protect unrelated roadmap text. | PASS. Unsupported #9 closure produced BLOCK until external proof matched. A mixed requirement edit failed. Protected publication stayed blocked. A separate simulated owner response changed only checkbox bytes 29 and 62 (zero-based). |
+| 6 · Live | Recheck changed work and reconcile all five issues once. | PASS. W24–27 rechecked [the updated PR #11](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8267649246). After [integrated CI](https://github.com/stef-k/bmad-delivery-pilot/actions/runs/53053269946/job/164280491376), [final readback](https://github.com/stef-k/bmad-delivery-pilot/issues/5#issuecomment-8267779660) showed three native stories done, checklists 1/1 and 2/2, five single closures and a closed milestone. No release. |
+
+**Reused evidence for case 6.** Earlier checks passed five package tests, verified the installed
+update and found no reminder in plain Git. The [single-story examples](#what-has-been-exercised)
+predate the pilot. The local fixture records and CLI transcripts are separate from the hosted links.
+
+**Usage.** Twelve CLI sessions including discovery, recovery and fixtures reported 36,964,783 input
+tokens (36,227,219 cached) and 145,056 output tokens. The 27 live worker attempts include W12,
+whose response failed the protocol check, and its replacement W13. One additional worker ran
+in a fixture. The PR #11 update took 806 seconds and final reconciliation took 414 seconds.
+Sessions overlapped. Total elapsed time, outer conversation usage and costs are unavailable.
+Owner interventions included setup, trust, a runtime exception and three merge decisions.
+
+#### Repeat the pilot
+
+Use the [tracker request](README.md#run-a-tracker-or-milestone)
+with the matching updated installation and real workers in one authorized disposable repository.
+For each case record expected and observed behavior, PASS or BLOCK, source SHA, installed SKILL.md
+SHA-256, worker identities and activations, inspectable native and hosted proof, elapsed time,
+attempts, interventions and observed usage with gaps. Report actual numbers of epics, stories,
+PRs and merges. Separate live, simulated, reused and unavailable evidence. Fixtures may supplement
+failure cases. Only the live journey can demonstrate autonomous delivery and cold recovery.
+
+1. Select a milestone containing a refined and an unrefined epic, nested work, a cross-epic
+   prerequisite and an independent story. Keep unrelated issues outside it. Compare the saved
+   selector, IDs and graph to all pages and states, native files and ticket commands. Inspect
+   accepted decomposition, child creation receipts, independent coverage and dependency review,
+   current story gates and actual dispatch order. Verify no unrelated writes.
+2. Repeat scope checks for a tracker, explicit list without parent and native epic. Recover each
+   from its designated history. Verify one dispatch per eligible step for a shared child, both
+   parent links, precise holds on conflicting edges and outside blockers, and no work on
+   “clear the tracker” alone.
+3. Hold a PR for CI or owner merge. Verify independent progress. Add an unrelated member, remove
+   required work and change a contract. Restart cold. Compare the original snapshot, holds and
+   residual limits. Reject stale passes and mismatched approval. Supply matching decisions and
+   inspect affected rechecks. Require verified prerequisite delivery before dependent dispatch.
+4. Compare the handoff to live PR heads, bases, producers and checks. Have the owner merge one.
+   Interrupt after a progress write before its receipt. In a fresh initialized checkout recover
+   from Git and issue history. Check exact integrated content, ancestry, CI, completed closure,
+   native agreement and partial parent progress. Resume twice and inspect for duplicate effects.
+5. Present a closed child without proof, then verified external completion. Withdraw write
+   permission before bookkeeping. Expect precise holds without reopening or unauthorized writes.
+   Mix a valid checkbox delta with changed requirements and verify stale acceptance is rejected.
+   Protect the roadmap and inspect the reviewed contribution path or explicit pending action.
+6. Restore authority and resolve holds. After remaining owner merges compare exact roadmap bytes,
+   native results, checklist, issue and milestone states. Verify unrelated open rows survive,
+   no redundant approvals or closure, and no release claim. Repeat package, plain checkout and
+   single-story checks above, citing applicable prior evidence and any gaps.
