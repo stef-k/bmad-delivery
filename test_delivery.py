@@ -56,6 +56,30 @@ class LabelTests(unittest.TestCase):
             self.assertEqual(pilot_labels.count_nonempty_labels([" a ", "b", " a "]), 1)
             self.assertEqual(formatter.call_args_list, [call(" a "), call("b"), call(" a ")])
 
+    def test_has_nonempty_labels(self):
+        for values, expected in [
+            ([], False),
+            (["", " ", "\t"], False),
+            ([" a ", " ", "A"], True),
+            (["a", "a"], True),
+            ([" ", "x"], True),
+        ]:
+            with self.subTest(values=values):
+                original = values.copy()
+                with patch.object(
+                    pilot_labels, "count_nonempty_labels", wraps=pilot_labels.count_nonempty_labels
+                ) as count:
+                    self.assertIs(pilot_labels.has_nonempty_labels(values), expected)
+                count.assert_called_once_with(values)
+                self.assertIs(count.call_args.args[0], values)
+                self.assertEqual(values, original)
+
+    def test_presence_follows_count_result(self):
+        for values, result, expected in [(["a"], 0, False), ([" "], 1, True)]:
+            with self.subTest(values=values):
+                with patch.object(pilot_labels, "count_nonempty_labels", return_value=result):
+                    self.assertIs(pilot_labels.has_nonempty_labels(values), expected)
+
 
 class PackageTests(unittest.TestCase):
     def test_round_trip_preserves_other_hooks_and_refuses_drift(self):
