@@ -590,3 +590,52 @@ Treat formal edges, changing grants, interruptions and shared closures here as
 simulations. Record actual outcomes and failures separately in native results
 and authorized issue histories. Compare workload, repeats, interventions, reuse,
 waits and unknowns with the supervised and mixed tracker measurements above.
+
+## Resource limits and waits
+
+Use the clean archive procedure above and the [dispatch snapshots](evidence/resources/selection.md)
+in place of discovery inputs. Give only the skill and snapshots to a fresh worker.
+Preserve its decisions before independent comparison with the accepted
+[#18 story](https://github.com/stef-k/bmad-delivery/issues/18#issuecomment-8287392502).
+Compare project choices, reservations across both recoveries, permission changes,
+limits, questions, effects, wait counts and retained proof. These inputs simulate
+decisions, including the slow job and alternative outcomes. They exercise no live
+control over a worker, device or remote build.
+
+### Observations on 2027-01-01
+
+Codex CLI 0.180.0 environment, BMAD Method 7.3.0 developer rendered in direct
+mode, gh 2.108.0. In one blocking shell call, UTC 18:28:25.427–18:28:27.446,
+`timeout 10s python3 -B -c 'import time; time.sleep(2); print("complete")'`
+returned complete and exit 0. Accept local timer completion only. No application
+polling or intervening model turns. Internal host polling unknown. This demonstrates
+bounded foreground return. It establishes no wake after shutdown, automatic quota
+enforcement or remote cancellation. Aggregate child usage and cost unavailable.
+
+Inspect historical runs with `gh run view ID --json attempt,headSha,createdAt,startedAt,updatedAt,conclusion,event,jobs`
+in stef-k/bmad-delivery. Compare the Tests workflow and Delivery package App 15368
+policy. Both pull_request runs below were first attempts. Times are UTC.
+
+- [Draft #47](https://github.com/stef-k/bmad-delivery/actions/runs/53179871407/job/164680903367)
+  at 8c1806341bc571281c861b75c18cf2356b685ac6 was created at 18:22:08.
+  Job start 18:22:23, completion 18:22:33 success. The coordinator observed no
+  check at startup, then one 61.6 second watcher with a 60 second interval.
+  Stable latest pages and actual checkout established success for ready transition.
+  [Integration](https://github.com/stef-k/bmad-delivery/actions/runs/53180295000)
+  started pending on 65569bc02da45a66ca068df9787d43e4172f197f.
+  Its watcher returned already complete. The coordinator verified integrated success.
+  These predecessor observations overlap hosted time and precede this change.
+- [Failed run](https://github.com/stef-k/bmad-delivery/actions/runs/52982936819/job/164046292033)
+  at 5ab0b191ce3398b6bcd6698a17d825988e57bb05 on 2026-12-31,
+  created 14:35:55, job 14:35:56–14:35:58 failure.
+  `gh run view 52982936819 --log-failed` reported log not found.
+  Cause unknown. Preserve the failure and seek diagnostic evidence within authority.
+
+Record actual slice intervals and exclusions, worker purposes, failed and repeated
+attempts, owner interventions, reuse and invalidation, waiting, usage coverage and
+quality gaps in native and issue evidence through closure. Compare the supervised
+#21 decision study before documentation (13 workers, under 862 seconds, wait
+unknown) and #31 mixed tracker through closure (25 attempts, 3,669 measured seconds,
+six watchers). Neither measures savings for this different workload. Shared
+checkouts and devices require isolation and these observations establish no
+parallel benefit. Keep serial operation.

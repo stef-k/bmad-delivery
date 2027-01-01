@@ -260,6 +260,31 @@ dependent work must wait. Delivery verifies the actual merge parents, content, a
 and trusted CI on that commit before finishing missing progress. A green later commit
 cannot clear a failed merge check. You retain release control.
 
+## Set resource limits
+
+Add limits to your delivery request. For example,
+
+```text
+Prefer #42 when eligible. Allow 24 worker attempts across this selection.
+Stop by 16:00 UTC on 2027-01-08. Allow two CI runs total and no reruns.
+For each revision and CI stage allow one startup observation, one passive
+watcher including its internal polls and one final verification within
+15 minutes. Continue independent work through holds.
+```
+
+Delivery checks dependencies, permissions, checkpoints and resources before
+ranking tasks. It runs one worker at a time. If #42 needs a busy device, an
+isolated task can proceed. Expect a breakdown of spend, reservations, remaining
+limits and unknowns across restarts. A lost reply still ties up capacity.
+Failures consume attempts. Lowering a total applies to earlier spend too.
+A hard usage cap can halt work if the host cannot bound child usage.
+
+A single observation can leave CI pending at startup. Without a bounded way to
+wait, Delivery can use a remaining observation after useful independent work.
+Otherwise expect a pending report. Resume with the original history and enough
+authority for the missing check. Stopping a local watcher leaves remote status
+to verify. A generic resume cannot restore withdrawn permission.
+
 ## Discover related work
 
 Use the unreleased skill revision with an approved project and GitHub policy.
