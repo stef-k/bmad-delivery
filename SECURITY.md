@@ -4,4 +4,10 @@ Follow the [maintainer’s reporting policy](https://github.com/stef-k/.github/b
 
 Remove tokens, repository contents, session identifiers and private screenshots from reports. Do not send raw Codex transcripts. Report unexpected hook execution, cross-project data exposure and incorrect acceptance of CI results.
 
-Review installer changes and the exact hook before granting trust. Give workers only the permissions their task needs. Keep merge and release authority with the owner.
+Review installer changes and the exact hook before granting trust. Give workers only the permissions their task needs. The owner controls release and merges by default.
+
+The unreleased skill permits explicit [delegated merge](README.md#delegate-a-merge-unreleased).
+GitHub checks the submitted head SHA but the target can change independently. Delegate only
+where you can establish exclusive branch and PR control, including automation. Preserve
+repository protections and verify workflow provenance and the actual tested revision.
+A successful CI observation grants no permission. Keep release with the owner.

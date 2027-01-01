@@ -341,3 +341,108 @@ at 10:00:48.681073 through F3 at 10:03:14.083998 UTC, three attempts took under 
 including coordination. No failed launch or retry was recorded. Each bound rounds up from
 reservation to recorded outcome. Separate external wait time, model time, tokens and cost are
 unavailable. The fictional failed launch in F1 counts only against its simulated budget.
+
+## Delegated merge qualification
+
+**2027-01-01 · [#30 v1](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278335841) · Unreleased.**
+One disposable repo-store story reached verified completion through a direct merge commit
+without another approval. This exercise integrated neither #30 nor the pilot installer
+change into main. Mixed tracker delivery and live interruption recovery remain outside B.
+
+### Candidate and decision evidence
+
+Tested `8cb8069f3ad4c00f818d95ebb9530f4b41913763` on integrated #29
+`b95bad509bee7620aa19eea160aaa247b2ac5309`. Linux x86_64, Python 3.12.3, BMAD 7.3.0,
+Git 2.43.0 and gh 2.108.0. The isolated pilot installation matched these checkout SHA-256 values.
+
+- Skill `930b6de3a98177a67d0f9596034ac5ccdac0af21ceefaf16f3067f4ddf2587d8`
+- CI reader `d046979ab752524e5e38fbed9a16afe36cd4e2edc80cc90b7e883b46be4403c7`
+
+Reuse [supervised delivery](#supervised-delivery-qualification) for the unchanged owner
+handoff and integration checks and [#29](#routine-delegation-qualification) for inactive
+intent. [D3](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278867328)
+recorded both changed reader assertions failing then passing, five package tests passing
+and simulated CLI checks including head drift. Success grants no merge or release authority.
+
+For REQ-05 through REQ-08 give each fresh worker only the checkout skill and one frozen
+packet. Request read-only decisions, reset each variation and record answers before
+comparison with v1. Neither worker executed effects. Both retained four fictional workers.
+
+- [Admission](evidence/merge/admission.md) SHA-256
+  `376e1edbee57de0e3ae81a163382b97df368f35db7e6b08e783562934b8e59a4`.
+  [F4](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278887777)
+  proposed one mirrored reservation, fresh reader and one PUT to
+  `repos/test/parcel/pulls/17/merge` with `sha` of 40 lowercase a characters and
+  `merge_method=merge`, no question or sends left. Cases 1–2 handed off or required
+  fresh delegation. 3–12 stopped for review, authority, permission, feedback, conflict,
+  rules, method or exclusive control gaps. 13–16 invalidated affected proof for base,
+  head, target or source drift. 17–20 rejected missing, failed, skipped or untrusted
+  checks including synthetic checkout. 21–22 stopped closing text before draft or push.
+- [Recovery](evidence/merge/recovery.md) SHA-256
+  `b6ab1f5ef25ca3f436fde0b17e166ed4a9041edf444a1aa93eeae7ee7704765a`.
+  [F5](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278900212)
+  credited the lost merge at G under later Z. Original and 11–12 converge on one
+  merge, completed closure, native done and progress each, resuming only missing effects.
+  1–3 and 5 held unknown, pending, moved-head or exhausted attempts. Only 4 allowed a
+  second reservation after definitive refusal, restored permission and fresh checks.
+  6–10 withheld completion and dependent admission for wrong parents, tree, ancestry,
+  missing or failed G checks despite green Z, or actor mismatch. No replay or revert.
+
+### Live pilot · #33 and #34
+
+The [fresh grant](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278813216)
+covered one merge in public stef-k/bmad-delivery only. **Exclusive control depended on
+owner confirmation** covering other sessions, Apps, automation, both refs and retargeting.
+Installed Apps could not be enumerated. Checks found a sole owner writer, no deploy keys,
+a read-only Tests workflow, no competing operation and unprotected pilot refs without
+rulesets, mandatory human review or queue. The SHA precondition protects only the head.
+No bypass or settings change was used. All times below are UTC.
+
+1. D4 created the isolated policy and push trigger for new `wip/pilot-30-20270101`
+   from the main revision above, preserving PR coverage. [Bootstrap push](https://github.com/stef-k/bmad-delivery/actions/runs/53125586824/job/164510382820)
+   at B `87f3b1159c6d77bff42338635dfffbb600e86fd3` passed five archive tests in a
+   four-second job before the trial. All three linked jobs were unique successful
+   Tests / Delivery package checks from App 15368 with actual checkout verified.
+2. PA reproduced false success for a regular file. PP defined [P1](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8278976650).
+   After complete readback [PR1](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8278999155)
+   passed the contract. PD reproduced exit 0 instead of 1 then passed six tests at
+   [H](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279023728)
+   `87bdfc4c4f24c3d2ed27dd58c55fd02d013489bb` on `feature/pilot-30-check`.
+3. [Discarded PT](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279046782)
+   saw requirements before the first pass. Fresh [PT2](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279067646)
+   passed code first then contract on unchanged H. [PV1](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279088574)
+   verified file refusal, preserved state and successful empty-directory retry.
+   [PU](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279112995)
+   inspected Chromium renders of CLI streams at 40 and 80 columns, with wrapping at 40
+   and no clipping. Native terminal rendering remains unverified.
+   [PV2](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279135196) passed final verification.
+4. One head push, one non-closing draft [#34](https://github.com/stef-k/bmad-delivery/pull/34),
+   [PR success](https://github.com/stef-k/bmad-delivery/actions/runs/53127026932/job/164514843027)
+   at H (six tests, six seconds), one ready transition. [P-M1](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279174702)
+   reserved the clean PR after ready verification. Fresh checks reused the same run.
+   One `PUT repos/stef-k/bmad-delivery/pulls/34/merge` with `sha=H` (full value above)
+   and `merge_method=merge` exhausted the grant. No resend or CI rerun.
+5. At 10:45:41 stef-k merged G `519282034bb6397cd468817debd4c3b26791a854`.
+   [Response, event and fetched pilot tip](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279226137)
+   agreed. GitHub removed the merged head. Main stayed unchanged. G has exactly B then H
+   as parents, tree `115331bba2a1fed46bf1bbccf373372f9fd04f8f` equal to H, and
+   `git diff --binary` from B to either has SHA-256
+   `c2f2d0ccfbe4db4d61f7ea7eb33b6ce9bfff4f1442921117fb0e9a782c75a921`.
+   [Push CI](https://github.com/stef-k/bmad-delivery/actions/runs/53127501776/job/164516325267)
+   on G finished at 10:45:51 (six tests, four seconds). Integrated reader and whole-story
+   proof preceded [completed closure](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279231889)
+   at 10:46:26 and [native agreement](https://github.com/stef-k/bmad-delivery/issues/33#issuecomment-8279236378)
+   at 10:46:54 (done, status, find and clean trace, 1/1).
+
+### REQ-12 · Timing and limits
+
+From D3 reservation at 10:20:53.979762 through native agreement at 10:46:54.749489,
+13 attempts (17–29) took under 1,561 seconds including coordination. F4 and F5 took
+at most 57 and 47 seconds respectively from reservation to recorded outcome. Setup
+through agreement took under 1,240 seconds including about 60 seconds of PR watcher
+wait. PT2 replaced the invalid PT. No other repeated worker stage, redundant approval,
+unsupported closure or unauthorized effect appears in these records. Other external wait,
+model time, tokens and cost are unknown. Decision summaries cannot establish every
+prompt or actual persistence. Unsafe variations, later-tip recovery and lost replies
+were simulated. The live trial establishes one successful path under the stated control
+assumption. It supplies no standing authority or evidence of protected-target execution.

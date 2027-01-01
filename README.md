@@ -6,7 +6,7 @@ Install once per Linux user. Each project keeps its own tickets, decisions, revi
 
 [Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
-This guide targets **v0.2.0**. Already using v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
+This guide targets **v0.2.0** except for the marked development examples, including [delegated merge](#delegate-a-merge-unreleased). Already using v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
 
 ## Start
 
@@ -230,8 +230,35 @@ after updated sources and contracts pass independent review. Other isolated work
 
 “Pause #7” stays in force until you say “Lift the pause on #7.” If you withdraw push access,
 explicitly authorize that push again. Restarting preserves limits and failed attempts count.
-Even if you request a merge, Delivery hands you the verified open PR. That merge request
-stays inactive across upgrades.
+With this request, Delivery hands you the verified open PR.
+
+### Delegate a merge (unreleased)
+
+Use the development skill and CI reader from the same verified checkout. The v0.2.0
+download keeps merge with you. Upgrading never activates an earlier unsupported request.
+For a prepared project with [approved checks](#github-setup) on PR heads and pushes
+to main, you can explicitly delegate a merge in the initial assignment.
+
+```text
+Use $bmad-delivery to deliver OWNER/REPO#7 only under docs/import.md at
+current main. Decide routine contracts. Commit and push feature/issue-7,
+open a draft into main and mark ready. I authorize one direct merge commit
+by the coordinator after all gates pass. Verify integration, close the
+completed issue and update native progress. Allow 12 worker attempts
+and two CI observations per stage per revision. No release.
+```
+
+Delivery proceeds without another approval prompt inside those limits. It needs exclusive
+control of both branches and the PR during submission. If another writer could move main
+or retarget the PR, expect a hold. Use supervised delivery on shared targets where you
+cannot establish that control. Required human reviews still apply. Queues, auto-merge,
+squash and rebase are unsupported for delegated merge.
+
+If interrupted, ask “Resume OWNER/REPO#7 from its issue history.” An uncertain request
+stays on hold during reconciliation. **Merged pending proof** means the issue and
+dependent work must wait. Delivery verifies the actual merge parents, content, ancestry
+and trusted CI on that commit before finishing missing progress. A green later commit
+cannot clear a failed merge check. You retain release control.
 
 ## Run a tracker or milestone
 
