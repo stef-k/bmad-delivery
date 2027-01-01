@@ -1,5 +1,5 @@
 repository = "stef-k/bmad-delivery"
-base = "main"
+base = "wip/pilot-31-20270101"
 
 [required]
 "Delivery package" = 15368
