@@ -4,7 +4,7 @@ Break an approved BMAD Method epic into independently reviewed stories or turn a
 
 Install once per Linux user. Each project keeps its own tickets, decisions, review evidence and CI settings. Opening a project never starts work on its own.
 
-[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
+[Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [Run a roadmap](#run-a-roadmap) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
 This guide targets **v0.3.0**. You can [delegate routine decisions](#delegate-routine-decisions) and separately authorize [direct merges](#delegate-a-merge) for a story or [bounded tracker](#delegate-a-tracker). Already using v0.2.0 or v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
 
@@ -412,6 +412,44 @@ The coordinator records relevant dependency, runtime, tool, runner, OS and data 
 At a ready PR the coordinator refreshes permissions, protections, reviews, feedback, revisions and required checks. By default the PR stays open for you to merge. Afterward the coordinator checks the integrated content and CI at the merge revision before reconciling missing progress. See [tested restart examples](VALIDATION.md#supervised-delivery-qualification).
 
 For hosted recovery in a fresh initialized checkout, identify the repository and original issue or shared history. The coordinator rechecks recorded authority and limits and asks only for missing decisions. For an epic plan start with its issue, even if no children existed at interruption. The coordinator restores missing native files from verified issue comments and immutable Git sources, then checks the board, worker attempts, branches and PRs. It keeps existing drafts and resumes only missing effects. A changed candidate needs fresh implementation reviews and checks. Missing provenance, uncertain writes or unpublished changes can require the original checkout. Protect that checkout until reconciliation succeeds.
+
+## Run a roadmap
+
+This requires the **unreleased skill revision** with roadmap support. The v0.3.0
+installer above supplies the earlier workflow. In one [prepared repository](#github-setup),
+identify the approved milestones, shared sources and recovery issue. For example,
+adapt this request for two public milestones with existing stories.
+
+```text
+Use $bmad-delivery to plan and deliver my approved roadmap in acme/billing
+into main. Select milestones 4 and 7 in that order, including all current
+issues. Use docs/billing.md and docs/roadmap.md at current main.
+Prefer eligible work in 7. Its tax report needs the calculation from 4.
+Continue isolated work through holds. No new issues or membership changes.
+Use epic #41 in 4 as the recovery anchor. Publish the selection, full
+contracts and proof on #41 and the relevant issues. Maintain separate
+roadmap progress comments on #41 for both entries and the overall result.
+Run python3 -m unittest. Commit and push feature/billing-N per story
+issue N, open drafts and mark ready after checks. I merge. After integration
+verify delivery, reconcile native and issue progress, close completed
+issues and satisfied milestones and confirm the roadmap. No release.
+Allow 48 worker attempts total. Per CI stage and revision allow startup,
+one passive watcher including polls within 15 minutes and all required
+gate checks. No reruns.
+```
+
+A guide in 7 can advance while the calculation waits for your merge.
+For strict order replace the preference with “Plan both now. Start implementation
+in 7 only after verified completion and closure of 4.” To permit additions use
+[bounded discovery](#discover-related-work) and specify any allowed milestone
+assignment separately. For delegated merges use the [exclusive control
+requirements](#delegate-a-merge).
+
+Expect separate totals and gaps for each milestone and the overall roadmap.
+Moving an issue leaves the original commitment in place. A missing progress
+update can leave completion pending even after integration. To continue in a
+new session ask “Resume the approved acme/billing roadmap from #41 under
+the original terms.” A pause needs an explicit lift. Delivery schedules nothing while stopped.
 
 ## GitHub setup
 
