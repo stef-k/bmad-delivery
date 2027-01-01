@@ -208,8 +208,9 @@ a required checklist, closure waits. Protected roadmap edits await integration. 
 unfinished containers stay open. Delivery alone never proves release.
 
 At a stop, check each item's state, ready PR revisions and checks, remaining limits and next
-action. **Hosted tracker qualification is pending.** Existing single-story examples do not
-establish multi-epic scale. See [the pilot procedure](VALIDATION.md#hosted-tracker-pilot).
+action. The [hosted pilot](VALIDATION.md#hosted-tracker-pilot) completed one milestone in
+one repository with two epics, three stories and three owner-approved PR merges. It exercised
+cold recovery after an interrupted closure. Protected roadmap updates used a local simulation.
 Cross-repository, unbounded and parallel delivery are outside this workflow.
 
 ### Resume safely
