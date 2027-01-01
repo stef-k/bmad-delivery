@@ -128,6 +128,7 @@ def install(home, codex_home, remove=False):
 
 def migrate(home, codex_home, root):
     """Retire only an intact, known local package after verifying the user installation."""
+    check(root.is_dir(), "Project path must be a directory")
     target = child(root, f".agents/skills/{NAME}")
     if not target.exists():
         return
