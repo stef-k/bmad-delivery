@@ -639,3 +639,29 @@ unknown) and #31 mixed tracker through closure (25 attempts, 3,669 measured seco
 six watchers). Neither measures savings for this different workload. Shared
 checkouts and devices require isolation and these observations establish no
 parallel benefit. Keep serial operation.
+
+## Multi-milestone roadmap
+
+Run the clean archive checks under [Exercise decisions](#exercise-decisions).
+Give a fresh worker only the exact candidate skill and [billing snapshots](evidence/roadmap/selection.md).
+Save the full response before independent scoring against the
+[accepted #13 contract](https://github.com/stef-k/bmad-delivery/issues/13#issuecomment-8287393528).
+Check the proposed actions and actual status separately. Compare the two
+orders, merge permissions, affected paths, preserved proof, unique attempts,
+questions, commitments and closure decisions. Include both milestone IDs
+in the rename check. These are decision exercises.
+
+For live qualification use the contract's separately authorized isolated pilot
+only within its grant. Record the exact candidate, environment, commands, source
+hashes, membership and graph before and after admission. Verify existing shared
+work and its applicability. Compare actual partial progress, interruption before
+receipt, cold reconstruction and a final read-only recovery against paginated
+histories, reviewed and integrated revisions, trusted checks, native records and
+both milestone closures. Verify the roadmap independently of publication.
+
+Keep actual outcomes, failures and limitations in native results and authorized
+issue histories. Use the [resource comparison](#resource-limits-and-waits)
+through closure, counting product and pilot attempts against the same grant.
+Separate required work, repeats, reuse, interventions, waiting and unknowns.
+Record whether a closed session needed a wake. Earlier single-milestone proof
+does not establish this result.

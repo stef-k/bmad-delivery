@@ -1,6 +1,6 @@
 ---
 name: bmad-delivery
-description: Discover related work, plan or deliver a selected GitHub issue, tracker, milestone, issue set, BMAD epic or story through independent review. Use for planning, delivery or recovery in an initialized BMAD Method project.
+description: Discover related work, plan or deliver a selected GitHub issue, tracker, milestone, approved multi-milestone roadmap, issue set, BMAD epic or story through independent review. Use for planning, delivery or recovery in an initialized BMAD Method project.
 ---
 
 # Coordinate delivery
@@ -27,7 +27,7 @@ and hand back the result. Hosted planning still requires publication.
 Before any write, dispatch or review use the read-only checks below. Verify the original owner
 instruction against the canonical project, policy, permissions, approved vision, requirements,
 architecture and exact selection. For hosted work verify repository ownership, targets and audience.
-Selecting a GitHub issue, epic, tracker, list or milestone **for Delivery** means hosted work
+Selecting a GitHub issue, epic, tracker, list, milestone or roadmap **for Delivery** means hosted work
 unless explicitly local. Under established policy that request covers routine worker routing,
 safe contract and evidence comments on verified issues, acceptance of independently passed
 in-bounds contracts, correction and recovery within the requested endpoint. Respect explicit
@@ -104,7 +104,7 @@ effects and resume at the first missing authorized step. Hold if provenance is u
 
 ### Establish and recover selected scope
 
-For a tracker, issue set, milestone, whole epic or expansion request, establish this record
+For a tracker, issue set, milestone, roadmap, whole epic or expansion request, establish this record
 before dispatch. Keep ordinary single-story and native story-list requests scoped to those stories.
 “Clear the tracker” alone authorizes nothing.
 
@@ -144,6 +144,44 @@ before dispatch. Keep ordinary single-story and native story-list requests scope
    scope and hold affected paths.
    Apply **Resolve decisions** for material change, including exact owner removals. Record and
    verify each delta, reopen affected gates and dependents, and retain unrelated current proof.
+
+### Coordinate an approved roadmap
+
+Require an explicit dated owner selection of a finite ordered list of milestones in one
+repository. A milestone, linked epic, tracker or roadmap file alone selects no other milestone.
+For a proposed roadmap without approval, report the read-only comparison and missing decision.
+Do not start a separate delivery or reset allowances at a milestone boundary.
+
+1. Apply **Establish and recover selected scope** once across the list. Bind the decision
+   to the repository ID, base and starting SHA, shared specifications and existing roadmap
+   revision, ordered milestone numbers and immutable IDs, priorities, hard gates and their
+   exact endpoints. Include the permitted operations per target through the requested stop,
+   checkpoints, exclusions and finite shared limits. Record each milestone's original all-state
+   issue list separately, including closed work and unsliced epics. Map each commitment to
+   its roadmap entry, native records, sources and dependencies across the entire selection.
+   Keep linked work outside a milestone distinct from actual milestone membership.
+2. Use the same aggregate journal and hosted anchor throughout. Hold the roadmap if the
+   original anchor or common authority cannot be verified. At every reconciliation,
+   including cold recovery, rebuild the original and each accepted successor in sequence.
+   Recover pending proposals and effects separately. Recheck each milestone by number and ID,
+   compare all pages and resolve each original and admitted issue directly even after moves.
+   Record renames by identity. Never follow a reused title. Report before and after membership,
+   order, source and graph differences with the affected commitments and paths.
+3. Apply **Admit a bounded successor** to expansion. Require explicit permission for any
+   milestone association change as well as work admission. Verify prior and resulting
+   membership on both sides of a move. Verify authorized association changes as part of
+   proposal preparation. For other changes apply **Resolve decisions** and
+   **Bind proof before reuse**. Preserve all prior commitments through each successor.
+   An unexpected issue, move, disappearance or priority change cannot revise the selection.
+   Hold disputed paths and affected completion. Trace shared changes through every consumer,
+   reopening only affected gates and dependents where isolation is proven.
+4. Before implementation require current independent epic set and story passes for the work
+   and an independent aggregate plan PASS under **Choose one step** even if only one epic
+   spans the milestones. Include each milestone, shared proof, ordering constraints and
+   isolated holds in that review. For any change to the approved plan, bind the exact delta
+   and predecessor. Publish and verify the full successor before renewed
+   review. Evaluate both discovery and hard ordering edges for cycles. If the order prevents
+   required planning or a prerequisite, report the conflict before relying on the plan.
 
 ### Discover related work
 
@@ -235,9 +273,12 @@ First reconcile pending operations and discovered merges. After every step, incl
 hold, recompute eligibility across all selected epics. Check dependencies, ownership,
 write scope, capacity and isolation first. Defer conflicts on branches, worktrees,
 environments, devices, CI slots and shared dependencies until isolation is verified.
-Record the exact constraint or dependency path and missing proof. Rank eligible work by
-approved priority and order, then native table order within each epic and stable issue
-number across otherwise unordered peers. Record the choice and reason. Advance only
+Record the exact constraint or dependency path and missing proof.
+Apply strict milestone gates to the actions they govern before ranking.
+Even independent work must wait for the specified verified transition.
+For example, a gate on B implementation until A delivery permits authorized B planning.
+For eligible actions use approved priority, then approved order,
+then native table order within each epic and stable issue number across otherwise unordered peers. Record the choice and reason. Advance only
 one step at a time, one worker at most. Continue independent work through holds only
 with authority and no shared blocker, conflicting edits or unresolved impact.
 
@@ -246,7 +287,7 @@ with authority and no shared blocker, conflicting edits or unresolved impact.
   independent set and story proof, filling gaps through the same steps. Never expand a subset
   request to its entire parent.
 - For planning only, fill individual story gaps through step 2 of **Run the cycle**.
-- Before relying on a cross-epic plan publish and verify its full revision on the hosted anchor
+- Before relying on a cross-epic or roadmap plan publish and verify its full revision on the hosted anchor
   when applicable, then obtain a fresh independent $bmad-review lenses=verification-gap verdict
   in the aggregate journal.
   Apply the set review, correction and binding rules below to the exact selection, decisions, graph,
@@ -681,8 +722,27 @@ Preserve partial progress and report each missing action if unsafe, unauthorized
   across native and hosted records and roadmap before declaring completion. Report delivered work
   as unreleased until actual publication of the exact approved release is verified.
 
+### Reconcile each milestone and the roadmap
+
+After each effect and on recovery update the aggregate history from verified records.
+For each milestone list original and admitted members, linked obligations, verified deliveries,
+exact removals, remaining gaps and current open or closed state. Show delivered versus committed
+totals by identity with removals separate. Count shared work once overall and show fulfillment
+for every association. Keep milestone closure, individual roadmap entries and overall roadmap
+completion separate. A missing receipt, unmet commitment or stale required progress blocks the
+affected completion. Record observed closure even when proof is missing.
+
+Before closing a milestone recheck its live ID, number, state and full current issue membership
+against the original and approved deltas. Reconcile even broader obligations and pending writes.
+Apply the aggregate write safeguards to the exact open to closed transition. Read back the
+milestone and membership again and compare all native, issue and parent records. Recheck each
+roadmap entry after authorized reconciliation. Only confirm roadmap completion once every
+commitment and required transition agrees, including required milestone closures and any
+protected contribution. Report separate outstanding bookkeeping and publication decisions.
+
 ## At every stop
 
+For roadmaps show the above breakdown, approved order and next eligible step or hold per milestone.
 Group by aggregate and identify each pending or unsliced, active, waiting, held, built, owner-ready,
 merged pending proof, delivered and explicitly removed item. Link accepted scope, decisions and proof.
 For every ready PR link the PR, exact base and head refs and SHAs, check names, producer IDs,
