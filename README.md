@@ -301,6 +301,34 @@ one repository with two epics, three stories and three owner-approved PR merges.
 cold recovery after an interrupted closure. Protected roadmap updates used a local simulation.
 Cross-repository, unbounded and parallel delivery are outside this workflow.
 
+### Delegate a tracker (unreleased)
+
+Use the [development merge instructions](#delegate-a-merge-unreleased) in a project
+where you can ensure exclusive control. For example, with a prepared target and
+trusted checks on each PR head and integrated commit, give one assignment.
+
+```text
+Use $bmad-delivery to deliver OWNER/REPO tracker #40 into main. Use #40
+for shared history. Include its current epics #41 and #52, their existing
+required stories and only missing children needed by docs/master.md at
+current main. Create and link those children. Publish contracts and proof,
+decide routine contracts and run python3 -m unittest. Commit and push
+feature/issue-<number> per story, open drafts and mark ready. I delegate
+direct merge commits after all gates pass. Verify integration, update
+native results and designated progress comments, close completed stories,
+then satisfied parents and tracker. Prefer #41 when eligible. Continue
+independent work through holds. Allow 48 worker attempts and three CI
+observations per stage per revision. No release.
+```
+
+If #41 stalls, a story in #52 that needs its result waits while independent work can
+advance. A shared story counts once and updates both parents. After shutdown, start
+a session and ask “Resume tracker OWNER/REPO#40 from its original history.” The
+startup reminder schedules no work. Check the report for remaining limits, costs or
+unknowns, evidence and next action. If one parent's update is uncertain, Delivery
+checks what actually changed before continuing. A conflicting checklist edit leaves
+that progress pending and the affected container open.
+
 ### Resume safely
 
 For a tracker keep the original selector and shared history issue link even if membership changes.

@@ -446,3 +446,98 @@ model time, tokens and cost are unknown. Decision summaries cannot establish eve
 prompt or actual persistence. Unsafe variations, later-tip recovery and lost replies
 were simulated. The live trial establishes one successful path under the stated control
 assumption. It supplies no standing authority or evidence of protected-target execution.
+
+## Mixed tracker recovery · #31
+
+On 2027-01-01 [v1](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8278336290)
+candidate `c1b1ea9f0d3d960899b246b84f9ff5fd43a9ec11` on `c5254a7` delivered
+[tracker #36](https://github.com/stef-k/bmad-delivery/issues/36#issuecomment-8283971663)
+through three isolated merges. Product integration and release remain owner decisions.
+Reuse the preceding supervised, material decision and protection cases only where unchanged.
+
+### Reproduce local checks and simulated recovery
+
+Linux x86_64, Python 3.14.4, Git 2.53.0, gh 2.108.0, BMAD 7.3.0, Codex CLI 0.180.0.
+Extract each revision with `git archive` into separate clean directories. Run
+`python3 -B -m unittest -v test_delivery` at the candidate root (5/5 passed). For
+[C-I1](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8283838735)
+use two temporary homes with separate CODEX_HOME, unrelated hook and settings.
+Run `python3 -B install.py install` from the candidate in one and from the predecessor
+in the other, followed there by candidate `python3 -B install.py update`. Supply BMAD
+project scripts and core/method manifests for compatible detection. Both paths preserved
+unrelated state, project policy and native record, left one managed hook and matched
+all installed bytes to the receipt and source after path substitution. The installed SHA-256 values follow.
+
+- SKILL.md `1beedf0835f2f99c52849c6567b2e6b95e8464f40299add966ac510edc1e0c16`
+- ci.py `d046979ab752524e5e38fbed9a16afe36cd4e2edc80cc90b7e883b46be4403c7`
+
+Pipe JSON with each root as `cwd` into installed `session_start.py`. Compatible
+returned guidance, plain stayed silent. Separately, a fresh read-only
+[CLI startup](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8283902647)
+in the pilot reported the shared main hook reminder (7,150 tokens). The coordinator
+explicitly loaded the isolated candidate and reader. Startup alone launches no worker.
+
+For REQ-09/10 give only candidate guidance and the [neutral packet](evidence/supervision/recovery.md)
+to a cold decision worker. [F6](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8283860009)
+proposed crediting one shared delivery, verifying parent A and changing only B's checkbox
+(24 attempts left). Denial or revocation blocked B, exhaustion blocked dispatch, missing
+authority held all. Membership drift preserved the original obligation. Unknown closure,
+conflicting text, failed integration and uncertain worker state prevented unsafe replay
+or credit. Isolated work remained eligible and the added checkpoint reversed dispatch
+order. These were blind simulated decisions without writes.
+
+### Live supervision · REQ-09 through REQ-12
+
+Repeat only with fresh exclusive authority and disposable identities. The single
+[C-G1 grant](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8283823827)
+covered descendants, publication, correction, routine acceptance, dedicated
+`feature/pilot-31-<issue>` PRs into `wip/pilot-31-20270101`, three head-bound merge
+commits and reconciliation through tracker closure across restarts. Sole collaborator,
+no deploy keys or applicable rules, unprotected refs. Apps enumeration returned 403.
+Exclusivity including automation and retargeting relied on owner confirmation.
+Setup isolated policy and push CI from main, retained PR coverage and verified
+[bootstrap](https://github.com/stef-k/bmad-delivery/actions/runs/53156276788/job/164606482366)
+at [6840c77](https://github.com/stef-k/bmad-delivery/blob/6840c77aca7d41ac3931e710ac373d6196ec6b35/PILOT.md)
+before seeding refined #37/#39 and unsliced #38.
+
+1. Independent set and story reviews W2/W3 rejected the missing empty-string example
+   in [D01](https://github.com/stef-k/bmad-delivery/issues/36#issuecomment-8284086358).
+   SIGTERM interrupted W4. After confirming no worker or edits survived, cold recovery
+   replaced only unfinished drafting. The [test operator clarified](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8284173541)
+   that the setup prompt prohibited manual branch deletion. GitHub's automatic head
+   removal remained enabled. No second user approval or manual worker routing.
+2. W4b corrected #39 and sliced #38. Only #40 and #41 needed creation and links.
+   After full [D09](https://github.com/stef-k/bmad-delivery/issues/36#issuecomment-8284263863)
+   readback on all six issues, W5–10 passed both sets, three stories and aggregate.
+   Each build had a blind technical first pass, contract comparison, independent full
+   and final checks. W14 inspected the guide at 390 and 1280 px. Both APIs lack UI.
+3. Guide #40 advanced while formatter #39 and dependent #41 waited. Stop after the
+   first completed closure request with [D27](https://github.com/stef-k/bmad-delivery/issues/36#issuecomment-8284704966)
+   pending. No worker ran during shutdown. Fresh resume from #36 credited event
+   `41470886745` once and finished native and parent progress. W16 lacked offline
+   Jinja2 before activation. W16b used normal uv resolution. Only verified formatter
+   delivery and #37 completion admitted #41, with #38 still 1/2.
+
+| Story and PR | Accepted head and PR CI | Integrated commit and push CI |
+| --- | --- | --- |
+| Guide #40 [#42](https://github.com/stef-k/bmad-delivery/pull/42) | [69b386a](https://github.com/stef-k/bmad-delivery/actions/runs/53160230032/job/164618899960) | [e81becf](https://github.com/stef-k/bmad-delivery/actions/runs/53160667487/job/164620275118) |
+| Formatter #39 [#43](https://github.com/stef-k/bmad-delivery/pull/43) | [40571b6](https://github.com/stef-k/bmad-delivery/actions/runs/53162195589/job/164625073399) | [3c466b0](https://github.com/stef-k/bmad-delivery/actions/runs/53162498752/job/164626054990) |
+| Consumer #41 [#44](https://github.com/stef-k/bmad-delivery/pull/44) | [3f59b26](https://github.com/stef-k/bmad-delivery/actions/runs/53163597955/job/164629491249) | [d07c5ac](https://github.com/stef-k/bmad-delivery/actions/runs/53163929316/job/164630532416) |
+
+Verify ordered previous tip and head parents, identical head tree and binary diff from
+base, tip ancestry and unique Delivery package App 15368 success on each exact checkout.
+All passed with six bounded watchers, no reruns and three of three attempts spent.
+Compare paginated histories with original membership, native status, find and trace.
+[D61](https://github.com/stef-k/bmad-delivery/issues/36#issuecomment-8285295027)
+records six completed closures through #36 at 16:15:27 UTC. A
+[final cold resume](https://github.com/stef-k/bmad-delivery/issues/31#issuecomment-8285388760)
+made zero dispatches or writes. All 12 native files, six issues, 229 comments,
+events, memberships, integrations and unrelated reference row stayed unchanged.
+
+D61 measured 3,669 seconds through closure excluding gaps and final bookkeeping,
+25 worker attempts (4 + 12 + 9) including both replacements, no worker cap.
+Outer runs 2–4 lasted 1,635, 1,735 and 90 seconds including waits and reported
+16,308,146 input tokens (16,038,939 cached) and 42,535 output. Run 1 usage, child
+coverage, separate external wait and cost remain unknown. Preserve native receipts
+on a separate local ref, local history and remote pilot base when removing the
+temporary worktree and runtime. The pilot merge grant is exhausted.
