@@ -63,7 +63,7 @@ def observe(args):
     verify_runs(settings["required"], args.sha, runs)
     if args.pr is not None:
         verify_pr(settings, args.pr, args.sha)
-    print("CI verified for", args.sha, "— owner approval still required")
+    print("CI verified for", args.sha, "— this check grants no merge or release authority")
 
 
 if __name__ == "__main__":

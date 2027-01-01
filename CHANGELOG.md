@@ -4,7 +4,9 @@ Notable changes to BMAD Delivery are recorded here.
 
 ## Unreleased
 
-- [Delegate routine decisions](README.md#delegate-routine-decisions-unreleased) in one bounded request. Recover pauses, withdrawals and remaining limits. Material changes require a matching owner decision and independently reviewed amendments. Merge and release remain owner actions.
+- [Delegate routine decisions](README.md#delegate-routine-decisions-unreleased) in one bounded request. Recover pauses, withdrawals and remaining limits. Material changes require a matching owner decision and independently reviewed amendments. The owner merges by default.
+
+- [Delegate a direct merge commit](README.md#delegate-a-merge-unreleased) under explicit scope and exclusive control. Check the reviewed head at submission, reconcile uncertain results and verify integrated content and CI before completion. The read-only CI reader grants no authority. Release stays with the owner.
 
 - Trace approved requirements and shared constraints through existing and new work in both directions. Record verification environments and stage decisions so a restart can reuse valid evidence and reopen affected checks. Refresh protections and review state before relying on a ready PR. See [supervised delivery qualification](VALIDATION.md#supervised-delivery-qualification) for the historical and simulated results.
 

@@ -3,7 +3,8 @@
 import argparse
 import json
 import os
-from contextlib import chdir
+from contextlib import chdir, redirect_stdout
+from io import StringIO
 import runpy
 import subprocess
 import sys
@@ -129,7 +130,11 @@ class PolicyTests(unittest.TestCase):
             observe = CI["observe"]
             request = argparse.Namespace(pr=1, sha=sha)
             with patch.dict(observe.__globals__, read=lambda *a: pages if a[0] == "api" else ready):
-                observe(request)
+                for pr in (1, None):
+                    with self.subTest(pr=pr), redirect_stdout(StringIO()) as output:
+                        observe(argparse.Namespace(pr=pr, sha=sha))
+                        self.assertIn(f"CI verified for {sha} — this check grants no merge or release authority",
+                                      output.getvalue())
             for changed in (dict(ready, isDraft=True), dict(ready, headRefOid="b" * 40)):
                 responses = iter([ready, pages, changed])
                 with patch.dict(observe.__globals__, read=lambda *a: next(responses)), self.assertRaises(ValueError):
