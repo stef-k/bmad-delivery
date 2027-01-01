@@ -260,6 +260,41 @@ dependent work must wait. Delivery verifies the actual merge parents, content, a
 and trusted CI on that commit before finishing missing progress. A green later commit
 cannot clear a failed merge check. You retain release control.
 
+## Discover related work
+
+Use the unreleased skill revision with an approved project and GitHub policy.
+Start with a read-only request to see why work belongs in a plan.
+
+```text
+Use $bmad-delivery to discover related work for acme/billing#41 against
+the approved invoice specification at main revision abc1234. Search the
+invoice issues and their required links here. Report gaps and order only.
+```
+
+Delivery compares behavior with existing work, follows required children and
+prerequisites and explains each link. A missing page or disputed mapping leaves
+the affected path unresolved. A reference or similar title alone cannot add work.
+
+For [delivery](#deliver-eligible-stories), give the approved sources, checks and total
+budgets and use one selection with an explicit grant. For example,
+
+```text
+Select only #41 initially in acme/billing (repository ID 123456).
+Use #41 for shared history. Also deliver up to three additional existing
+issues required recursively as children or prerequisites of that root.
+For #41 and each addition allow native planning and reviews, full public contract and
+progress comments on its issue, commit and push feature/invoice-N (N is the issue
+number), draft and ready PRs and completed closure after my merge.
+Use the same checks and total budgets. No creation or dependency edits.
+Stop expansion on disputed links, changed requirements or exhausted limits.
+```
+
+If two children need the same encoder, those three additions fit. A further
+missing prerequisite exceeds the grant. Expect the exact chain and a single
+decision for the gap. After interruption Delivery verifies the original list,
+published changes and remaining limits. Shared changes earn credit per issue.
+A parent stays open while a required child is unfinished.
+
 ## Run a tracker or milestone
 
 Use the updated skill in one prepared project with [GitHub setup](#github-setup) complete.

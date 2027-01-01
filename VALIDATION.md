@@ -546,3 +546,47 @@ Outer runs 2–4 lasted 1,635, 1,735 and 90 seconds including waits and reported
 coverage, separate external wait and cost remain unknown. Preserve native receipts
 on a separate local ref, local history and remote pilot base when removing the
 temporary worktree and runtime. The pilot merge grant is exhausted.
+
+## Related work discovery
+
+### Read-only comparison · 2027-01-01
+
+At [W09](https://github.com/stef-k/bmad-delivery/issues/23#issuecomment-8287517267)
+in stef-k/bmad-delivery (1519571317), gh 2.108.0 returned these open issues.
+Compare the [original selection](https://github.com/stef-k/bmad-delivery/issues/23#issuecomment-8287196146),
+[contracts](https://github.com/stef-k/bmad-delivery/issues/23#issuecomment-8287390767)
+and [approval delta](https://github.com/stef-k/bmad-delivery/issues/23#issuecomment-8287500392)
+with the native epic-roadmap tree at records revision
+`9d5c5f7a4dab687a6101ba41770dd561b04c4b25`.
+
+| Issue | ID | Comments | Native record | Native after |
+|---|---|---:|---|---|
+| #23 | 7425915580 | 10 | epic | none |
+| #15 | 7416254370 | 9 | 1 in progress | none |
+| #18 | 7416343892 | 10 | 2 draft | 1 |
+| #13 | 7416223352 | 9 | 3 draft | 1 and 2 |
+
+Read each issue with `gh api repos/stef-k/bmad-delivery/issues/N` and its
+`parent` endpoint. Use `--paginate --slurp` on `comments`, `timeline`,
+`sub_issues`, `dependencies/blocked_by` and `dependencies/blocking`.
+SHA-256 of all four bodies and all 38 comment bodies matched digests in the
+epic journal. Compare only through W09 when replaying this snapshot.
+Each parent read reported “No parent issue found”. All formal lists were empty.
+The #23 checklist and reciprocal bodies identify the three members. Native order
+serializes #18 implementation after #15 despite independent research, then #13
+needs both. Timeline references include #12, outside this selection. #22 is a
+prior release prerequisite with [completion evidence](https://github.com/stef-k/bmad-delivery/issues/22#issuecomment-8286872369).
+This comparison added no members and performed no writes.
+
+### Exercise decisions
+
+Extract the exact candidate from Git and run `python3 -B -m unittest -v test_delivery`
+in the clean archive. Package tests do not score coordinator decisions. Give a fresh
+worker only the candidate skill and [selection snapshots](evidence/discovery/selection.md).
+Save the full response before independent comparison with the #15 Verification table
+in the linked contracts. Record revision, hashes, environment and limits. Compare
+exact membership, order, questions, effects and retained evidence through restart.
+Treat formal edges, changing grants, interruptions and shared closures here as
+simulations. Record actual outcomes and failures separately in native results
+and authorized issue histories. Compare workload, repeats, interventions, reuse,
+waits and unknowns with the supervised and mixed tracker measurements above.

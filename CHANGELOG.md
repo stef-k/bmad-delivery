@@ -2,6 +2,10 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
+## Unreleased
+
+- [Discover related work](README.md#discover-related-work) in one repository. Opt in to bounded additions of required children and prerequisites. Recover partial publications and check fulfillment separately for each linked issue.
+
 ## 0.3.0
 
 From v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. Earlier unsupported merge requests stay inactive.
