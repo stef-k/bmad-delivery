@@ -1,16 +1,16 @@
 # BMAD Delivery
 
-Break an approved BMAD Method epic into independently reviewed stories or turn a story into a reviewed change in Codex CLI. Start with a local task, or authorize the coordinator to open a GitHub pull request and report the checks on the exact commit you reviewed. **You decide whether to merge or release.**
+Break an approved BMAD Method epic into independently reviewed stories or turn a story into a reviewed change in Codex CLI. Start with a local task, or authorize the coordinator to open a GitHub pull request and report the checks on the exact commit you reviewed. **You merge by default and always control release.**
 
 Install once per Linux user. Each project keeps its own tickets, decisions, review evidence and CI settings. Opening a project never starts work on its own.
 
 [Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
-This guide targets **v0.2.0** except for the marked development examples, including [delegated merge](#delegate-a-merge-unreleased). Already using v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
+This guide targets **v0.3.0**. You can [delegate routine decisions](#delegate-routine-decisions) and separately authorize [direct merges](#delegate-a-merge) for a story or [bounded tracker](#delegate-a-tracker). Already using v0.2.0 or v0.1.0? [Update the user installation](#update-or-remove) before using these instructions.
 
 ## Start
 
-Use the trusted v0.2.0 guide from [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) or the [verified package](#install). Keep it and the [policy tool](policy.py) together outside the target project. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
+Use the trusted v0.3.0 guide from [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) or the [verified package](#install). Keep it and the [policy tool](policy.py) together outside the target project. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
 
 ```text
 Follow the Bootstrap instructions in /trusted/bmad-delivery/README.md.
@@ -24,7 +24,7 @@ For setup alone omit coordination. For GitHub work see [planning](#plan-a-github
 
 ## Requirements
 
-| Component | What you need for v0.2.0 |
+| Component | What you need for v0.3.0 |
 |---|---|
 | System | Linux, Python 3.11 or later, Git, uv and, for Skills CLI, Node.js 22+ and npm |
 | [Codex CLI](https://github.com/openai/codex/tree/rust-v0.180.0) | **0.180.0**, authenticated, with hooks and subagents enabled |
@@ -68,23 +68,23 @@ Skip hosted discovery entirely for local work. For authorized GitHub work follow
 
 ## Install
 
-In a new empty private directory, download the two assets from the official [v0.2.0 release](https://github.com/stef-k/bmad-delivery/releases/tag/v0.2.0) once available. Use the public release page or GitHub CLI.
+In a new empty private directory, download the two assets from the official [v0.3.0 release](https://github.com/stef-k/bmad-delivery/releases/tag/v0.3.0) once available. Use the public release page or GitHub CLI.
 
 ```bash
-gh release download v0.2.0 --repo stef-k/bmad-delivery \
-  --pattern bmad-delivery-0.2.0.tar.gz --pattern SHA256SUMS
+gh release download v0.3.0 --repo stef-k/bmad-delivery \
+  --pattern bmad-delivery-0.3.0.tar.gz --pattern SHA256SUMS
 ```
 
-Get the SHA-256 for **bmad-delivery-0.2.0.tar.gz** from the official release asset metadata or a separately trusted offline pin for that exact asset. The downloaded checksum file alone cannot establish trust. Stop if the digest or either asset is unavailable. In Bash, paste only the 64 lowercase hex digits when prompted.
+Get the SHA-256 for **bmad-delivery-0.3.0.tar.gz** from the official release asset metadata or a separately trusted offline pin for that exact asset. The downloaded checksum file alone cannot establish trust. Stop if the digest or either asset is unavailable. In Bash, paste only the 64 lowercase hex digits when prompted.
 
 ```bash
-archive=bmad-delivery-0.2.0.tar.gz
+archive=bmad-delivery-0.3.0.tar.gz
 read -r -p 'Trusted archive SHA-256: ' digest &&
   [[ $digest =~ ^[0-9a-f]{64}$ ]] &&
   printf '%s  %s\n' "$digest" "$archive" | cmp - SHA256SUMS &&
   sha256sum --check SHA256SUMS &&
   tar -xzf "$archive" &&
-  cd bmad-delivery-0.2.0
+  cd bmad-delivery-0.3.0
 ```
 
 Continue only after the checksum reports `OK` and you enter the extracted directory. On failure stop and reacquire the assets in fresh staging. For an existing installation, follow [Update](#update-or-remove) instead of running the first-install command below.
@@ -210,9 +210,9 @@ Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays he
 
 The coordinator chooses installed expertise for each assignment. A guide may need a developer to exercise its commands and an editorial review. A changed interaction requires a separate live walkthrough. Missing capabilities or uncertain ownership stop affected work. A story list alone grants no parent closure.
 
-### Delegate routine decisions (unreleased)
+### Delegate routine decisions
 
-This example requires the matching development skill. The v0.2.0 download predates these rules.
+For a bounded selection, let the coordinator resolve routine questions within your approved sources. This alone grants no merge authority.
 
 ```text
 Use $bmad-delivery for OWNER/REPO issues #7 and #8 only under docs/import.md
@@ -232,10 +232,10 @@ after updated sources and contracts pass independent review. Other isolated work
 explicitly authorize that push again. Restarting preserves limits and failed attempts count.
 With this request, Delivery hands you the verified open PR.
 
-### Delegate a merge (unreleased)
+### Delegate a merge
 
-Use the development skill and CI reader from the same verified checkout. The v0.2.0
-download keeps merge with you. Upgrading never activates an earlier unsupported request.
+Use the installed skill and CI reader from the same verified package.
+Upgrading never activates an earlier unsupported request.
 For a prepared project with [approved checks](#github-setup) on PR heads and pushes
 to main, you can explicitly delegate a merge in the initial assignment.
 
@@ -301,9 +301,9 @@ one repository with two epics, three stories and three owner-approved PR merges.
 cold recovery after an interrupted closure. Protected roadmap updates used a local simulation.
 Cross-repository, unbounded and parallel delivery are outside this workflow.
 
-### Delegate a tracker (unreleased)
+### Delegate a tracker
 
-Use the [development merge instructions](#delegate-a-merge-unreleased) in a project
+Use the [delegated merge instructions](#delegate-a-merge) in a project
 where you can ensure exclusive control. For example, with a prepared target and
 trusted checks on each PR head and integrated commit, give one assignment.
 
@@ -346,7 +346,7 @@ Startup, resume and compaction restore guidance. To see the remaining work, you 
 
 The coordinator records relevant dependency, runtime, tool, runner, OS and data store versions with the checks. If a version is missing or changes, affected results need evidence that they still apply or fresh verification. Independent work can stand. A new candidate commit (even documentation) or changed review base reopens technical review through acceptance, final verification and CI. Resolve uncertain worker status before retrying. Use separate sessions for separate repositories.
 
-At a ready PR the coordinator refreshes permissions, protections, reviews, feedback, revisions and required checks. Your approval leaves the PR open until you merge. Afterward the coordinator checks the integrated content and CI at the merge revision before reconciling missing progress. See [tested restart examples](VALIDATION.md#supervised-delivery-qualification).
+At a ready PR the coordinator refreshes permissions, protections, reviews, feedback, revisions and required checks. By default the PR stays open for you to merge. Afterward the coordinator checks the integrated content and CI at the merge revision before reconciling missing progress. See [tested restart examples](VALIDATION.md#supervised-delivery-qualification).
 
 For hosted recovery in a fresh initialized checkout, identify the repository and original issue or shared history. The coordinator rechecks recorded authority and limits and asks only for missing decisions. For an epic plan start with its issue, even if no children existed at interruption. The coordinator restores missing native files from verified issue comments and immutable Git sources, then checks the board, worker attempts, branches and PRs. It keeps existing drafts and resumes only missing effects. A changed candidate needs fresh implementation reviews and checks. Missing provenance, uncertain writes or unpublished changes can require the original checkout. Protect that checkout until reconciliation succeeds.
 
@@ -426,13 +426,13 @@ This checks CI on the supplied commit only. You must still verify the tag, revie
 
 ## Update or remove
 
-Close Codex sessions and use the same user and `CODEX_HOME` as installation. To upgrade from v0.1.0, follow the [download, verification and extraction steps](#install) for v0.2.0. Review the installer and hook, then run this command in the extracted directory.
+Close Codex sessions and use the same user and `CODEX_HOME` as installation. To upgrade from v0.2.0 or v0.1.0, follow the [download, verification and extraction steps](#install) for v0.3.0. Review the installer and hook, then run this command in the extracted directory.
 
 ```bash
 python3 install.py update
 ```
 
-Restart Codex and confirm it finds the global skill with version `0.2.0` in its `bmod.toml`. Review hook trust again if the command changes. Keep your existing project setup, CI policy and native results. Missing proof in older records reopens the affected step.
+Restart Codex and confirm it finds the global skill with version `0.3.0` in its `bmod.toml`. Review hook trust again if the command changes. Keep your existing project setup, CI policy and native results. Missing proof in older records reopens the affected step. An earlier unsupported merge request requires fresh authorization.
 
 To uninstall, run this from a trusted copy of the package.
 

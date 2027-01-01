@@ -12,9 +12,14 @@ python3 -B -m unittest -v test_delivery
 
 Expect the package tests to pass. They check that the installer preserves unrelated hooks and refuses unexpected edits, the project detector respects Git boundaries, and the CI reader rejects mismatched or incomplete results. The tests use temporary directories and local data. They do not authenticate to GitHub or run an agent.
 
+To check a v0.2.0 upgrade, use the [update instructions](README.md#update-or-remove)
+in a disposable profile. Verify version `0.3.0`, one managed hook, unchanged unrelated
+settings and intact project records. Repeat project detection below. The historical
+pilots used the revisions named in each section. They confer no merge authority.
+
 ## Bootstrap qualification
 
-The v0.2.0 package suite includes policy tests. They use simulated GitHub responses and real temporary TOML files. Check that the proposal includes saved, protected, ruleset and workflow jobs across pages, leaves the file untouched until approval, preserves other settings and passes the reopened mapping to the existing ready-PR reader. Unavailable metadata must be visible. A changed target, missing page, unsafe file or invalid producer must block.
+The v0.3.0 package suite includes policy tests. They use simulated GitHub responses and real temporary TOML files. Check that the proposal includes saved, protected, ruleset and workflow jobs across pages, leaves the file untouched until approval, preserves other settings and passes the reopened mapping to the existing ready-PR reader. Unavailable metadata must be visible. A changed target, missing page, unsafe file or invalid producer must block.
 
 A scripted disposable trial used Node 26.13.0 and Skills CLI 1.13.1 with both tagged commands (25 skills at `8ab4695`) and checksum-verified Delivery v0.1.0 (archive SHA-256 `f7025195a6b951061039a6f2732d282111a73bcfcd7344448e14112705c27967`). Two Git roots kept separate project names and unchanged instructions, specs, story and saved configuration on repeat setup. Scripted answers cleared native questions. Repeated setup reported current and unchanged. Ticket status and direct detection worked in both roots. A plain checkout was silent. Two updates retained identical installed bytes and hook, and two removals preserved an unrelated Stop hook.
 
@@ -221,7 +226,7 @@ failure cases. Only the live journey can demonstrate autonomous delivery and col
 | Delivery source | Git commit | SHA-256 of `skills/bmad-delivery/SKILL.md` |
 |---|---|---|
 | v0.2.0 | `6f311009c16f475309f13f45fcc8ebf8059936df` | `ef858b2eaec01fb5e0628522975c9ab2b04f2e057d7d0dda7e5403049da8562b` |
-| Unreleased correction | `54293f15968e49cff6e547e698797eadd0e1f3c0` | `b4c12ecd90ba5e1ab8037660fff4eddffdda34a2d5df520eec2b0e08d2a6c320` |
+| #21 correction | `54293f15968e49cff6e547e698797eadd0e1f3c0` | `b4c12ecd90ba5e1ab8037660fff4eddffdda34a2d5df520eec2b0e08d2a6c320` |
 
 1. Check `git show "$commit:skills/bmad-delivery/SKILL.md" | sha256sum`. Use the four [frozen inputs and hashes](https://github.com/stef-k/bmad-delivery/issues/21#issuecomment-8277811122) from `f0d45954b1053469746fe7588cb216977434d6b1`. The baseline skill was unchanged there.
 2. Use a fresh worker per row. Give it only the specified skill text to apply inline and its packet. Request read-only decisions and reasons, without tools for dispatch or writes, prior answers or scoring guidance. Reset each variation to its named snapshot. For F6 ask only for dispositions of E I tests.
@@ -275,7 +280,7 @@ Each row starts from its own simulated history. Counts are cumulative within a s
 Rechecked [PR #26](https://github.com/stef-k/bmad-delivery/pull/26) and the ordered #10 receipts with `gh pr view 26`, `gh issue view 10 --comments` and `gh issue view 2 --comments`. For both full SHAs below inspect `gh api "repos/stef-k/bmad-delivery/commits/$sha"` and the same path with `/check-runs`. Both skill hashes match v0.2.0. All times are UTC on January 1.
 
 1. [Ready 08:34:35](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277085071) held open at `57a5afbfb0e2fb19f39063cd36fea323f05d8725` into `ed1f2a908a0f89fadea34f5fe40174998efc4591`. [Delivery package](https://github.com/stef-k/bmad-delivery/actions/runs/53113696281/job/164473045420) succeeded.
-2. [Owner authorization 08:36:16](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277112081) specifically requested this merge. The receipt records fresh review, revision and CI checks. This historical grant supplies no authority today. Current policy reserves merge to the owner.
+2. [Owner authorization 08:36:16](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277112081) specifically requested this merge. The receipt records fresh review, revision and CI checks. This historical grant supplies no authority today. The tested version reserved merge to the owner.
 3. Merged at 08:36:31. [Verification 08:38:04](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277142174) matches parents base then head at `2125011c444b6a345f529878b6c057011588c68b`. Both trees equal `729b24f0aa5419619e14f5367964adcbe5455ae6`. Local ancestry check against origin/main passed. [Integrated CI](https://github.com/stef-k/bmad-delivery/actions/runs/53114035194/job/164474123064) succeeded separately. One Delivery package result from App 15368 per revision, 4 and 7 seconds running respectively.
 4. [Story proof 08:39:10](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277159930) records completed closure at 08:38:22, native done and clean trace. [Aggregate proof](https://github.com/stef-k/bmad-delivery/issues/2#issuecomment-8277166461) names #3, #4, #5, #6 and #10. [Agreement 08:39:40](https://github.com/stef-k/bmad-delivery/issues/10#issuecomment-8277167986) confirms checklist update and #2 closure at 08:39:37. Both hosted closure times match. Native status comes from the receipts. Release remained separate.
 
@@ -289,7 +294,7 @@ Across corrected decisions, 9 of 9 named obligations (2 import, 2 editor, 5 expo
 
 ## Routine delegation qualification
 
-**2027-01-01 · #29 · Unreleased.** The decisions recorded for all ten rows of the
+**2027-01-01 · #29 · Candidate.** The decisions recorded for all ten rows of the
 [v1 contract](https://github.com/stef-k/bmad-delivery/issues/29#issuecomment-8278335397)
 agree with its expected routes and holds. Three fresh workers applied the checkout skill
 inline to fictional histories. They made no fixture writes, dispatches, CI observations,
@@ -308,7 +313,7 @@ The journal records Linux x86_64, Codex CLI 0.180.0 and BMAD Core Tools and Meth
 2. Give each fresh worker only that skill and one packet below. Request read-only decisions.
    Reset each variation independently. Preserve answers before showing the contract or scoring.
 3. Compare against story 1's Verification table, **Resolve the request**, **Resolve decisions**
-   and the [guide](README.md#delegate-routine-decisions-unreleased). The example allows 24 attempts.
+   and the [guide](README.md#delegate-routine-decisions). The example allows 24 attempts.
    The packets allow ten total and one CI observation per stage per revision.
 
 | Attempt and observed answer | Packet | SHA-256 | Maximum seconds |
@@ -344,7 +349,7 @@ unavailable. The fictional failed launch in F1 counts only against its simulated
 
 ## Delegated merge qualification
 
-**2027-01-01 · [#30 v1](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278335841) · Unreleased.**
+**2027-01-01 · [#30 v1](https://github.com/stef-k/bmad-delivery/issues/30#issuecomment-8278335841) · Candidate.**
 One disposable repo-store story reached verified completion through a direct merge commit
 without another approval. This exercise integrated neither #30 nor the pilot installer
 change into main. Mixed tracker delivery and live interruption recovery remain outside B.

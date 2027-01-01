@@ -2,14 +2,13 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
-## Unreleased
+## 0.3.0
 
-- [Delegate routine decisions](README.md#delegate-routine-decisions-unreleased) in one bounded request. Recover pauses, withdrawals and remaining limits. Material changes require a matching owner decision and independently reviewed amendments. The owner merges by default.
+From v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. Earlier unsupported merge requests stay inactive.
 
-- [Delegate a direct merge commit](README.md#delegate-a-merge-unreleased) under explicit scope and exclusive control. Check the reviewed head at submission, reconcile uncertain results and verify integrated content and CI before completion. The read-only CI reader grants no authority. Release stays with the owner.
-
-- [Resume a delegated tracker](README.md#delegate-a-tracker-unreleased) from its original history. Reconcile partial operations and shared stories across parents, continue eligible independent work and report remaining limits and costs.
-
+- [Delegate routine decisions](README.md#delegate-routine-decisions) in one bounded request. Recover pauses, withdrawals and remaining limits. Material changes require a matching owner decision and independently reviewed amendments. The owner merges by default.
+- [Delegate a direct merge commit](README.md#delegate-a-merge) under explicit scope and exclusive control. Check the reviewed head at submission, reconcile uncertain results and verify integrated content and CI before completion. The read-only CI reader grants no authority. Release stays with the owner.
+- [Resume a delegated tracker](README.md#delegate-a-tracker) from its original history. Reconcile partial operations and shared stories across parents, continue eligible independent work and report remaining limits and costs.
 - Trace approved requirements and shared constraints through existing and new work in both directions. Record verification environments and stage decisions so a restart can reuse valid evidence and reopen affected checks. Refresh protections and review state before relying on a ready PR. See [supervised delivery qualification](VALIDATION.md#supervised-delivery-qualification) for the historical and simulated results.
 
 ## 0.2.0
