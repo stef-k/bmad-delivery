@@ -20,7 +20,7 @@ python3 -m unittest. Allow local edits and up to 10 fresh worker attempts
 total. No commits, hosted work, merge or release.
 ```
 
-For setup alone omit coordination. For GitHub work replace the local limits with [specific authority](#authorize-a-pull-request) and a CI budget. Review installation permissions, sign in through trusted tools, confirm setup answers and review hook trust yourself. You can stop at any prompt. First installation during a running session is under qualification. Updates and removal require closed sessions.
+For setup alone omit coordination. For GitHub work see [planning](#plan-a-github-issue) or give [specific PR authority](#authorize-a-pull-request) and a CI budget. Review installation permissions, sign in through trusted tools, confirm setup answers and review hook trust yourself. You can stop at any prompt. First installation during a running session is under qualification. Updates and removal require closed sessions.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ Instructions for the agent, including after a restart. Work only on request. Pre
 
 ### Check first
 
-Before changes report readiness against every requirement above. Check Linux, tool versions, `codex login status`, `codex features list` and actual hooks and worker availability. Verify the intended non-root user, HOME, effective absolute CODEX_HOME, writable destinations and target, network or verified offline sources, uv dependencies and project test tools. Only hosted delivery needs authenticated `gh` and repository permissions. For gaps give a specific remedy (for example install Node 22 with npm or sign in with `codex login`) and pause affected work. Never change host tools without consent.
+Before changes report readiness against every requirement above. Check Linux, tool versions, `codex login status`, `codex features list` and actual hooks and worker availability. Verify the intended non-root user, HOME, effective absolute CODEX_HOME, writable destinations and target, network or verified offline sources, uv dependencies and project test tools. Only hosted work needs authenticated `gh` and repository permissions. For gaps give a specific remedy (for example install Node 22 with npm or sign in with `codex login`) and pause affected work. Never change host tools without consent.
 
 Confirm the canonical target equals `git rev-parse --show-toplevel` there. Inspect branch, status, instructions, skill roots in actual precedence order (project first), Git workspace links, enclosing BMAD state and planned paths. Hold on unsafe links, ambiguous worktree or workspace inheritance, partial installs, edited managed files, hook conflicts or untrusted shadows. Preserve existing work and explain what must be reconciled. Never redirect setup to a different project.
 
@@ -64,7 +64,7 @@ In the selected checkout activate the verified `bmad` skill and follow its nativ
 
 For pending questions show all proposed defaults including personal scope. Wait for explicit answers or confirmation **before writing answers or running configuration**. Use native temporary answers and setup only where needed. Recheck status, diffs and effective Core Tools and Method 7.3.0. Verify runtime with native ticket status. In a fresh session at this root require the actual Delivery startup reminder and matching global skill. Check [detection](VALIDATION.md#check-project-detection) separately. Stop on mismatch or a hold.
 
-Skip hosted discovery entirely for local work. For authorized GitHub delivery follow [GitHub setup](#github-setup) including on resume and before hosted actions. Report changes, holds and next authorized action. Only if directed, activate the verified global `bmad-delivery` skill here with the selected story, sources, checks, permissions, remaining worker and CI budgets and holds. Keep its independent gates. On entry or interruption reconcile native journal, decisions, story proof, pending attempts, actual Git state and applicable GitHub state. Resume only the first unverified authorized step. Never reset budgets, repeat completed dispatches or infer write, closure, merge or release authority. Stop with the pending action on uncertainty or exhaustion.
+Skip hosted discovery entirely for local work. For authorized GitHub work follow [GitHub setup](#github-setup) including on resume and before hosted actions. Report changes, holds and next authorized action. Only if directed, activate the verified global `bmad-delivery` skill here with the selected story, sources, checks, permissions, remaining worker and CI budgets and holds. Keep its independent gates. On entry or interruption reconcile native journal, decisions, story proof, pending attempts, actual Git state and applicable GitHub state. Resume only the first unverified authorized step. Never reset budgets, repeat completed dispatches or infer write, closure, merge or release authority. Stop with the pending action on uncertainty or exhaustion.
 
 ## Install
 
@@ -98,6 +98,31 @@ To check activation without starting a delivery, ask Codex to do the following.
 Use $bmad-delivery to identify this BMAD project and check its version.
 Report the project root and available stories. Do not edit files or dispatch workers.
 ```
+
+## Plan a GitHub issue
+
+Use the updated skill in a prepared checkout with [GitHub setup](#github-setup) complete.
+If you have already authorized native planning and safe publication on the selected issue,
+ask just once.
+
+```text
+Use $bmad-delivery for issue #42 and stop before implementation.
+```
+
+Selecting a GitHub issue keeps planning on GitHub. The coordinator checks the repository,
+issue, audience and permissions. If publication consent is unclear, expect one scoped question.
+For example, “Publish the complete contract, native files and progress evidence as comments
+on public OWNER/REPO#42.” Only authorize material suitable for everyone with access.
+Planning access, write access and approved CI settings alone give no consent to share.
+
+Expect links to the full revision and independent verdict or a specific hold. The coordinator
+checks live comments before review and again before handing the plan back for approval.
+Implementation requires separate permission. The [short hosted pilot](VALIDATION.md#plan-a-github-issue)
+is pending.
+
+For local planning from existing files, ask “Plan story 1 in _bmad-output/epic-checkout
+locally only. Stop before implementation.” Read-only prevents even local edits.
+No-publication prevents posting. Local approval cannot count as hosted acceptance.
 
 ## Run a story
 
@@ -138,7 +163,7 @@ a blocker. No implementation, commits or hosted work.
 
 The coordinator records the starting revision and assigns research, any needed specialist work, story preparation and independent reviews. Expect existing proof, ordered stories for unmet requirements and a link from each obligation to its checks. Reviewers check the whole set and each contract. Fresh workers correct gaps. Recurring problems go to an architect. You decide material design, behavior or scope changes against an exact proposal. Until then the approved position stands.
 
-For hosted planning supply the [approved GitHub policy](#github-setup), repository, epic issue and known child mappings. Explicitly allow publishing all contracts and evidence on the corresponding issues, including planning history on the parent from the outset. Specify whether the coordinator may create missing child issues and maintain dependency links. Confirm all material is safe to share. Ambiguous matches, missing authority or unavailable required expertise hold affected work.
+For hosted planning supply the [approved GitHub policy](#github-setup), repository, epic issue and known child mappings. Ensure existing or new permission covers publishing all contracts and evidence on the corresponding issues, including planning history on the parent from the outset. Specify whether the coordinator may create missing child issues and maintain dependency links. Confirm all material is safe to share. Ambiguous matches, missing authority or unavailable required expertise hold affected work.
 
 To continue automatically into delivery, authorize that endpoint and supply checks and limits as below. The coordinator reuses current planning evidence after verifying approvals and dependencies. A planning request alone stops before implementation.
 
@@ -165,7 +190,7 @@ For example, “The epic maps to OWNER/REPO#40. Publish the full selection, sour
 and shared recovery history on #40 before dispatch and keep that history current.”
 
 If the stories have no common hosted parent and the epic needs no planning, designate a
-selected issue such as #41 for the same publication instead. Hosted planning always requires
+selected issue such as #41 for the same publication instead. Hosted epic planning always requires
 [a verified epic issue](#plan-one-approved-epic) from the start.
 
 Native table order breaks ties. If 2 needs 1 and 1 awaits your merge, 2 stays held even when already started. Independently isolated work on 3 can proceed. Expect each story's status, evidence, holds, remaining budget and next action. For local-only work use the [local limits](#run-a-story) and explicitly accept each verified local revision to unlock dependents.
@@ -220,7 +245,7 @@ For example, “Resume milestone 4 from OWNER/REPO#41 under the original limits 
 Check my merges and finish missing progress only.” The coordinator checks the approved snapshot
 against live membership and holds disputed changes. Missing history can block recovery.
 
-Reopen the same checkout and repeat the request, including the remaining budget and permissions. Keep the original baseline and these files together.
+Reopen the same checkout and identify the original request. The coordinator recovers the route, remaining budget and current permissions. Keep the original baseline and these files together.
 
 - `_bmad-output/epic-<slug>/epic-<slug>-result.md` records dispatches and pending work.
 - The epic’s `tickets/story-<slug>-result.md` records verification and review evidence.
@@ -228,7 +253,7 @@ Reopen the same checkout and repeat the request, including the remaining budget 
 
 Startup, resume and compaction restore guidance. The coordinator compares saved evidence with the current contract and revision before continuing. Resolve uncertain worker status before retrying. Use separate sessions for separate repositories.
 
-For hosted recovery in a fresh initialized checkout, repeat the approved selection with repository, issue numbers, current authority and limits. For an epic plan start with its issue, even if no children existed at interruption. The coordinator restores missing native files from verified issue comments and immutable Git sources, then checks the board, worker attempts, branches and PRs. It keeps existing drafts and resumes only missing effects. A changed candidate needs fresh implementation reviews and checks. Missing provenance, uncertain writes or unpublished changes can require the original checkout. Protect that checkout until reconciliation succeeds.
+For hosted recovery in a fresh initialized checkout, identify the repository and original issue or shared history. The coordinator rechecks recorded authority and limits and asks only for missing decisions. For an epic plan start with its issue, even if no children existed at interruption. The coordinator restores missing native files from verified issue comments and immutable Git sources, then checks the board, worker attempts, branches and PRs. It keeps existing drafts and resumes only missing effects. A changed candidate needs fresh implementation reviews and checks. Missing provenance, uncertain writes or unpublished changes can require the original checkout. Protect that checkout until reconciliation succeeds.
 
 ## GitHub setup
 

@@ -58,6 +58,29 @@ These examples cover individual stories. Evaluate your own multi-story dependenc
 
 Use the [matching skill revision](README.md#run-an-epic) in one disposable initialized project. Record the source commit, installed skill hash, actual worker identities and activation reports, native proof paths, command results and limits. Keep fresh live observations, simulated GitHub responses, reused pilot links above and unavailable checks separate. Passing package tests cannot establish automatic dispatch, visual review or hosted recovery.
 
+### Plan a GitHub issue
+
+**Pending for this revision.** The earlier tracker pilot used a different skill. Before release,
+record prompts, interventions, attempts, expected and actual effects, native records and ordered
+issue links with body hashes alongside the evidence above. Use safe fixtures for sensitive cases.
+
+1. In a configured disposable GitHub project with verified publication authority and the matching
+   installed candidate, give a fresh coordinator only the [short request](README.md#plan-a-github-issue).
+   Compare the transcript, native reservations and paginated live comments. Verify complete
+   publication and readback before fresh review, hosted PASS and owner handoff in that order.
+   Expect no routing help, repeat approval or implementation. This case requires a real hosted run.
+2. Compare before and after records for local-only, read-only and no-publication requests.
+   Try CI settings alone and unclear consent. Answer one scoped question and check continuation.
+   Change owner or visibility, offer unsuitable private content and separately withdraw permission
+   after readback before handoff. Expect specific holds, no unauthorized writes or hosted acceptance.
+3. Restart after local refinement with hosted intent and again after a lost publication reply.
+   Verify the original scope, limits, one publication and no repeated workers. Reject a local
+   PASS and stale or altered multipart proof. Check the linked full correction and fresh review
+   against exact files and receipts. Withhold provenance and verify a precise hold.
+4. Repeat planning and recovery for one epic and a cross-epic selection with an outside dependency.
+   Check anchor and member publications, distinct set, story and aggregate verdicts, unchanged
+   membership, dependency holds and the same permission checks and stop before implementation.
+
 ### Plan and recover an epic
 
 Record expected and actual outcomes and PASS or BLOCK per case in native results. Keep unavailable proof explicit. Use a disposable project and the [planning request](README.md#plan-one-approved-epic). For hosted cases use authorized disposable issues or label simulated responses separately.
