@@ -795,3 +795,9 @@ folder. Recreate only the two explicitly selected local pairs at stage C
 from [Plan a migration](#plan-a-migration). Compare the [trial record](evidence/interaction.md)
 with actual output. Check that a missing package stops use, a green stub
 does not mask duplicate live output and recovery preserves the device hold.
+
+## Verify specialist work
+
+Follow the [service and browser pilot](evidence/studio/README.md) with the
+installed assignment and qualification guidance. Keep the independent domain
+verdict and full and live UX reviews in the native story result.

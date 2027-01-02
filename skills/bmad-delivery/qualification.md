@@ -28,6 +28,34 @@ any profile that drops mandatory gates. Preserve technical review, full
 contract acceptance, applicable live UX review, final validation and applicable
 CI under SKILL.md. Resolve gaps before relying on the contract.
 
+## Select and verify specialists
+
+Before dispatch record which skills each outcome needs and why others can be
+omitted. Verify effective versions and compatibility, prerequisites, precedence,
+project overrides and customizations against actual installation and prior
+activation evidence where available. Confirm inline activation and effective
+instructions with each worker before crediting work. A roster entry alone
+is insufficient. Hold missing or incompatible required expertise until restored
+or an authorized equivalent proves the same capability. Never silently install.
+
+For each specialist handoff use native results to link the following.
+
+- Before transfer or use verify approved intent, decision and revision,
+  producer, consumer, responsible owners, format and acceptance checks.
+  Verify origin and hashes of every input, permitted uses and transformations, audience,
+  redistribution rights and required notices. Hold at the first missing or
+  conflicting condition. Material creative changes follow **Resolve decisions**.
+- Record tools and hashes at each transformation and packaging step. Compare
+  against the bytes actually loaded by each consumer. Check attribution survives.
+  Before acceptance require a fresh qualified reviewer independent of author
+  and integrator to judge the exact artifact in use against the approved intent.
+  Record observed quality, limitations and a distinct domain verdict. Keep
+  full and applicable live UX reviews separate. Checksums cannot judge quality.
+- Hold affected use on mismatch and acceptance on any gap or failed review. Reopen dependent
+  proof through integration under **Verify and recover**. Record effort per
+  producer and reviewer separately under **At every stop**, including the
+  observed benefit or limitation of each assignment.
+
 ## Verify and recover
 
 1. Run standalone checks without sibling checkouts. Pin verified artifacts or
