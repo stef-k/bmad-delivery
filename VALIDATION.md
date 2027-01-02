@@ -12,8 +12,8 @@ python3 -B -m unittest -v test_delivery
 
 Expect the package tests to pass. They check that the installer preserves unrelated hooks and refuses unexpected edits, the project detector respects Git boundaries, and the CI reader rejects mismatched or incomplete results. The tests use temporary directories and local data. They do not authenticate to GitHub or run an agent.
 
-To check an upgrade from v0.4.0, v0.3.0, v0.2.0 or v0.1.0, use the [update instructions](README.md#update-or-remove)
-in a disposable profile. Verify version `0.5.0`, one managed hook, unchanged unrelated
+To check an upgrade from v0.5.0, v0.4.0, v0.3.0, v0.2.0 or v0.1.0, use the [update instructions](README.md#update-or-remove)
+in a disposable profile. Verify version `0.6.0`, one managed hook, unchanged unrelated
 settings and intact project records. Repeat project detection below. The historical
 pilots used the revisions named in each section. They confer no merge authority.
 
@@ -801,3 +801,46 @@ does not mask duplicate live output and recovery preserves the device hold.
 Follow the [service and browser pilot](evidence/studio/README.md) with the
 installed assignment and qualification guidance. Keep the independent domain
 verdict and full and live UX reviews in the native story result.
+
+## Check release readiness
+
+Use the installed **Check release readiness** instructions with the
+[local upgrade and recovery trial](evidence/studio/staging.md). Record
+the exact source, environment, commands, hashes, expected and actual
+outcomes, independent verdicts, effort, failures and next step in native
+results. Separate provisional staging, simulated effects and integrated proof.
+
+### Prepare a local Delivery candidate
+
+From a clean checkout at the exact reviewed revision run in Bash.
+
+```bash
+set -e
+revision=$(git rev-parse HEAD)
+out=$(mktemp -d)
+name=bmad-delivery-0.6.0
+git archive --prefix="$name/" --format=tar.gz "$revision" \
+  CHANGELOG.md LICENSE README.md SECURITY.md VALIDATION.md evidence \
+  install.py policy.py project.example.toml skills test_delivery.py > "$out/$name.tar.gz"
+echo "$revision $out"
+(cd "$out" && sha256sum "$name.tar.gz" > SHA256SUMS && sha256sum -c SHA256SUMS)
+```
+
+Independently compare the single checksum row to the trusted build digest.
+Append a byte to an archive copy in separate scratch and require checksum
+failure before extraction. Verify clean archive membership, paths and bytes
+against the selected Git tree, extract and run `python3 -B install.py --help`
+and [package checks](#check-the-package). With Codex CLI 0.180.0 use two
+disposable homes, each with absolute HOME and CODEX_HOME and unrelated
+settings. Run `python3 install.py install` in one and
+`python3 install.py update` over verified v0.5.0 in the other. First edit
+a managed file in the older installation and require refusal without loss.
+Save edits separately, restore trusted bytes and retry.
+
+Compare every installed file with the package, allowing only the manifest
+update_source change to the absolute skill parent with file: prefix and
+the added .delivery-install.json mapping of file hashes. Verify exactly
+one matching SessionStart entry, preserved unrelated settings, unchanged
+project records and [direct detection](#check-project-detection).
+Repeat for integrated main with its own CI and archive digest. Requalify
+affected interactions before reporting readiness. No publication is implied.
