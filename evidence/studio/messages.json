@@ -1,0 +1,6 @@
+{
+  "available": "The service is available.",
+  "error": "We couldn’t check the service status. Try again.",
+  "retry": "Retry",
+  "checking": "Checking service status…"
+}
