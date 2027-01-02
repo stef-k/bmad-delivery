@@ -767,3 +767,15 @@ locally (`printf 'check\n' | cmp - audit/input` passed). Three complete,
 4 pending review first then 3 awaiting 4. No duplicate append, unchanged receipt
 digest, unchanged app tree and clean unstaged app diff. Reuse 1 and 2 only as
 historical local checks on unchanged inputs. Hosted holds remain.
+
+## Plan a migration
+
+After the [handoff trial](#coordinate-repositories), explicitly select two new
+disposable pairs for private local rehearsal only. Use SDK ZIP → reader and HTTP
+API → client. Follow [Plan a migration](README.md#plan-a-migration) and the
+installed [migration instructions](skills/bmad-delivery/migration.md).
+[Replay inputs and results](evidence/migration.md) include all four Git trees,
+package and service payloads, old and new consumers, and the decision record.
+For integrated qualification reuse dual version C with migrated consumers.
+Require 225 for display and 450 for pending work on both boundaries. Compare
+against B with old clients and A with new clients to expose incompatible pairs.

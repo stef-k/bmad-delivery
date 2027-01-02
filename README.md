@@ -470,6 +470,25 @@ repository and issue identities, audience, operations, checkpoints and shared li
 Use a plan and publication destinations cleared for the complete required material.
 A private dependency can hold public work even when its name alone is restricted.
 
+## Plan a migration
+
+With the unreleased skill, add this to the [local discovery request](#coordinate-repositories).
+
+```text
+Compare A with docs/fares.md revision B in /work/plan. B replaces cents with
+amount. Trace the pinned display and pending clients. Show who would break,
+whether both fields can coexist and what would let us remove cents safely.
+Keep A in force. Stop at the impact report.
+```
+
+Check which clients actually resolve the changed package. A pinned copy can
+keep working while its next upgrade breaks. Ask for the missing version or
+owner evidence if a client is unknown. To proceed, identify the exact proposal
+and approve its scope, alternatives considered, order, support window and
+recovery and retirement conditions. Grant planning or delivery operations
+separately. On resume expect verified rollout state, retained checks and
+the first missing gate. An upgraded provider alone cannot retire the old field.
+
 ## GitHub setup
 
 Local work needs no GitHub policy, discovery or credentials. For authorized hosted work, the **agent** performs the following steps from the compatible project root. Only read Git and GitHub during discovery. Never trigger CI or change remote settings to find checks.

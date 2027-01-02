@@ -103,6 +103,11 @@ effects and resume at the first missing authorized step. Hold if provenance is u
   or identity, conflicting edges, ownership disputes or graph drift. Report the exact path and
   disagreement. Hold the whole selection if the impact cannot be isolated.
 
+For shared specifications, architectural decisions, schemas, protocols or compatibility rules,
+on a proposed or observed change and throughout migration and recovery, read and apply
+[migration.md](migration.md) beside this installed skill before advancing affected work.
+Hold if unavailable. Include the impact plan and rollout state at each stop.
+
 ### Establish and recover selected scope
 
 For a tracker, issue set, milestone, roadmap, whole epic or expansion request, establish this record
