@@ -5,6 +5,7 @@ Notable changes to BMAD Delivery are recorded here.
 ## Unreleased
 
 - [Coordinate explicitly selected repositories](README.md#coordinate-repositories) from one BMAD plan. Verify component permissions and immutable package handoffs separately and recover partial progress. Existing installations gain no new authority.
+- [Plan a migration](README.md#plan-a-migration) from actual consumers and supported versions. Review impact before approval and resume a partial rollout with targeted checks.
 
 ## 0.4.0
 
