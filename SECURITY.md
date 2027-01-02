@@ -6,8 +6,14 @@ Remove tokens, repository contents, session identifiers and private screenshots 
 
 Review installer changes and the exact hook before granting trust. Give workers only the permissions their task needs. The owner controls release and merges by default.
 
-In v0.4.0, [delegated merge](README.md#delegate-a-merge) requires explicit authorization
-for a bounded scope. Neither an upgrade nor routine decision authority grants it.
+For [coordination across repositories](README.md#coordinate-repositories), authorize
+each target before access, including reads. Check each source’s disclosure rules
+before sharing identifiers, artifacts or logs with workers or other audiences.
+Verify provenance and the trusted digest before transfer and use. These are
+coordinator instructions. Keep repository access controls in place.
+
+In v0.5.0, [delegated merge](README.md#delegate-a-merge) requires explicit authorization
+for each target and a bounded scope. Neither an upgrade nor routine decision authority grants it.
 GitHub checks the submitted head SHA but the target can change independently. Delegate only
 where you can establish exclusive branch and PR control, including automation. Preserve
 repository protections and verify workflow provenance and the actual tested revision.
