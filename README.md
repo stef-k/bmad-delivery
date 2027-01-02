@@ -489,6 +489,23 @@ recovery and retirement conditions. Grant planning or delivery operations
 separately. On resume expect verified rollout state, retained checks and
 the first missing gate. An upgraded provider alone cannot retire the old field.
 
+## Qualify an interaction
+
+With the unreleased skill, include this in the [planning request](#coordinate-repositories)
+for a fare package and display.
+
+```text
+Plan verification for the display. Check formatting with a pinned fixture.
+Also require the approved C package to show 225 once and the pending total
+450 once. Require a live check on the supported handheld. Show which checks
+apply, why, who reviews them and what we still need. Stop after planning.
+```
+
+For authorized execution expect separate results for formatting, actual package
+use and the handheld. A passing desktop run leaves the handheld requirement
+open. Restore device access and resume from the missing check. A wrong total
+needs a correction and renewed review. See the [local trial](VALIDATION.md#qualify-an-interaction).
+
 ## GitHub setup
 
 Local work needs no GitHub policy, discovery or credentials. For authorized hosted work, the **agent** performs the following steps from the compatible project root. Only read Git and GitHub during discovery. Never trigger CI or change remote settings to find checks.

@@ -1,0 +1,58 @@
+# Qualify components and interactions
+
+Use the approved scope, dependency graph and applicable migration decisions.
+Keep the checks in the native contracts and proof in existing results under
+**Bind proof before reuse**. Respect project instructions, grants, disclosure
+limits and cumulative budgets throughout. A check grants no access.
+
+## Define the evidence
+
+For each obligation and target, start from approved outcomes, supported uses,
+project policy and actual risks. Mark each tier required or inapplicable and
+give the project-specific reason for each choice.
+
+- Unit or component behavior in isolation
+- Interface conformance, including errors and compatibility
+- Integration across actual dependency boundaries
+- End-to-end user journeys, including recovery
+- Performance or load under specified conditions
+- Platform or physical device behavior
+- Operational acceptance such as deployment or restore
+
+For every required check specify prerequisites and authority, reproducible
+inputs and setup, environment, commands or actions, observable outcomes and
+pass thresholds, evidence to retain and independent reviewer role. Specify
+which combinations, workloads, live surfaces and devices must be real.
+Challenge exclusions in independent contract and acceptance reviews. Reject
+any profile that drops mandatory gates. Preserve technical review, full
+contract acceptance, applicable live UX review, final validation and applicable
+CI under SKILL.md. Resolve gaps before relying on the contract.
+
+## Verify and recover
+
+1. Run standalone checks without sibling checkouts. Pin verified artifacts or
+   deterministic versioned fixtures to the contract and trusted hashes. Check
+   what actually loaded. State what a simulation covers and what it omits.
+2. Where interoperability matters, require the actual compatible components
+   together for each required pairing. Verify provenance and actual resolution
+   at use, including deployed service identity. Drive the specified boundary
+   and inspect actual responses, downstream effects and user outcomes. A stub,
+   separate green builds or a simulator cannot establish real interaction or
+   required physical behavior.
+3. At each stop and restart report component and system verdicts separately
+   per obligation and pairing. Link actual revisions, artifact and fixture
+   hashes, runtime, platform, environment, commands, observations versus
+   thresholds, limitations, proof and independent reviews. Show omissions
+   and exclusions with reasons. Hold dependent acceptance and aggregate
+   completion until all required proof and gates pass.
+4. For missing prerequisites or evidence identify the exact gap, who can
+   restore it and the first check to resume. For a failed threshold preserve
+   the failing observation and inputs, record the regression and follow
+   **Run the cycle** for correction and fresh independent verification.
+   After restoration or correction repeat affected checks including required
+   real interactions. Reconcile downstream results and aggregate again.
+5. Reuse an earlier system observation only after verifying unchanged relevant
+   inputs, behavior, criteria, environment and evidence against actual impact.
+   Explain isolation and retain the original binding. For example, an unrelated
+   documentation edit can leave a package interaction intact. Renew all
+   mandatory gates for the changed candidate even when observations carry over.

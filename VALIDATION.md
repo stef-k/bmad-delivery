@@ -779,3 +779,12 @@ package and service payloads, old and new consumers, and the decision record.
 For integrated qualification reuse dual version C with migrated consumers.
 Require 225 for display and 450 for pending work on both boundaries. Compare
 against B with old clients and A with new clients to expose incompatible pairs.
+
+## Qualify an interaction
+
+Use a disposable installation and follow **Bind proof before reuse** and
+[qualification.md](skills/bmad-delivery/qualification.md) in the installed
+folder. Recreate only the two explicitly selected local pairs at stage C
+from [Plan a migration](#plan-a-migration). Compare the [trial record](evidence/interaction.md)
+with actual output. Check that a missing package stops use, a green stub
+does not mask duplicate live output and recovery preserves the device hold.
