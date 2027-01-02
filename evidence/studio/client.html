@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="1.0.0">
+<link rel="icon" href="data:,">
+<title>Service status</title>
+<style>
+  body { margin: 0; background: #edf4f6; color: #173445; font: 1.2rem/1.5 system-ui; }
+  main { max-width: 24rem; margin: 12vh auto; padding: 2rem; background: white;
+         border-radius: 1rem; box-shadow: 0 1rem 3rem #21435612; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  p { margin: 1rem 0 0; }
+  .available { color: #096348; }
+  .error { color: #942a14; }
+  button { margin-top: 1.5rem; border: 0; border-radius: .5rem; padding: .65rem 1.5rem;
+           background: #174979; color: white; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #173445; outline-offset: 4px; }
+</style>
+<main>
+  <h1>Service status</h1>
+  <p role="status" tabindex="-1"></p>
+  <button hidden></button>
+</main>
+<script type="application/json" id="messages">
+<!-- insert approved copy -->
+</script>
+<script type="module">
+  const copy = JSON.parse(document.querySelector("#messages").textContent);
+  const status = document.querySelector("p");
+  const retry = document.querySelector("button");
+  retry.textContent = copy.retry;
+
+  async function check() {
+    retry.disabled = true;
+    status.className = "";
+    status.textContent = copy.checking;
+    let available = false;
+    try {
+      const response = await fetch("http://127.0.0.1:18714/status", {
+        cache: "no-store", signal: AbortSignal.timeout(5000)
+      });
+      const result = await response.json();
+      available = response.status === 200 && result.available === true;
+    } catch {
+      // A transport or decoding failure leaves availability unknown.
+    }
+    status.className = available ? "available" : "error";
+    status.textContent = copy[status.className];
+    if (available && !retry.hidden) status.focus();
+    retry.hidden = available;
+    retry.disabled = false;
+  }
+
+  retry.addEventListener("click", check);
+  check();
+</script>
+</html>

@@ -487,11 +487,9 @@ if publication lacks authority, would expose private data, or is incomplete, amb
 
 ## Assign fresh workers
 
-Select from effective native BMAD configuration, roles, customizations and available skills before each assignment.
+Before each assignment apply **Select and verify specialists** in [qualification.md](qualification.md).
 Check installed skills and `uv run "$root/_bmad/scripts/roster.py" --project-root "$root" --brief`
-with `--root` for each active skill directory in precedence order. A roster entry alone proves
-no activation. For missing optional expertise document why omission is safe or verify an authorized
-available alternative meets the same evidence need.
+with `--root` for each active skill directory in precedence order.
 Use the approved work, actual changes and project context. Normally use developer expertise for code,
 executable checks and technical guides including README. Consider architect for architecture or API
 docs, PM for product or roadmap, PO for tracker docs and UX designer for interaction design. For
@@ -598,6 +596,8 @@ are current. Preserve unrelated verified work.
      implementation and executable proof (command, expected and actual behavior). Check omissions,
      placeholders and bypasses. Exercise unchanged entry points, component interactions, boundaries,
      failure paths and persisted outcomes where applicable. A deferred contract gap still blocks.
+   - Require independent domain acceptance for specialist work before relying on it. Use a
+     qualified worker within the applicable review or assign a separate fresh reviewer.
    - **UX/UI-to-product** after full PASS whenever any interface or user journey is affected, even
      indirectly. Otherwise record why no user experience changes. Run the actual product and exercise
      relevant actions, navigation, states, errors and recovery. Capture and visually inspect rendered

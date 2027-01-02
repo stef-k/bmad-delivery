@@ -2,6 +2,10 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
+## Unreleased
+
+- [Verify specialist work](README.md#verify-specialist-work) from approved sources and usage rights through independent review in the running product.
+
 ## 0.5.0
 
 From v0.4.0, v0.3.0, v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. Delivery stays in one repository unless you explicitly select others.

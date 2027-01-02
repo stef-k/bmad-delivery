@@ -510,6 +510,21 @@ use and the handheld. A passing desktop run leaves the handheld requirement
 open. Restore device access and resume from the missing check. A wrong total
 needs a correction and renewed review. See the [local trial](VALIDATION.md#qualify-an-interaction).
 
+## Verify specialist work
+
+For example, include this when requesting a story.
+
+```text
+Use the approved service status wording. Verify permission to include it
+in the browser package. Have an independent UX specialist check the actual
+error and Retry journey. Hold any new availability promise for my decision.
+```
+
+Expect a record of who authored and reviewed the wording, which version
+users saw and what happened on retry. If rights are unclear, transfer stops.
+If required expertise is unavailable, Delivery reports the gap. It never
+silently installs optional modules. See the [local example](VALIDATION.md#verify-specialist-work).
+
 ## GitHub setup
 
 Local work needs no GitHub policy, discovery or credentials. For authorized hosted work, the **agent** performs the following steps from the compatible project root. Only read Git and GitHub during discovery. Never trigger CI or change remote settings to find checks.
