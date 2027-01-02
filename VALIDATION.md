@@ -675,3 +675,95 @@ through closure, counting product and pilot attempts against the same grant.
 Separate required work, repeats, reuse, interventions, waiting and unknowns.
 Record whether a closed session needed a wake. Earlier single-milestone proof
 does not establish this result.
+
+## Coordinate repositories
+
+Local operator trial from base `96cf26581187639b1029038fffd4879af5abe0b7`,
+installed [skill](skills/bmad-delivery/SKILL.md) SHA-256
+`745e9d4e2b6d309aa0513820b8806dba2321332f6ceeca7f74c1517cb6d5b09a`.
+Use a disposable HOME and CODEX_HOME, BMAD 7.3.0 and `python3 -B install.py install`.
+Follow **Coordinate repositories** in the installed copy. Decisions below are manual
+applications of instructions. Hosting, approvals and policy inputs are synthetic.
+Git identities below are `git write-tree` snapshots on unborn main branches,
+used as fixture SHAs only. No live CI, independent acceptance, durable artifact
+service or automatic enforcement is demonstrated.
+
+### Selection and isolation
+
+Use the [local example](README.md#coordinate-repositories) with temporary initialized
+Git roots plan, export and app. Grant local trial operations separately. In plan,
+declare `REQ-01 — Export` and `REQ-02 — Display` under Requirements, one per story
+in epic-fares and tickets.toml with 2 after 1. Run
+`uv run _bmad/method/scripts/tickets.py --project-root "$PWD" status _bmad-output/epic-fares`
+then substitute `trace`. Only 1 was ready. Bare spaces after IDs gave empty declarations
+despite clean trace. With the dash both IDs appeared without gaps.
+
+Map epic-fares/1 to private demo/export#7 (repository/issue 101/71, pack App 11,
+modeled merge grant), /2 to public demo/app#7 (102/72, show App 22, owner merge).
+Allow the package privately to Lee, forbid publishing any private identifiers.
+Hold both required hosted publication and delivery for safe authorized destinations.
+No publication or merge attempted. Comparing `git rev-parse --show-toplevel` in
+app with the expected export root rejected a swap. [Direct detection](#check-project-detection)
+gave reminders in both and zero bytes in a fresh nested Git root under export.
+
+Set each .bmad-delivery.toml to its own repository, main and single job above.
+Use a logging local gh fixture only. Return open ready PR 7 on main at each
+fixture SHA and one page of completed successful pack and show runs at that SHA,
+both App 11. From each prepared target run installed `ci.py "$sha" --pr 7`.
+Export passed. App blocked on missing show from 22. Five logged reads total
+(PR, checks, PR for export and PR, checks for app), each scoped to its own repository.
+
+### Package
+
+Stage only policy and respective source. Observed export tree
+`1e50215d72df0d0651795f1d662ed2f45e25a412` and app tree
+`9f642da6cdd0b967049e7fbe6614835cf1f84639`. Use Python 3.14.4 build.py:
+
+```python
+from zipfile import ZipFile, ZipInfo
+with ZipFile("fare.zip","w") as z: z.writestr(ZipInfo("fare.json"),b"[1,225]")
+```
+
+Use Node 26.13.0 show.cjs:
+
+```js
+const [v,n]=JSON.parse(require("fs").readFileSync(0)); if(v!==1)process.exit(4); console.log("EUR "+(n/100).toFixed(2))
+```
+
+Standalone `python3 -B build.py && unzip -t fare.zip` passed and
+`printf '[1,99]' | node show.cjs` gave EUR 0.99. Preserve the ZIP read-only outside
+both targets at its SHA-256 filename, pin the producer digest independently
+(`14d69756900c84528e2ec6b7537277094892987433cf19bef4658469797ef5eb`),
+remove the disposable producer and run in exclusive scratch with app as a child.
+
+```bash
+display() {
+  echo "$digest  $1" | sha256sum -c - || return 3
+  test "$2" = 1 || return 4
+  unzip -p "$1" fare.json | node app/show.cjs
+}
+```
+
+With digest set as above, `echo bad >bad` then `display bad 1` held at 3.
+`display "$digest" 2` held at 4 for incompatible contract metadata.
+`display "$digest" 1` produced EUR 2.25. Only this last run proved interaction.
+
+### Interrupted progress
+
+After the pair, explicitly grant Jo a third disposable audit target (103/73)
+and one append. Stage only input containing check plus LF (tree
+`cfa2737818e7a8fa15b5cd68199dd1dae43d64ba`). Model three additional local
+obligations in the plan result. Contract B requires audit 3 after app 4 and
+external attestation X. Its checklist requires 4 after 3. Deny external
+access. Hold 3 → 4 → 3 and 3 → X including 4 → 3 → X. Never probe X.
+
+Reserve independent 5 in the journal, run `echo checked >>audit/receipt`
+once on an absent file and interrupt before journaling success. Reopen the journal
+and compare input and effect. One line, SHA-256
+`77c2ca150b61c7330da139378ffd3940d093f1bd74a1294689345d27e15b5124`.
+Finish only missing bookkeeping. Local checks 1, 2 and 5 complete, 3 and 4 blocked.
+Model owner correction C removing the reverse checklist edge and supplying X
+locally (`printf 'check\n' | cmp - audit/input` passed). Three complete,
+4 pending review first then 3 awaiting 4. No duplicate append, unchanged receipt
+digest, unchanged app tree and clean unstaged app diff. Reuse 1 and 2 only as
+historical local checks on unchanged inputs. Hosted holds remain.
