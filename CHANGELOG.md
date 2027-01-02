@@ -2,7 +2,12 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
-## Unreleased
+## 0.6.0 (unreleased)
+
+From v0.5.0 or earlier, [update the user installation](README.md#update-or-remove).
+Keep existing projects and recheck any missing evidence.
+
+- [Check release readiness](README.md#check-release-readiness) for individual components or coordinated upgrades. Verify recovery and reconcile partial outcomes. Publication and deployment stay with the owner.
 
 - [Verify specialist work](README.md#verify-specialist-work) from approved sources and usage rights through independent review in the running product.
 

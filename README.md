@@ -6,15 +6,15 @@ Install once per Linux user. Each project keeps its own tickets, decisions, revi
 
 [Start](#start) · [Manual install](#install) · [Run a story](#run-a-story) · [Run an epic](#run-an-epic) · [Run a tracker](#run-a-tracker-or-milestone) · [Run a roadmap](#run-a-roadmap) · [GitHub setup](#github-setup) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting)
 
-This guide targets **v0.5.0**. [Update an earlier installation](#update-or-remove) before using these instructions.
+This guide targets **v0.6.0**. [Update an earlier installation](#update-or-remove) before using these instructions.
 
-By default, Delivery works in one repository. You can [coordinate selected repositories](#coordinate-repositories), [plan a migration](#plan-a-migration) and [check that components work together](#qualify-an-interaction) under one BMAD plan.
+By default, Delivery works in one repository. You can [coordinate selected repositories](#coordinate-repositories), [plan a migration](#plan-a-migration), [check that components work together](#qualify-an-interaction) and [check release readiness](#check-release-readiness) under one BMAD plan.
 
 For larger projects, [discover related work](#discover-related-work), [set resource limits](#set-resource-limits) and [run a roadmap](#run-a-roadmap) across milestones. You can [delegate routine decisions](#delegate-routine-decisions) and separately authorize [direct merges](#delegate-a-merge) for a story or [bounded tracker](#delegate-a-tracker).
 
 ## Start
 
-Use the trusted v0.5.0 guide from [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) or the [verified package](#install). Keep it and the [policy tool](policy.py) together outside the target project. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
+Use the trusted v0.6.0 guide from [stef-k/bmad-delivery](https://github.com/stef-k/bmad-delivery) or the [verified package](#install). Keep it and the [policy tool](policy.py) together outside the target project. No skills need to be installed to make this request in ordinary Codex. Substitute your paths, checks and budget.
 
 ```text
 Follow the Bootstrap instructions in /trusted/bmad-delivery/README.md.
@@ -28,7 +28,7 @@ For setup alone omit coordination. For GitHub work see [planning](#plan-a-github
 
 ## Requirements
 
-| Component | What you need for v0.5.0 |
+| Component | What you need for v0.6.0 |
 |---|---|
 | System | Linux, Python 3.11 or later, Git, uv and, for Skills CLI, Node.js 22+ and npm |
 | [Codex CLI](https://github.com/openai/codex/tree/rust-v0.180.0) | **0.180.0**, authenticated, with hooks and subagents enabled |
@@ -72,23 +72,23 @@ Skip hosted discovery entirely for local work. For authorized GitHub work follow
 
 ## Install
 
-In a new empty private directory, download the two assets from the official [v0.5.0 release](https://github.com/stef-k/bmad-delivery/releases/tag/v0.5.0) once available. Use the public release page or GitHub CLI.
+In a new empty private directory, download the two assets from the official [v0.6.0 release](https://github.com/stef-k/bmad-delivery/releases/tag/v0.6.0) once available. Use the public release page or GitHub CLI.
 
 ```bash
-gh release download v0.5.0 --repo stef-k/bmad-delivery \
-  --pattern bmad-delivery-0.5.0.tar.gz --pattern SHA256SUMS
+gh release download v0.6.0 --repo stef-k/bmad-delivery \
+  --pattern bmad-delivery-0.6.0.tar.gz --pattern SHA256SUMS
 ```
 
-Get the SHA-256 for **bmad-delivery-0.5.0.tar.gz** from the official release asset metadata or a separately trusted offline pin for that exact asset. The downloaded checksum file alone cannot establish trust. Stop if the digest or either asset is unavailable. In Bash, paste only the 64 lowercase hex digits when prompted.
+Get the SHA-256 for **bmad-delivery-0.6.0.tar.gz** from the official release asset metadata or a separately trusted offline pin for that exact asset. The downloaded checksum file alone cannot establish trust. Stop if the digest or either asset is unavailable. In Bash, paste only the 64 lowercase hex digits when prompted.
 
 ```bash
-archive=bmad-delivery-0.5.0.tar.gz
+archive=bmad-delivery-0.6.0.tar.gz
 read -r -p 'Trusted archive SHA-256: ' digest &&
   [[ $digest =~ ^[0-9a-f]{64}$ ]] &&
   printf '%s  %s\n' "$digest" "$archive" | cmp - SHA256SUMS &&
   sha256sum --check SHA256SUMS &&
   tar -xzf "$archive" &&
-  cd bmad-delivery-0.5.0
+  cd bmad-delivery-0.6.0
 ```
 
 Continue only after the checksum reports `OK` and you enter the extracted directory. On failure stop and reacquire the assets in fresh staging. For an existing installation, follow [Update](#update-or-remove) instead of running the first-install command below.
@@ -525,6 +525,23 @@ users saw and what happened on retry. If rights are unclear, transfer stops.
 If required expertise is unavailable, Delivery reports the gap. It never
 silently installs optional modules. See the [local example](VALIDATION.md#verify-specialist-work).
 
+## Check release readiness
+
+Add this to a selected story with an approved upgrade plan.
+
+```text
+Use the service and browser release contracts. Check the service upgrade
+with the current browser first, then both upgrades and recovery. Stage
+only in local scratch. Show what can advance alone. I handle publication,
+deployment and any rollback.
+```
+
+Look for exact versions, checksums, runtime evidence and separate results
+for each component and combination. A failed release check holds that step
+even after green PR checks. After interruption, supply missing target records
+through an approved private channel. Expect Delivery to verify existing
+effects before recommending the next action. See the [staging trial](VALIDATION.md#check-release-readiness).
+
 ## GitHub setup
 
 Local work needs no GitHub policy, discovery or credentials. For authorized hosted work, the **agent** performs the following steps from the compatible project root. Only read Git and GitHub during discovery. Never trigger CI or change remote settings to find checks.
@@ -601,13 +618,13 @@ This checks CI on the supplied commit only. You must still verify the tag, revie
 
 ## Update or remove
 
-Close Codex sessions and use the same user and `CODEX_HOME` as installation. To upgrade from v0.4.0, v0.3.0, v0.2.0 or v0.1.0, follow the [download, verification and extraction steps](#install) for v0.5.0. Review the installer and hook, then run this command in the extracted directory.
+Close Codex sessions and use the same user and `CODEX_HOME` as installation. To upgrade from v0.5.0, v0.4.0, v0.3.0, v0.2.0 or v0.1.0, follow the [download, verification and extraction steps](#install) for v0.6.0. Review the installer and hook, then run this command in the extracted directory.
 
 ```bash
 python3 install.py update
 ```
 
-Restart Codex and confirm it finds the global skill with version `0.5.0` in its `bmod.toml`. Review hook trust again if the command changes. Keep your existing project setup, CI policy and native results. Missing proof in older records reopens the affected step. An earlier unsupported merge request requires fresh authorization.
+Restart Codex and confirm it finds the global skill with version `0.6.0` in its `bmod.toml`. Review hook trust again if the command changes. Keep your existing project setup, CI policy and native results. Missing proof in older records reopens the affected step. An earlier unsupported merge request requires fresh authorization.
 
 To uninstall, run this from a trusted copy of the package.
 

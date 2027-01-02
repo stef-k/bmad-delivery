@@ -108,6 +108,9 @@ on a proposed or observed change and throughout migration and recovery, read and
 [migration.md](migration.md) beside this installed skill before advancing affected work.
 Hold if unavailable. Include the impact plan and rollout state at each stop.
 
+For release planning, staging, verification and recovery apply **Check release readiness**
+in [qualification.md](qualification.md) before acting and at every stop. Hold if unavailable.
+
 ### Establish and recover selected scope
 
 For a tracker, issue set, milestone, roadmap, whole epic or expansion request, establish this record
