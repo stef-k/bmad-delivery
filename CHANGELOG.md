@@ -2,6 +2,10 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
+## Unreleased
+
+- [Coordinate explicitly selected repositories](README.md#coordinate-repositories) from one BMAD plan. Verify component permissions and immutable package handoffs separately and recover partial progress. Existing installations gain no new authority.
+
 ## 0.4.0
 
 From v0.3.0, v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. The upgrade grants no new permissions.

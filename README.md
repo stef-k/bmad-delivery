@@ -359,7 +359,7 @@ At a stop, check each item's state, ready PR revisions and checks, remaining lim
 action. The [hosted pilot](VALIDATION.md#hosted-tracker-pilot) completed one milestone in
 one repository with two epics, three stories and three owner-approved PR merges. It exercised
 cold recovery after an interrupted closure. Protected roadmap updates used a local simulation.
-Cross-repository, unbounded and parallel delivery are outside this workflow.
+For more than one repository use [explicit coordination](#coordinate-repositories). Delivery remains bounded and serial.
 
 ### Delegate a tracker
 
@@ -404,7 +404,7 @@ Reopen the same checkout and identify the original request. The coordinator reco
 
 Startup, resume and compaction restore guidance. To see the remaining work, you can ask “Which requirements are still open, which checks can we reuse and why?” The coordinator traces each approved obligation through the work and evidence, including shared constraints and earlier deliveries. A deferred requirement stays open while the approved scope still includes it.
 
-The coordinator records relevant dependency, runtime, tool, runner, OS and data store versions with the checks. If a version is missing or changes, affected results need evidence that they still apply or fresh verification. Independent work can stand. A new candidate commit (even documentation) or changed review base reopens technical review through acceptance, final verification and CI. Resolve uncertain worker status before retrying. Use separate sessions for separate repositories.
+The coordinator records relevant dependency, runtime, tool, runner, OS and data store versions with the checks. If a version is missing or changes, affected results need evidence that they still apply or fresh verification. Independent work can stand. A new candidate commit (even documentation) or changed review base reopens technical review through acceptance, final verification and CI. Resolve uncertain worker status before retrying. Keep unrelated projects in separate sessions.
 
 At a ready PR the coordinator refreshes permissions, protections, reviews, feedback, revisions and required checks. By default the PR stays open for you to merge. Afterward the coordinator checks the integrated content and CI at the merge revision before reconciling missing progress. See [tested restart examples](VALIDATION.md#supervised-delivery-qualification).
 
@@ -446,6 +446,29 @@ Moving an issue leaves the original commitment in place. A missing progress
 update can leave completion pending even after integration. To continue in a
 new session ask “Resume the approved acme/billing roadmap from #41 under
 the original terms.” A pause needs an explicit lift. Delivery schedules nothing while stopped.
+
+## Coordinate repositories
+
+This capability requires the unreleased skill. Start from the initialized planning project.
+For example, replace these sample paths and revisions with your own.
+
+```text
+$bmad-delivery Discover related work locally, read-only. Use /work/plan,
+_bmad-output/epic-fares and approved spec docs/fares.md revision A owned by Jo.
+Select only /work/export (Kim, fare package, ticket 1) and /work/app
+(Lee, display, ticket 2), both on main at their current verified tips.
+Check whether display can consume fares 1.0 from our approved immutable store.
+Report to me privately. No other access, publication, workers or changes.
+```
+
+Expect a separate result for each component and the handoff. If the bytes differ,
+the display must wait even if both projects pass standalone tests. Provide the verified
+package and compatible contract to resume. Name any additional target and grant its
+specific actions before access. Discovery alone leaves no saved plan.
+For hosted delivery prepare [each target](#github-setup) independently and specify
+repository and issue identities, audience, operations, checkpoints and shared limits.
+Use a plan and publication destinations cleared for the complete required material.
+A private dependency can hold public work even when its name alone is restricted.
 
 ## GitHub setup
 
