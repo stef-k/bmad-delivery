@@ -410,6 +410,9 @@ state and next safe action. Recover this same record after interruptions.
 
 ### Bind proof before reuse
 
+For every selection read and apply [qualification.md](qualification.md) beside this installed
+skill during contract definition, review, execution, reporting and recovery. Hold if unavailable.
+
 - For every selection, inventory approved obligations in native results before slicing gaps.
   Include constraints and existing work. Record stable ID, source revision and anchor, owner,
   applicability, dependencies and measurable outcome. Trace each through accepted contracts,
