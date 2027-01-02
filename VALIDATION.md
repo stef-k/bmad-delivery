@@ -12,14 +12,14 @@ python3 -B -m unittest -v test_delivery
 
 Expect the package tests to pass. They check that the installer preserves unrelated hooks and refuses unexpected edits, the project detector respects Git boundaries, and the CI reader rejects mismatched or incomplete results. The tests use temporary directories and local data. They do not authenticate to GitHub or run an agent.
 
-To check an upgrade from v0.3.0, v0.2.0 or v0.1.0, use the [update instructions](README.md#update-or-remove)
-in a disposable profile. Verify version `0.4.0`, one managed hook, unchanged unrelated
+To check an upgrade from v0.4.0, v0.3.0, v0.2.0 or v0.1.0, use the [update instructions](README.md#update-or-remove)
+in a disposable profile. Verify version `0.5.0`, one managed hook, unchanged unrelated
 settings and intact project records. Repeat project detection below. The historical
 pilots used the revisions named in each section. They confer no merge authority.
 
 ## Bootstrap qualification
 
-The v0.4.0 package suite includes policy tests. They use simulated GitHub responses and real temporary TOML files. Check that the proposal includes saved, protected, ruleset and workflow jobs across pages, leaves the file untouched until approval, preserves other settings and passes the reopened mapping to the existing ready-PR reader. Unavailable metadata must be visible. A changed target, missing page, unsafe file or invalid producer must block.
+The v0.5.0 package suite includes policy tests. They use simulated GitHub responses and real temporary TOML files. Check that the proposal includes saved, protected, ruleset and workflow jobs across pages, leaves the file untouched until approval, preserves other settings and passes the reopened mapping to the existing ready-PR reader. Unavailable metadata must be visible. A changed target, missing page, unsafe file or invalid producer must block.
 
 A scripted disposable trial used Node 26.13.0 and Skills CLI 1.13.1 with both tagged commands (25 skills at `8ab4695`) and checksum-verified Delivery v0.1.0 (archive SHA-256 `f7025195a6b951061039a6f2732d282111a73bcfcd7344448e14112705c27967`). Two Git roots kept separate project names and unchanged instructions, specs, story and saved configuration on repeat setup. Scripted answers cleared native questions. Repeated setup reported current and unchanged. Ticket status and direct detection worked in both roots. A plain checkout was silent. Two updates retained identical installed bytes and hook, and two removals preserved an unrelated Stop hook.
 
@@ -677,6 +677,13 @@ Record whether a closed session needed a wake. Earlier single-milestone proof
 does not establish this result.
 
 ## Coordinate repositories
+
+The [delivery record](https://github.com/stef-k/bmad-delivery/issues/24#issuecomment-8304377686)
+covers the three changes integrated through `c28e850`. The trials used disposable
+local projects. They exercised package handoffs and a live local HTTP client
+through [migration](#plan-a-migration) and [recovery](#qualify-an-interaction).
+The missing handheld check kept overall acceptance on hold. The trials modeled
+permissions and hosting without operating across live GitHub repositories.
 
 Local operator trial from base `96cf26581187639b1029038fffd4879af5abe0b7`,
 installed [skill](skills/bmad-delivery/SKILL.md) SHA-256

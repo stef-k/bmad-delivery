@@ -1,6 +1,6 @@
 [bmod]
 code = "delivery"
-version = "0.4.0"
+version = "0.5.0"
 update_source = "file:.agents/skills"
 pre_install_message = ""
 post_install_message = "Use $bmad-delivery with an approved epic path or story reference."

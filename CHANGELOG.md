@@ -2,11 +2,13 @@
 
 Notable changes to BMAD Delivery are recorded here.
 
-## Unreleased
+## 0.5.0
 
-- [Coordinate explicitly selected repositories](README.md#coordinate-repositories) from one BMAD plan. Verify component permissions and immutable package handoffs separately and recover partial progress. Existing installations gain no new authority.
+From v0.4.0, v0.3.0, v0.2.0 or v0.1.0, [update the user installation](README.md#update-or-remove). Keep your existing hook and tickets. Delivery stays in one repository unless you explicitly select others.
+
+- [Coordinate explicitly selected repositories](README.md#coordinate-repositories) from one BMAD plan. Verify component permissions and immutable package handoffs separately and recover partial progress. The upgrade grants no new permissions.
 - [Plan a migration](README.md#plan-a-migration) from actual consumers and supported versions. Review impact before approval and resume a partial rollout with targeted checks.
-- [Qualify an interaction](README.md#qualify-an-interaction) with project-specific checks. Separate standalone results from real interoperability and track missing evidence and regressions through recovery.
+- [Qualify an interaction](README.md#qualify-an-interaction) with project-specific checks. Separate standalone results from real interoperability and track missing evidence and regressions through recovery. See the [local package and HTTP trials](VALIDATION.md#qualify-an-interaction).
 
 ## 0.4.0
 
